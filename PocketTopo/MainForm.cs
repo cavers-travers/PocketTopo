@@ -494,7 +494,7 @@ internal class MainForm : Form
 		{
 			components.Dispose();
 		}
-		((Control)this).Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
 	private void InitializeComponent()

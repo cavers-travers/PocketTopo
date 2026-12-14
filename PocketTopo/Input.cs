@@ -1,9 +1,17 @@
+#if POCKETPC
 using Microsoft.WindowsCE.Forms;
+#endif
 
 namespace PocketTopo;
 
+/// <summary>
+/// Klawiatura ekranowa (SIP) na Pocket PC.
+/// Na PC nic nie robi - tak jak w oryginale, gdzie wywolania i tak byly
+/// otoczone try/catch i na PC konczyly sie wyjatkiem.
+/// </summary>
 internal class Input
 {
+#if POCKETPC
 	private static InputPanel inputPanel = new InputPanel();
 
 	internal static int Enable()
@@ -16,10 +24,14 @@ internal class Input
 	{
 		inputPanel.Enabled = false;
 	}
-
-	static Input()
+#else
+	internal static int Enable()
 	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000a: Expected Obj, but got Unknown
+		return 0;
 	}
+
+	internal static void Disable()
+	{
+	}
+#endif
 }
