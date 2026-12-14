@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    PocketTopo - wersja na PC (Windows 7 SP1 .. Windows 11), .NET Framework 4.8.
+    Kod przeznaczony tylko dla Pocket PC (.NET Compact Framework) jest otoczony
+    blokami "#if POCKETPC" i w tej kompilacji jest pomijany.
+  -->
+  <PropertyGroup>
+    <AssemblyName>PocketTopo</AssemblyName>
+    <RootNamespace />
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+</Project>
