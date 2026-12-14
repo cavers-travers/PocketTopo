@@ -1,0 +1,22 @@
+# PocketTopo (wersja rozwojowa)
+
+Kod źródłowy odtworzony dekompilatorem ILSpy 11.3 z PocketTopo 1.372 (autor oryginału: Beat Heeb).
+
+## Kompilacja
+
+Potrzebny jest .NET SDK 8 (lub nowszy). W tym folderze:
+
+    dotnet build -c Release
+
+Gotowy program jest w `bin\Release\net48\`. Do innego komputera trzeba skopiować **cały** ten folder
+(PocketTopo.exe, pliki *.dll i podfoldery de, fr, pl, sl z tłumaczeniami).
+
+## Wymagania na komputerze docelowym
+
+- Windows 7 SP1 lub nowszy (32- lub 64-bit)
+- .NET Framework 4.8 (w Windows 10/11 jest wbudowany; na Windows 7 trzeba go doinstalować)
+
+## Kod Pocket PC
+
+Fragmenty działające tylko na Pocket PC (.NET Compact Framework) są otoczone blokami `#if POCKETPC`.
+W kompilacji na PC są pomijane, ale zostają w źródłach.
