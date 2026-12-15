@@ -4,11 +4,11 @@ using System.Windows.Forms;
 namespace PocketTopo;
 
 /// <summary>
-/// Kolumna tabeli z deklinacja magnetyczna tury, do ktorej nalezy pomiar.
+/// Kolumna tabeli z danymi tury, do ktorej nalezy pomiar (deklinacja, data).
 /// Pierwszy wiersz kazdej tury jest wyrozniony kolorem, a w kolejnych wierszach
-/// tej samej tury wartosc jest szara - od razu widac, gdzie deklinacja sie zmienia.
+/// tej samej tury wartosc jest szara - od razu widac, gdzie zaczyna sie nowa tura.
 /// </summary>
-internal class DeclColumn : DataGridTextBoxColumn
+internal class TripColumn : DataGridTextBoxColumn
 {
 #if !POCKETPC
 	private static readonly Brush startBack = new SolidBrush(Color.FromArgb(255, 236, 160));

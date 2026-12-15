@@ -19,6 +19,8 @@ public class Station : IComparable
 
 	internal const int DeclCol = 6;
 
+	internal const int DateCol = 7;
+
 	internal static bool error;
 
 	internal static Survey survey;
@@ -159,6 +161,19 @@ public class Station : IComparable
 		set
 		{
 			survey.Change(survey.database, survey.database.Position, DeclCol, value);
+		}
+	}
+
+	/// <summary>Data tury, do ktorej nalezy ten pomiar (kolumna tabeli).</summary>
+	public string Date
+	{
+		get
+		{
+			return Trip.DateText(trip);
+		}
+		set
+		{
+			survey.Change(survey.database, survey.database.Position, DateCol, value);
 		}
 	}
 
@@ -421,6 +436,7 @@ public class Station : IComparable
 			3 => Azimuth, 
 			4 => Incl, 
 			DeclCol => Decl, 
+			DateCol => Date, 
 			_ => (comment == null) ? "" : comment, 
 		};
 	}

@@ -354,4 +354,6 @@ iIiP////////+I/////////4jwAA8ADwAPiP////////+I8AAPAA8AD4j/////////iPAADwAPAA
 iIiIiIiIiIgL</value></data><data name="menuR2M.Text" xml:space="preserve"><value>Plan</value></data>
   <data name="dataGridTextBoxColumn7.HeaderText" xml:space="preserve"><value> Dekl.</value></data>
 <data name="menuSplitTrip.Text" xml:space="preserve"><value>Deklinacja od tego wiersza…</value></data>
+<data name="dataGridTextBoxColumn8.HeaderText" xml:space="preserve"><value>  Data</value></data>
+<data name="menuAutoDate.Text" xml:space="preserve"><value>Nowa tura przy zmianie dnia</value></data>
 </root>

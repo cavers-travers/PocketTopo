@@ -122,4 +122,6 @@
   <data name="menuO2D.Text" xml:space="preserve"><value>-&gt; Daten</value></data>
   <data name="menuR2M.Text" xml:space="preserve"><value>-&gt; Plan</value></data>
   <data name="menuSplitTrip.Text" xml:space="preserve"><value>Deklination ab hier...</value></data>
+<data name="dataGridTextBoxColumn8.HeaderText" xml:space="preserve"><value>  Datum</value></data>
+<data name="menuAutoDate.Text" xml:space="preserve"><value>Neue Tour an neuem Tag</value></data>
 </root>

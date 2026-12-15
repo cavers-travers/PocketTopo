@@ -1808,9 +1808,9 @@ public class Survey
 	{
 		if (Writable(data, row))
 		{
-			if (data == database && col == Station.DeclCol)
+			if (data == database && (col == Station.DeclCol || col == Station.DateCol))
 			{
-				ChangeDecl(row, text);
+				ChangeTripCell(row, col, text);
 				return;
 			}
 			undo.DoOp(new ChangeOp(data, row, col, text));
@@ -1818,32 +1818,43 @@ public class Survey
 	}
 
 	/// <summary>
-	/// Zmiana deklinacji z tabeli. Deklinacja nalezy do tury, wiec zmiana
+	/// Zmiana deklinacji lub daty z tabeli. Naleza one do tury, wiec zmiana
 	/// dotyczy wszystkich pomiarow tej samej tury.
 	/// </summary>
-	private void ChangeDecl(int row, string text)
+	private void ChangeTripCell(int row, int col, string text)
 	{
 		Station station = (Station)database[row];
-		if (text.Trim() == station.Decl)
+		if (text.Trim() == station.Get(col))
 		{
 			return;
 		}
-		Angle val = 0;
-		if (!Trip.SetAng(ref val, text))
+		Trip trip = Trip.ByIndex(station.trip);
+		Trip source = trip ?? Trip.FromConfig();
+		DateTime date = source.Date;
+		bool auto = source.AutoDecl;
+		Angle decl = source.DeclCorr;
+		bool ok;
+		if (col == Station.DateCol)
+		{
+			ok = Trip.ParseDate(text, out date);
+		}
+		else
+		{
+			ok = Trip.SetAng(ref decl, text);
+			auto = false;
+		}
+		if (!ok)
 		{
 			Station.error = true;
 			return;
 		}
-		Trip trip = Trip.ByIndex(station.trip);
 		if (trip != null)
 		{
-			ChangeTrip(trip, trip.Date, auto: false, val, trip.Comment);
+			ChangeTrip(trip, date, auto, decl, trip.Comment);
 			return;
 		}
 		trip = new Trip();
-		trip.Date = Config.tripDate;
-		trip.Comment = Config.tripComment;
-		trip.DeclCorr = val;
+		trip.Change(date, auto, decl, source.Comment);
 		undo.DoOp(new NewTripOp(database, dataBoundary, null, trip));
 	}
 

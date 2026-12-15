@@ -146,7 +146,8 @@ internal class Trip
 		return 0;
 	}
 
-	internal static short NewIdx()
+	/// <summary>Nowa tura (poza lista) z danymi "Aktualnej tury".</summary>
+	internal static Trip FromConfig()
 	{
 		Trip trip = new Trip();
 		trip.date = Config.tripDate;
@@ -161,6 +162,12 @@ internal class Trip
 			trip.automatic = false;
 		}
 		trip.Comment = Config.tripComment;
+		return trip;
+	}
+
+	internal static short NewIdx()
+	{
+		Trip trip = FromConfig();
 		// Szukamy wsrod wszystkich tur pliku, bo po podziale biezaca nie musi byc ostatnia.
 		for (int num = list.Count - 1; num >= boundary; num--)
 		{
@@ -296,6 +303,48 @@ internal class Trip
 			return "";
 		}
 		return trip.automatic ? "auto" : GetAng(trip.declCorr);
+	}
+
+	/// <summary>Tekst do kolumny daty (RRRR.MM.DD) albo pusty, gdy pomiar nie ma tury.</summary>
+	internal static string DateText(int idx)
+	{
+		Trip trip = ByIndex(idx);
+		return (trip == null) ? "" : trip.date.ToString("yyyy'.'MM'.'dd", CultureInfo.InvariantCulture);
+	}
+
+	/// <summary>
+	/// Zamienia tekst RRRR.MM.DD (tez z "-" lub "/") na date.
+	/// Gdy tekst nie jest poprawna data, zwraca false.
+	/// </summary>
+	internal static bool ParseDate(string s, out DateTime val)
+	{
+		val = DateTime.MinValue;
+		string[] array = s.Trim().Split('.', '-', '/');
+		if (array.Length != 3 || array[0].Length != 4)
+		{
+			return false;
+		}
+		try
+		{
+			val = new DateTime(int.Parse(array[0]), int.Parse(array[1]), int.Parse(array[2]));
+			return val.Year >= 1900 && val.Year < 2100;
+		}
+		catch
+		{
+			return false;
+		}
+	}
+
+	/// <summary>
+	/// Przed zapisaniem pomiaru z przyrzadu: gdy zaczal sie nowy dzien, biezaca tura
+	/// dostaje dzisiejsza date. Deklinacja i komentarz zostaja, a NewIdx zaklada nowa ture.
+	/// </summary>
+	internal static void CheckDay(DateTime today)
+	{
+		if (Config.autoDate && Config.tripDate.Date != today.Date)
+		{
+			Config.tripDate = today.Date;
+		}
 	}
 
 	/// <summary>Czy tura ma te same dane, co ustawienia "Aktualnej tury" dla nowych pomiarow.</summary>

@@ -41,6 +41,8 @@ public class Config
 
 	private static DateTime tDate;
 
+	private static bool aDate = true;
+
 	private static ID next = ID.UNDEF;
 
 	public static string actualFile
@@ -100,6 +102,19 @@ public class Config
 		set
 		{
 			SetBool("AutoBT", auto = value);
+		}
+	}
+
+	/// <summary>Nowa tura, gdy pomiar z przyrzadu przychodzi innego dnia niz data biezacej tury.</summary>
+	public static bool autoDate
+	{
+		get
+		{
+			return aDate;
+		}
+		set
+		{
+			SetBool("AutoDate", aDate = value);
 		}
 	}
 
@@ -284,6 +299,7 @@ public class Config
 		title = (string)registryKey.GetValue("Title", "on") == "on";
 		raster = (string)registryKey.GetValue("Raster", "on") == "on";
 		auto = (string)registryKey.GetValue("AutoBT", "off") == "on";
+		aDate = (string)registryKey.GetValue("AutoDate", "on") == "on";
 		smart = (string)registryKey.GetValue("Smart", "on") == "on";
 		all = (string)registryKey.GetValue("PaintAll", "on") == "on";
 		idS = (string)registryKey.GetValue("ShowSketchId", "on") == "on";

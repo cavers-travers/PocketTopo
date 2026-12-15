@@ -74,7 +74,9 @@ internal class MainForm : Form
 
 	private DataGridTextBoxColumn dataGridTextBoxColumn5;
 
-	private DeclColumn dataGridTextBoxColumn7;
+	private TripColumn dataGridTextBoxColumn7;
+
+	private TripColumn dataGridTextBoxColumn8;
 
 	private TextBox textData;
 
@@ -356,6 +358,8 @@ internal class MainForm : Form
 
 	private MenuItem menuReverse;
 
+	private MenuItem menuAutoDate;
+
 	private MenuItem menuOptP;
 
 	private MenuItem menuRaster;
@@ -508,6 +512,7 @@ internal class MainForm : Form
 		this.menuTitle = new System.Windows.Forms.MenuItem();
 		this.menuSmart = new System.Windows.Forms.MenuItem();
 		this.menuReverse = new System.Windows.Forms.MenuItem();
+		this.menuAutoDate = new System.Windows.Forms.MenuItem();
 		this.menuUnit = new System.Windows.Forms.MenuItem();
 		this.menuDeg = new System.Windows.Forms.MenuItem();
 		this.menuGrad = new System.Windows.Forms.MenuItem();
@@ -674,7 +679,8 @@ internal class MainForm : Form
 		this.dataGridTextBoxColumn4 = new System.Windows.Forms.DataGridTextBoxColumn();
 		this.dataGridTextBoxColumn5 = new System.Windows.Forms.DataGridTextBoxColumn();
 		this.dataGridTextBoxColumn6 = new System.Windows.Forms.DataGridTextBoxColumn();
-		this.dataGridTextBoxColumn7 = new PocketTopo.DeclColumn();
+		this.dataGridTextBoxColumn7 = new PocketTopo.TripColumn();
+		this.dataGridTextBoxColumn8 = new PocketTopo.TripColumn();
 		this.timer = new System.Windows.Forms.Timer();
 		this.openFileDialog = new System.Windows.Forms.OpenFileDialog();
 		this.saveFileDialog = new System.Windows.Forms.SaveFileDialog();
@@ -709,6 +715,7 @@ internal class MainForm : Form
 		menuItem.MenuItems.Add(this.menuTitle);
 		menuItem.MenuItems.Add(this.menuSmart);
 		menuItem.MenuItems.Add(this.menuReverse);
+		menuItem.MenuItems.Add(this.menuAutoDate);
 		menuItem.MenuItems.Add(this.menuUnit);
 		menuItem.MenuItems.Add(this.menuPort);
 		menuItem.MenuItems.Add(this.menuSep20);
@@ -720,6 +727,8 @@ internal class MainForm : Form
 		this.menuSmart.Click += new System.EventHandler(this.menuSmart_Click);
 		resources.ApplyResources(this.menuReverse, "menuReverse");
 		this.menuReverse.Click += new System.EventHandler(this.menuReverse_Click);
+		resources.ApplyResources(this.menuAutoDate, "menuAutoDate");
+		this.menuAutoDate.Click += new System.EventHandler(this.menuAutoDate_Click);
 		this.menuUnit.MenuItems.Add(this.menuDeg);
 		this.menuUnit.MenuItems.Add(this.menuGrad);
 		this.menuUnit.MenuItems.Add(this.menuSep18);
@@ -1191,6 +1200,7 @@ internal class MainForm : Form
 		this.dataGridTableStyle1.GridColumnStyles.Add(this.dataGridTextBoxColumn5);
 		this.dataGridTableStyle1.GridColumnStyles.Add(this.dataGridTextBoxColumn6);
 		this.dataGridTableStyle1.GridColumnStyles.Add(this.dataGridTextBoxColumn7);
+		this.dataGridTableStyle1.GridColumnStyles.Add(this.dataGridTextBoxColumn8);
 		this.dataGridTableStyle1.MappingName = "Station";
 		resources.ApplyResources(this.dataGridTextBoxColumn1, "dataGridTextBoxColumn1");
 		resources.ApplyResources(this.dataGridTextBoxColumn2, "dataGridTextBoxColumn2");
@@ -1199,6 +1209,7 @@ internal class MainForm : Form
 		resources.ApplyResources(this.dataGridTextBoxColumn5, "dataGridTextBoxColumn5");
 		resources.ApplyResources(this.dataGridTextBoxColumn6, "dataGridTextBoxColumn6");
 		resources.ApplyResources(this.dataGridTextBoxColumn7, "dataGridTextBoxColumn7");
+		resources.ApplyResources(this.dataGridTextBoxColumn8, "dataGridTextBoxColumn8");
 		this.timer.Interval = 1000;
 		this.timer.Tick += new System.EventHandler(this.timer_Tick);
 		resources.ApplyResources(this.openFileDialog, "openFileDialog");
@@ -1398,8 +1409,8 @@ internal class MainForm : Form
 		if ((object)eventInfo != null)
 		{
 			pcLayout = true;
-			// Miejsce na dodatkowa kolumne deklinacji.
-			ClientSize = new Size(ClientSize.Width + dataGridTextBoxColumn7.Width + 20, ClientSize.Height);
+			// Miejsce na dodatkowe kolumny deklinacji i daty.
+			ClientSize = new Size(ClientSize.Width + dataGridTextBoxColumn7.Width + dataGridTextBoxColumn8.Width + 20, ClientSize.Height);
 			eventInfo.AddEventHandler(mapView, new MouseEventHandler(MouseWheel));
 			eventInfo.AddEventHandler(sketchView, new MouseEventHandler(MouseWheel));
 		}
@@ -1661,16 +1672,23 @@ internal class MainForm : Form
 	{
 		if (Config.portName != "" && Link.Poll(out var dist, out var azimuth, out var incl, out var roll))
 		{
-			Station act = new Station(ID.UNDEF, ID.UNDEF, dist, azimuth, incl, roll, Trip.NewIdx());
-			survey.AppendNew(act);
-			sketchView.Invalidate();
-			mapView.Invalidate();
-			if (dataGrid.CurrentCell.RowNumber == database.Count - 2)
-			{
-				SelectLast(both: false);
-			}
+			AddMeasurement(dist, azimuth, incl, roll, DateTime.Today);
 		}
 		dataSet.CheckBackup();
+	}
+
+	/// <summary>Dopisuje pomiar odebrany z przyrzadu.</summary>
+	private void AddMeasurement(int dist, short azimuth, short incl, byte roll, DateTime today)
+	{
+		Trip.CheckDay(today);
+		Station act = new Station(ID.UNDEF, ID.UNDEF, dist, azimuth, incl, roll, Trip.NewIdx());
+		survey.AppendNew(act);
+		sketchView.Invalidate();
+		mapView.Invalidate();
+		if (dataGrid.CurrentCell.RowNumber == database.Count - 2)
+		{
+			SelectLast(both: false);
+		}
 	}
 
 	private void Form_Activated(object sender, EventArgs e)
@@ -2210,6 +2228,7 @@ internal class MainForm : Form
 		menuTitle.Checked = Config.titleVisible;
 		menuSmart.Checked = Config.smartMode;
 		menuReverse.Checked = Config.reverse;
+		menuAutoDate.Checked = Config.autoDate;
 		menuDeg.Checked = Config.fullCircle == 360;
 		menuGrad.Checked = Config.fullCircle == 400;
 		menuMeter.Checked = Config.unit == 1000.0;
@@ -2264,6 +2283,11 @@ internal class MainForm : Form
 	private void menuSmart_Click(object sender, EventArgs e)
 	{
 		Config.smartMode = !Config.smartMode;
+	}
+
+	private void menuAutoDate_Click(object sender, EventArgs e)
+	{
+		Config.autoDate = !Config.autoDate;
 	}
 
 	private void menuReverse_Click(object sender, EventArgs e)
@@ -2555,9 +2579,7 @@ internal class MainForm : Form
 			Trip trip = Trip.ByIndex(((Station)database[row]).trip);
 			if (trip == null)
 			{
-				trip = new Trip();
-				trip.Date = Config.tripDate;
-				trip.Comment = Config.tripComment;
+				trip = Trip.FromConfig();
 			}
 			using Form form = new TripForm(trip, survey, row, menuSplitTrip.Text.TrimEnd('.', '\u2026'));
 			form.ShowDialog();

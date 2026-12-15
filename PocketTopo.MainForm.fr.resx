@@ -119,4 +119,5 @@
   <data name="menuO2D.Text" xml:space="preserve"><value>-&gt; Données</value></data>
   <data name="menuR2M.Text" xml:space="preserve"><value>-&gt; Aperçu</value></data>
   <data name="menuSplitTrip.Text" xml:space="preserve"><value>Déclinaison à partir d'ici...</value></data>
+<data name="menuAutoDate.Text" xml:space="preserve"><value>Nouvelle sortie chaque jour</value></data>
 </root>

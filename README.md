@@ -27,6 +27,9 @@ W kompilacji na PC są pomijane, ale zostają w źródłach.
   Wartość można zmienić w tabeli; zmiana dotyczy całej tury i można ją cofnąć.
 - Prawy przycisk na wierszu → „Deklinacja od tego wiersza…” zmienia deklinację (a także datę i komentarz)
   tylko od tego wiersza w dół, do końca tury. Powtórzone pomiary tego samego ciągu zostają razem.
+- Kolumna „Data” (RRRR.MM.DD) z datą tury, edytowana tak samo jak deklinacja. Format pliku `.top` bez zmian.
+- Opcja „Nowa tura przy zmianie dnia” (domyślnie włączona): pomiar z przyrządu odebrany innego dnia niż data
+  bieżącej tury trafia do nowej tury z dzisiejszą datą. Nie dotyczy wierszy wpisywanych ręcznie.
 - Deklinację tury oznaczonej jako „auto” można zmienić (w oryginale pole było zablokowane).
 - Deklinacja przyjmuje przecinek i kropkę. W oryginale wpis z niewłaściwym separatorem zerował ją bez ostrzeżenia.
 - Po poprawieniu bieżącej tury nowe pomiary dostają poprawioną deklinację.

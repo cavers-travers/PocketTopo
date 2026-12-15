@@ -1141,4 +1141,8 @@ AAABAAAACw==</value></data><data name="&gt;&gt;menuLOff.Type" xml:space="preserv
   <data name="dataGridTextBoxColumn7.MappingName" xml:space="preserve"><value>Decl</value></data>
   <data name="dataGridTextBoxColumn7.Width" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"><value>44</value></data>
 <data name="menuSplitTrip.Text" xml:space="preserve"><value>Declination from here...</value></data>
+<data name="dataGridTextBoxColumn8.HeaderText" xml:space="preserve"><value>  Date</value></data>
+<data name="dataGridTextBoxColumn8.MappingName" xml:space="preserve"><value>Date</value></data>
+<data name="dataGridTextBoxColumn8.Width" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"><value>64</value></data>
+<data name="menuAutoDate.Text" xml:space="preserve"><value>New trip on new day</value></data>
 </root>
