@@ -13,6 +13,9 @@ internal class TripForm : Form
 
 	private bool canceled;
 
+	/// <summary>Wiersz, od ktorego zmieniamy ture; -1 = cala tura.</summary>
+	private int splitRow = -1;
+
 	private Angle decl;
 
 	private bool auto;
@@ -115,6 +118,14 @@ internal class TripForm : Form
 		}
 	}
 
+	/// <summary>Zmiana danych tury tylko od podanego wiersza w dol.</summary>
+	internal TripForm(Trip trip, Survey survey, int splitRow, string title)
+		: this(trip, survey, writable: true)
+	{
+		this.splitRow = splitRow;
+		Text = title;
+	}
+
 	private void Form_Closing(object sender, CancelEventArgs e)
 	{
 		if (!canceled)
@@ -122,9 +133,20 @@ internal class TripForm : Form
 			DateTime value = dateTimePicker.Value;
 			Angle val = decl;
 			auto = checkBoxAuto.Checked;
-			Trip.SetAng(ref val, textDecl.Text);
+			if (!Trip.SetAng(ref val, textDecl.Text))
+			{
+				// Niepoprawna liczba: okno zostaje otwarte ("Anuluj" zamyka bez zmian).
+				e.Cancel = true;
+				textDecl.Focus();
+				textDecl.SelectAll();
+				return;
+			}
 			string text = textComment.Text;
-			if (trip == null)
+			if (splitRow >= 0)
+			{
+				survey.SplitTrip(splitRow, value, auto, val, text);
+			}
+			else if (trip == null)
 			{
 				ID nextId = Config.nextId;
 				nextId = new ID(textNextId.Text);

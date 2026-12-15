@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:element name="root" msdata:IsDataSet="true">
@@ -118,4 +118,5 @@
   <data name="menuR2O.Text" xml:space="preserve"><value>-&gt; Plan</value></data>
   <data name="menuO2D.Text" xml:space="preserve"><value>-&gt; Données</value></data>
   <data name="menuR2M.Text" xml:space="preserve"><value>-&gt; Aperçu</value></data>
-  </root>
+  <data name="menuSplitTrip.Text" xml:space="preserve"><value>Déclinaison à partir d'ici...</value></data>
+</root>

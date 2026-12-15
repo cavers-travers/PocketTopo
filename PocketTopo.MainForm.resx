@@ -1140,4 +1140,5 @@ AAABAAAACw==</value></data><data name="&gt;&gt;menuLOff.Type" xml:space="preserv
   <data name="dataGridTextBoxColumn7.HeaderText" xml:space="preserve"><value> Decl</value></data>
   <data name="dataGridTextBoxColumn7.MappingName" xml:space="preserve"><value>Decl</value></data>
   <data name="dataGridTextBoxColumn7.Width" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"><value>44</value></data>
+<data name="menuSplitTrip.Text" xml:space="preserve"><value>Declination from here...</value></data>
 </root>

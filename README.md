@@ -25,6 +25,8 @@ W kompilacji na PC są pomijane, ale zostają w źródłach.
 
 - Tabela ma kolumnę „Dekl.” z deklinacją magnetyczną. Pierwszy wiersz każdej tury jest wyróżniony.
   Wartość można zmienić w tabeli; zmiana dotyczy całej tury i można ją cofnąć.
+- Prawy przycisk na wierszu → „Deklinacja od tego wiersza…” zmienia deklinację (a także datę i komentarz)
+  tylko od tego wiersza w dół, do końca tury. Powtórzone pomiary tego samego ciągu zostają razem.
 - Deklinację tury oznaczonej jako „auto” można zmienić (w oryginale pole było zablokowane).
 - Deklinacja przyjmuje przecinek i kropkę. W oryginale wpis z niewłaściwym separatorem zerował ją bez ostrzeżenia.
 - Po poprawieniu bieżącej tury nowe pomiary dostają poprawioną deklinację.

@@ -161,10 +161,13 @@ internal class Trip
 			trip.automatic = false;
 		}
 		trip.Comment = Config.tripComment;
-		int num = list.Count - 1;
-		if (num >= boundary && trip.Equals((Trip)list[num]))
+		// Szukamy wsrod wszystkich tur pliku, bo po podziale biezaca nie musi byc ostatnia.
+		for (int num = list.Count - 1; num >= boundary; num--)
 		{
-			return (short)num;
+			if (trip.Equals((Trip)list[num]))
+			{
+				return (short)num;
+			}
 		}
 		return (short)list.Add(trip);
 	}

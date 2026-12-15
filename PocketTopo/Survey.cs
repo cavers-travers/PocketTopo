@@ -264,10 +264,15 @@ public class Survey
 		}
 	}
 
-	/// <summary>Zaklada ture dla pomiarow, ktore dotad nie mialy zadnej (trip = -1).</summary>
+	/// <summary>
+	/// Przenosi pomiary od wiersza "first" w dol z ich dotychczasowej tury
+	/// (orig; null = pomiary bez tury) do nowej tury "trip".
+	/// </summary>
 	private class NewTripOp : Undoable
 	{
 		private BindingSource data;
+
+		private Trip orig;
 
 		private Trip trip;
 
@@ -275,29 +280,67 @@ public class Survey
 
 		private bool done;
 
-		internal NewTripOp(BindingSource data, int first, Trip trip)
+		internal NewTripOp(BindingSource data, int first, Trip orig, Trip trip)
 		{
 			obj = (this.data = data);
+			this.orig = orig;
 			this.trip = trip;
 			for (int i = first; i < data.Count; i++)
 			{
-				if (((Station)data[i]).trip < 0)
+				if (Trip.ByIndex(((Station)data[i]).trip) == orig)
 				{
 					stations.Add(data[i]);
 				}
 			}
 		}
 
-		internal override bool Do()
+		private void Move(short idx)
 		{
-			short num = (short)(done ? (-1) : Trip.AddTrip(trip));
 			foreach (Station station in stations)
 			{
-				station.trip = num;
+				station.trip = idx;
 			}
-			if (done)
+		}
+
+		private bool InUse(short idx)
+		{
+			foreach (Station station in data)
 			{
-				Trip.RemoveLast(trip);
+				if (station.trip == idx)
+				{
+					return true;
+				}
+			}
+			return false;
+		}
+
+		internal override bool Do()
+		{
+			short num = trip.Idx();
+			if (!done)
+			{
+				if (num < 0)
+				{
+					num = (short)Trip.AddTrip(trip);
+				}
+				Move(num);
+				if (orig != null && orig.IsCurrent())
+				{
+					trip.MakeCurrent();
+				}
+			}
+			else
+			{
+				if (orig != null && trip.IsCurrent())
+				{
+					orig.MakeCurrent();
+				}
+				Move((short)((orig != null) ? orig.Idx() : (-1)));
+				// W miedzyczasie mogly dojsc nowe pomiary z przyrzadu.
+				if (!InUse(num))
+				{
+					Trip.RemoveLast(trip);
+				}
 			}
 			done = !done;
 			data.ResetBindings(metadataChanged: false);
@@ -1801,7 +1844,43 @@ public class Survey
 		trip.Date = Config.tripDate;
 		trip.Comment = Config.tripComment;
 		trip.DeclCorr = val;
-		undo.DoOp(new NewTripOp(database, dataBoundary, trip));
+		undo.DoOp(new NewTripOp(database, dataBoundary, null, trip));
+	}
+
+	/// <summary>
+	/// Zmienia dane tury (w tym deklinacje) tylko od podanego wiersza w dol:
+	/// dalsze pomiary tej samej tury trafiaja do nowej.
+	/// </summary>
+	internal void SplitTrip(int row, DateTime date, bool auto, Angle decl, string comment)
+	{
+		if (!Writable(database, row))
+		{
+			return;
+		}
+		// Nie rozdzielamy powtorzonych pomiarow tego samego ciagu.
+		row = Math.Max(First(database, row, rev: true), dataBoundary);
+		short idx = ((Station)database[row]).trip;
+		Trip orig = Trip.ByIndex(idx);
+		if (orig != null)
+		{
+			if (orig.Equals(date, auto, decl, comment))
+			{
+				return;
+			}
+			bool split = false;
+			for (int i = dataBoundary; i < row; i++)
+			{
+				split |= ((Station)database[i]).trip == idx;
+			}
+			if (!split)
+			{
+				ChangeTrip(orig, date, auto, decl, comment);
+				return;
+			}
+		}
+		Trip trip = new Trip();
+		trip.Change(date, auto, decl, comment);
+		undo.DoOp(new NewTripOp(database, row, orig, trip));
 	}
 
 	internal void Increment(int row, int col, int inc)

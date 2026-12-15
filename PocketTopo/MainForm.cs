@@ -246,6 +246,8 @@ internal class MainForm : Form
 
 	private MenuItem menuSTrip;
 
+	private MenuItem menuSplitTrip;
+
 	private MenuItem menuSep8;
 
 	private ToolBarButton toolBarMap;
@@ -570,6 +572,7 @@ internal class MainForm : Form
 		this.dataContextMenu = new System.Windows.Forms.ContextMenu();
 		this.menuComment = new System.Windows.Forms.MenuItem();
 		this.menuSTrip = new System.Windows.Forms.MenuItem();
+		this.menuSplitTrip = new System.Windows.Forms.MenuItem();
 		this.menuSep4 = new System.Windows.Forms.MenuItem();
 		this.menuInsert = new System.Windows.Forms.MenuItem();
 		this.menuDelete = new System.Windows.Forms.MenuItem();
@@ -892,6 +895,7 @@ internal class MainForm : Form
 		this.imageList.Images.Add((System.Drawing.Image)resources.GetObject("resource13"));
 		this.dataContextMenu.MenuItems.Add(this.menuComment);
 		this.dataContextMenu.MenuItems.Add(this.menuSTrip);
+		this.dataContextMenu.MenuItems.Add(this.menuSplitTrip);
 		this.dataContextMenu.MenuItems.Add(this.menuSep4);
 		this.dataContextMenu.MenuItems.Add(this.menuInsert);
 		this.dataContextMenu.MenuItems.Add(this.menuDelete);
@@ -913,6 +917,8 @@ internal class MainForm : Form
 		this.menuComment.Click += new System.EventHandler(this.menuComment_Click);
 		resources.ApplyResources(this.menuSTrip, "menuSTrip");
 		this.menuSTrip.Click += new System.EventHandler(this.menuSTrip_Click);
+		resources.ApplyResources(this.menuSplitTrip, "menuSplitTrip");
+		this.menuSplitTrip.Click += new System.EventHandler(this.menuSplitTrip_Click);
 		resources.ApplyResources(this.menuSep4, "menuSep4");
 		resources.ApplyResources(this.menuInsert, "menuInsert");
 		this.menuInsert.Click += new System.EventHandler(this.menuInsert_Click);
@@ -2463,6 +2469,7 @@ internal class MainForm : Form
 		}
 		menuComment.Enabled = row >= 0;
 		menuSTrip.Enabled = row >= 0 && ((Station)database[row]).trip >= 0;
+		menuSplitTrip.Enabled = Survey.Writable(database, row);
 		menuDelete.Enabled = Survey.Writable(database, row);
 		menuInsert.Enabled = (row < 0 && hitTestInfo.Type != DataGrid.HitTestType.ColumnHeader) || Survey.Writable(database, row);
 		menuCopy.Enabled = row >= 0;
@@ -2537,6 +2544,23 @@ internal class MainForm : Form
 				Form form = new TripForm(Trip.ByIndex(station.trip), survey, Survey.Writable(database, row));
 				form.ShowDialog();
 			}
+		}
+	}
+
+	private void menuSplitTrip_Click(object sender, EventArgs e)
+	{
+		int row = dataGrid.HitTest(contextPos.X, contextPos.Y).Row;
+		if (Survey.Writable(database, row))
+		{
+			Trip trip = Trip.ByIndex(((Station)database[row]).trip);
+			if (trip == null)
+			{
+				trip = new Trip();
+				trip.Date = Config.tripDate;
+				trip.Comment = Config.tripComment;
+			}
+			using Form form = new TripForm(trip, survey, row, menuSplitTrip.Text.TrimEnd('.', '\u2026'));
+			form.ShowDialog();
 		}
 	}
 
