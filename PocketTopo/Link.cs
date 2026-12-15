@@ -51,6 +51,12 @@ internal static class Link
 		{
 			return;
 		}
+		if (Cavway.Selected)
+		{
+			CloseSerial();
+			Cavway.Open();
+			return;
+		}
 		if (port == null || port.PortName != portName)
 		{
 			Cleanup();
@@ -69,6 +75,12 @@ internal static class Link
 	}
 
 	internal static void Close()
+	{
+		Cavway.Close();
+		CloseSerial();
+	}
+
+	private static void CloseSerial()
 	{
 		if (port != null && port.IsOpen)
 		{
@@ -101,11 +113,19 @@ internal static class Link
 
 	internal static bool IsOpen()
 	{
+		if (Cavway.Selected)
+		{
+			return Cavway.IsOpen;
+		}
 		return port != null && port.IsOpen;
 	}
 
 	internal static bool IsConnected()
 	{
+		if (Cavway.Selected)
+		{
+			return Cavway.state == Cavway.State.Connected;
+		}
 		try
 		{
 			return port != null && port.IsOpen && port.DsrHolding;
@@ -122,6 +142,11 @@ internal static class Link
 		azimuth = 0;
 		incl = 0;
 		roll = 0;
+		if (Cavway.Selected)
+		{
+			Cavway.Tick(appActive && Config.autoConnect);
+			return false;
+		}
 		try
 		{
 			timer++;
@@ -217,6 +242,10 @@ internal static class Link
 
 	private static bool SendCommand(byte command)
 	{
+		if (Cavway.Selected)
+		{
+			return Cavway.SendCommand(command);
+		}
 		Open();
 		if (IsConnected())
 		{
@@ -229,11 +258,21 @@ internal static class Link
 
 	internal static bool StartCalib()
 	{
+		// Cavway kalibruje sie sam, bez udzialu programu.
+		if (Cavway.Selected)
+		{
+			return false;
+		}
 		return SendCommand(49);
 	}
 
 	internal static bool StopCalib()
 	{
+		// Cavway kalibruje sie sam, bez udzialu programu.
+		if (Cavway.Selected)
+		{
+			return false;
+		}
 		return SendCommand(48);
 	}
 
@@ -254,6 +293,10 @@ internal static class Link
 
 	internal static bool StartRead(int addr, byte[] data)
 	{
+		if (Cavway.Selected)
+		{
+			return false;
+		}
 		Open();
 		if (IsConnected())
 		{
@@ -270,6 +313,10 @@ internal static class Link
 
 	internal static bool StartWrite(int addr, byte[] data)
 	{
+		if (Cavway.Selected)
+		{
+			return false;
+		}
 		Open();
 		if (IsConnected())
 		{

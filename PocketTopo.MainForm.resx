@@ -1145,4 +1145,13 @@ AAABAAAACw==</value></data><data name="&gt;&gt;menuLOff.Type" xml:space="preserv
 <data name="dataGridTextBoxColumn8.MappingName" xml:space="preserve"><value>Date</value></data>
 <data name="dataGridTextBoxColumn8.Width" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"><value>64</value></data>
 <data name="menuAutoDate.Text" xml:space="preserve"><value>New trip on new day</value></data>
+<data name="cavway.Searching" xml:space="preserve"><value>searching for Cavway...</value></data>
+<data name="cavway.Connecting" xml:space="preserve"><value>connecting to {0}...</value></data>
+<data name="cavway.Connected" xml:space="preserve"><value>{0}</value></data>
+<data name="cavway.NotFound" xml:space="preserve"><value>Cavway not found</value></data>
+<data name="cavway.Lost" xml:space="preserve"><value>{0} disconnected</value></data>
+<data name="cavway.Failed" xml:space="preserve"><value>{0}: connection failed</value></data>
+<data name="cavway.NoBluetooth" xml:space="preserve"><value>Bluetooth is off</value></data>
+<data name="cavway.Denied" xml:space="preserve"><value>{0}: access denied (pairing?)</value></data>
+<data name="cavway.Unsupported" xml:space="preserve"><value>Bluetooth LE needs Windows 10</value></data>
 </root>

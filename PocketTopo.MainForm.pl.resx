@@ -356,4 +356,13 @@ iIiIiIiIiIgL</value></data><data name="menuR2M.Text" xml:space="preserve"><value
 <data name="menuSplitTrip.Text" xml:space="preserve"><value>Deklinacja od tego wiersza…</value></data>
 <data name="dataGridTextBoxColumn8.HeaderText" xml:space="preserve"><value>  Data</value></data>
 <data name="menuAutoDate.Text" xml:space="preserve"><value>Nowa tura przy zmianie dnia</value></data>
+<data name="cavway.Searching" xml:space="preserve"><value>szukam Cavway…</value></data>
+<data name="cavway.Connecting" xml:space="preserve"><value>łączę z {0}…</value></data>
+<data name="cavway.Connected" xml:space="preserve"><value>{0}</value></data>
+<data name="cavway.NotFound" xml:space="preserve"><value>nie znaleziono Cavway</value></data>
+<data name="cavway.Lost" xml:space="preserve"><value>{0} rozłączony</value></data>
+<data name="cavway.Failed" xml:space="preserve"><value>{0}: błąd połączenia</value></data>
+<data name="cavway.NoBluetooth" xml:space="preserve"><value>Bluetooth wyłączony</value></data>
+<data name="cavway.Denied" xml:space="preserve"><value>{0}: odmowa dostępu (parowanie?)</value></data>
+<data name="cavway.Unsupported" xml:space="preserve"><value>Bluetooth LE wymaga Windows 10</value></data>
 </root>

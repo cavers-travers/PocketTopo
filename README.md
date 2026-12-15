@@ -34,3 +34,14 @@ W kompilacji na PC są pomijane, ale zostają w źródłach.
 - Deklinacja przyjmuje przecinek i kropkę. W oryginale wpis z niewłaściwym separatorem zerował ją bez ostrzeżenia.
 - Po poprawieniu bieżącej tury nowe pomiary dostają poprawioną deklinację.
 - Na PC pole edycji komórki pojawia się w komórce, a nie poza oknem.
+
+## Cavway X1
+
+- Wybór: Opcje → Port → „Cavway X1 (BLE)”. Bluetooth Low Energy działa na Windows 10 i 11; stan połączenia widać w tytule okna.
+- Parowanie w Windows nie jest potrzebne (w przyrządzie: BLE options → Force pair = OFF).
+- Przyrząd wysyła wartości już po kalibracji. Kalibrację robi się w samym przyrządzie, program jej nie obsługuje.
+- Odbiór jest potwierdzany dopiero po wpisaniu pomiaru do tabeli. Niepotwierdzony pomiar przyrząd wysyła ponownie.
+- Data tury pochodzi z zegara przyrządu (gdy opcja „Nowa tura przy zmianie dnia” jest włączona).
+- Znaczniki (Generic, Backsight, Ridge, Feature) i ostrzeżenie ACC ERR trafiają do komentarza pomiaru.
+- Protokół: dokument producenta „Cavway X1 Communication Protocol” 1.0 (github.com/tswcmpass/Cavwaydocs).
+- Nie sprawdzono jeszcze z prawdziwym przyrządem.

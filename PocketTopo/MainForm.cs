@@ -82,6 +82,10 @@ internal class MainForm : Form
 
 	private MenuItem menuPort;
 
+	private MenuItem menuCavway;
+
+	private System.ComponentModel.ComponentResourceManager texts = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
+
 	private MenuItem menuCom1;
 
 	private MenuItem menuCom2;
@@ -520,6 +524,9 @@ internal class MainForm : Form
 		this.menuMeter = new System.Windows.Forms.MenuItem();
 		this.menuFeet = new System.Windows.Forms.MenuItem();
 		this.menuPort = new System.Windows.Forms.MenuItem();
+		this.menuCavway = new System.Windows.Forms.MenuItem();
+		this.menuCavway.Text = Cavway.PortName;
+		this.menuCavway.Click += new System.EventHandler(this.menuCavway_Click);
 		this.menuNone = new System.Windows.Forms.MenuItem();
 		this.menuCom0 = new System.Windows.Forms.MenuItem();
 		this.menuCom1 = new System.Windows.Forms.MenuItem();
@@ -745,6 +752,7 @@ internal class MainForm : Form
 		resources.ApplyResources(this.menuFeet, "menuFeet");
 		this.menuFeet.Click += new System.EventHandler(this.menuFeet_Click);
 		this.menuPort.MenuItems.Add(this.menuNone);
+		this.menuPort.MenuItems.Add(this.menuCavway);
 		this.menuPort.MenuItems.Add(this.menuCom0);
 		this.menuPort.MenuItems.Add(this.menuCom1);
 		this.menuPort.MenuItems.Add(this.menuCom2);
@@ -1372,6 +1380,7 @@ internal class MainForm : Form
 		sketchView.survey = survey;
 		sketchView.form = this;
 		XSection.survey = survey;
+		Cavway.DataReady += Cavway_DataReady;
 		timer.Enabled = true;
 		database.Add(new Station(ID.DEFAULT, ID.UNDEF, -1));
 		references.Add(new Reference(ID.DEFAULT, default));
@@ -1436,7 +1445,22 @@ internal class MainForm : Form
 
 	private void CheckAssembly(Assembly ass)
 	{
-		Type[] types = ass.GetTypes();
+		Type[] types;
+		try
+		{
+			types = ass.GetTypes();
+		}
+#if !POCKETPC
+		catch (ReflectionTypeLoadException ex)
+		{
+			// Np. typy Bluetooth LE na Windows 7.
+			types = Array.FindAll(ex.Types, t => (object)t != null);
+		}
+#endif
+		catch
+		{
+			return;
+		}
 		for (int i = 0; i < types.Length; i++)
 		{
 			if (types[i].IsSubclassOf(typeof(Extension)))
@@ -1463,7 +1487,14 @@ internal class MainForm : Form
 		string[] files = Directory.GetFiles(directoryName, "*.dll");
 		for (int i = 0; i < files.Length; i++)
 		{
-			Assembly assembly = Assembly.LoadFrom(files[i]);
+			Assembly assembly = null;
+			try
+			{
+				assembly = Assembly.LoadFrom(files[i]);
+			}
+			catch
+			{
+			}
 			if ((object)assembly != null)
 			{
 				CheckAssembly(assembly);
@@ -1672,16 +1703,19 @@ internal class MainForm : Form
 	{
 		if (Config.portName != "" && Link.Poll(out var dist, out var azimuth, out var incl, out var roll))
 		{
-			AddMeasurement(dist, azimuth, incl, roll, DateTime.Today);
+			AddMeasurement(dist, azimuth, incl, roll, DateTime.Today, null);
 		}
+		Cavway_Store(null, EventArgs.Empty);
+		ShowCavway();
 		dataSet.CheckBackup();
 	}
 
 	/// <summary>Dopisuje pomiar odebrany z przyrzadu.</summary>
-	private void AddMeasurement(int dist, short azimuth, short incl, byte roll, DateTime today)
+	private void AddMeasurement(int dist, short azimuth, short incl, byte roll, DateTime today, string comment)
 	{
 		Trip.CheckDay(today);
 		Station act = new Station(ID.UNDEF, ID.UNDEF, dist, azimuth, incl, roll, Trip.NewIdx());
+		act.comment = comment;
 		survey.AppendNew(act);
 		sketchView.Invalidate();
 		mapView.Invalidate();
@@ -2258,6 +2292,49 @@ internal class MainForm : Form
 	{
 		Config.portName = ((MenuItem)sender).Text;
 		Link.Close();
+	}
+
+	private void menuCavway_Click(object sender, EventArgs e)
+	{
+		Link.Close();
+		Config.portName = Cavway.PortName;
+		Link.Open();
+		ShowCavway();
+	}
+
+	/// <summary>Stan polaczenia z Cavway w tytule okna.</summary>
+	private void ShowCavway()
+	{
+		string text = "PocketTopo";
+		if (Cavway.Selected && Cavway.state != Cavway.State.Off)
+		{
+			string text2 = texts.GetString("cavway." + Cavway.state) ?? Cavway.state.ToString();
+			text = text + " - " + string.Format(text2, Cavway.deviceName);
+		}
+		if (Text != text)
+		{
+			Text = text;
+		}
+	}
+
+	private void Cavway_DataReady(object sender, EventArgs e)
+	{
+		try
+		{
+			BeginInvoke(new EventHandler(Cavway_Store));
+		}
+		catch
+		{
+		}
+	}
+
+	private void Cavway_Store(object sender, EventArgs e)
+	{
+		for (CavwayShot shot = Cavway.Next(); shot != null; shot = Cavway.Next())
+		{
+			AddMeasurement(shot.dist, shot.azimuth, shot.incl, shot.roll, shot.Day(DateTime.Today), shot.Comment());
+			Cavway.Stored(shot);
+		}
 	}
 
 	private void menuComX_Click(object sender, EventArgs e)

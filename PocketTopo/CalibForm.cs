@@ -265,11 +265,12 @@ internal class CalibForm : Form
 
 	private void menuMenu_Popup(object sender, EventArgs e)
 	{
-		menuStart.Enabled = Config.portName != "";
-		menuStop.Enabled = Config.portName != "";
+		bool distoX = Config.portName != "" && !Cavway.Selected;
+		menuStart.Enabled = distoX;
+		menuStop.Enabled = distoX;
 		int num = Link.Progress();
-		menuUpdate.Enabled = Config.portName != "" && !Link.Busy() && Calibrate.CoeffValid();
-		menuRead.Enabled = Config.portName != "" && !Link.Busy();
+		menuUpdate.Enabled = distoX && !Link.Busy() && Calibrate.CoeffValid();
+		menuRead.Enabled = distoX && !Link.Busy();
 		menuBT_Popup(null, e);
 	}
 

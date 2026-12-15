@@ -22,5 +22,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="System.Resources.Extensions" Version="8.0.0" />
+    <!-- Bluetooth Low Energy dla Cavway X1 (tylko Windows 10/11, na Windows 7 nieuzywane). -->
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.19041.1" />
   </ItemGroup>
 </Project>
