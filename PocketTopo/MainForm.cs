@@ -74,6 +74,8 @@ internal class MainForm : Form
 
 	private DataGridTextBoxColumn dataGridTextBoxColumn5;
 
+	private DeclColumn dataGridTextBoxColumn7;
+
 	private TextBox textData;
 
 	private MenuItem menuPort;
@@ -669,6 +671,7 @@ internal class MainForm : Form
 		this.dataGridTextBoxColumn4 = new System.Windows.Forms.DataGridTextBoxColumn();
 		this.dataGridTextBoxColumn5 = new System.Windows.Forms.DataGridTextBoxColumn();
 		this.dataGridTextBoxColumn6 = new System.Windows.Forms.DataGridTextBoxColumn();
+		this.dataGridTextBoxColumn7 = new PocketTopo.DeclColumn();
 		this.timer = new System.Windows.Forms.Timer();
 		this.openFileDialog = new System.Windows.Forms.OpenFileDialog();
 		this.saveFileDialog = new System.Windows.Forms.SaveFileDialog();
@@ -1181,6 +1184,7 @@ internal class MainForm : Form
 		this.dataGridTableStyle1.GridColumnStyles.Add(this.dataGridTextBoxColumn4);
 		this.dataGridTableStyle1.GridColumnStyles.Add(this.dataGridTextBoxColumn5);
 		this.dataGridTableStyle1.GridColumnStyles.Add(this.dataGridTextBoxColumn6);
+		this.dataGridTableStyle1.GridColumnStyles.Add(this.dataGridTextBoxColumn7);
 		this.dataGridTableStyle1.MappingName = "Station";
 		resources.ApplyResources(this.dataGridTextBoxColumn1, "dataGridTextBoxColumn1");
 		resources.ApplyResources(this.dataGridTextBoxColumn2, "dataGridTextBoxColumn2");
@@ -1188,6 +1192,7 @@ internal class MainForm : Form
 		resources.ApplyResources(this.dataGridTextBoxColumn4, "dataGridTextBoxColumn4");
 		resources.ApplyResources(this.dataGridTextBoxColumn5, "dataGridTextBoxColumn5");
 		resources.ApplyResources(this.dataGridTextBoxColumn6, "dataGridTextBoxColumn6");
+		resources.ApplyResources(this.dataGridTextBoxColumn7, "dataGridTextBoxColumn7");
 		this.timer.Interval = 1000;
 		this.timer.Tick += new System.EventHandler(this.timer_Tick);
 		resources.ApplyResources(this.openFileDialog, "openFileDialog");
@@ -1387,6 +1392,8 @@ internal class MainForm : Form
 		if ((object)eventInfo != null)
 		{
 			pcLayout = true;
+			// Miejsce na dodatkowa kolumne deklinacji.
+			ClientSize = new Size(ClientSize.Width + dataGridTextBoxColumn7.Width + 20, ClientSize.Height);
 			eventInfo.AddEventHandler(mapView, new MouseEventHandler(MouseWheel));
 			eventInfo.AddEventHandler(sketchView, new MouseEventHandler(MouseWheel));
 		}
@@ -1897,6 +1904,12 @@ internal class MainForm : Form
 			}
 			catch
 			{
+			}
+			if (num3 <= 0)
+			{
+				// PC: brak klawiatury ekranowej, ogranicza nas tylko wysokosc panelu.
+				// (W oryginale pole edycji trafialo wtedy poza okno i nie bylo go widac.)
+				num3 = textData.Parent.ClientSize.Height;
 			}
 			if (num2 + num > num3)
 			{

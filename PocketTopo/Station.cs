@@ -17,6 +17,8 @@ public class Station : IComparable
 		readOnly = 0x80
 	}
 
+	internal const int DeclCol = 6;
+
 	internal static bool error;
 
 	internal static Survey survey;
@@ -144,6 +146,19 @@ public class Station : IComparable
 				return readOnly ? "+" : "*";
 			}
 			return readOnly ? "-" : "";
+		}
+	}
+
+	/// <summary>Deklinacja tury, do ktorej nalezy ten pomiar (kolumna tabeli).</summary>
+	public string Decl
+	{
+		get
+		{
+			return Trip.DeclText(trip);
+		}
+		set
+		{
+			survey.Change(survey.database, survey.database.Position, DeclCol, value);
 		}
 	}
 
@@ -405,6 +420,7 @@ public class Station : IComparable
 			2 => Dist, 
 			3 => Azimuth, 
 			4 => Incl, 
+			DeclCol => Decl, 
 			_ => (comment == null) ? "" : comment, 
 		};
 	}

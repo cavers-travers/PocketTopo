@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:element name="root" msdata:IsDataSet="true">
@@ -352,4 +352,5 @@ gID/gAAA/4AAgP+AgAD/wMDA/4CAgP8AAP//AP8A/wD/////AAD//wD/////AP//////iIiIiIiI
 iIiP////////+I/////////4jwAA8ADwAPiP////////+I8AAPAA8AD4j/////////iPAADwAPAA
 +I/////////4jwAA8ADwAPiP////////+I8AAPAA8AD4j/////////iPAADwAPAA+I/////////4
 iIiIiIiIiIgL</value></data><data name="menuR2M.Text" xml:space="preserve"><value>Plan</value></data>
-  </root>
+  <data name="dataGridTextBoxColumn7.HeaderText" xml:space="preserve"><value> Dekl.</value></data>
+</root>

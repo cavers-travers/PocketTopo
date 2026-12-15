@@ -264,8 +264,51 @@ public class Survey
 		}
 	}
 
+	/// <summary>Zaklada ture dla pomiarow, ktore dotad nie mialy zadnej (trip = -1).</summary>
+	private class NewTripOp : Undoable
+	{
+		private BindingSource data;
+
+		private Trip trip;
+
+		private ArrayList stations = new ArrayList();
+
+		private bool done;
+
+		internal NewTripOp(BindingSource data, int first, Trip trip)
+		{
+			obj = (this.data = data);
+			this.trip = trip;
+			for (int i = first; i < data.Count; i++)
+			{
+				if (((Station)data[i]).trip < 0)
+				{
+					stations.Add(data[i]);
+				}
+			}
+		}
+
+		internal override bool Do()
+		{
+			short num = (short)(done ? (-1) : Trip.AddTrip(trip));
+			foreach (Station station in stations)
+			{
+				station.trip = num;
+			}
+			if (done)
+			{
+				Trip.RemoveLast(trip);
+			}
+			done = !done;
+			data.ResetBindings(metadataChanged: false);
+			return true;
+		}
+	}
+
 	private class ChgTripOp : Undoable
 	{
+		private BindingSource data;
+
 		private Trip trip;
 
 		private DateTime date;
@@ -276,8 +319,9 @@ public class Survey
 
 		private string comment;
 
-		internal ChgTripOp(Trip trip, DateTime date, bool auto, Angle decl, string comment)
+		internal ChgTripOp(BindingSource data, Trip trip, DateTime date, bool auto, Angle decl, string comment)
 		{
+			this.data = data;
 			obj = (this.trip = trip);
 			this.date = date;
 			this.auto = auto;
@@ -291,8 +335,15 @@ public class Survey
 			bool autoDecl = trip.AutoDecl;
 			Angle declCorr = trip.DeclCorr;
 			string text = trip.Comment;
+			bool current = trip.IsCurrent();
 			if (trip.Change(date, auto, decl, comment))
 			{
+				if (current)
+				{
+					// Nowe pomiary maja trafiac do tej samej, poprawionej tury.
+					trip.MakeCurrent();
+				}
+				data.ResetBindings(metadataChanged: false);
 				date = dateTime;
 				decl = declCorr;
 				auto = autoDecl;
@@ -1714,8 +1765,43 @@ public class Survey
 	{
 		if (Writable(data, row))
 		{
+			if (data == database && col == Station.DeclCol)
+			{
+				ChangeDecl(row, text);
+				return;
+			}
 			undo.DoOp(new ChangeOp(data, row, col, text));
 		}
+	}
+
+	/// <summary>
+	/// Zmiana deklinacji z tabeli. Deklinacja nalezy do tury, wiec zmiana
+	/// dotyczy wszystkich pomiarow tej samej tury.
+	/// </summary>
+	private void ChangeDecl(int row, string text)
+	{
+		Station station = (Station)database[row];
+		if (text.Trim() == station.Decl)
+		{
+			return;
+		}
+		Angle val = 0;
+		if (!Trip.SetAng(ref val, text))
+		{
+			Station.error = true;
+			return;
+		}
+		Trip trip = Trip.ByIndex(station.trip);
+		if (trip != null)
+		{
+			ChangeTrip(trip, trip.Date, auto: false, val, trip.Comment);
+			return;
+		}
+		trip = new Trip();
+		trip.Date = Config.tripDate;
+		trip.Comment = Config.tripComment;
+		trip.DeclCorr = val;
+		undo.DoOp(new NewTripOp(database, dataBoundary, trip));
 	}
 
 	internal void Increment(int row, int col, int inc)
@@ -1752,6 +1838,6 @@ public class Survey
 
 	internal void ChangeTrip(Trip trip, DateTime date, bool auto, Angle decl, string comment)
 	{
-		undo.DoOp(new ChgTripOp(trip, date, auto, decl, comment));
+		undo.DoOp(new ChgTripOp(database, trip, date, auto, decl, comment));
 	}
 }

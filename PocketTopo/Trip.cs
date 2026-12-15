@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Globalization;
 using System.IO;
 
 namespace PocketTopo;
@@ -273,6 +274,42 @@ internal class Trip
 		return list.Add(t);
 	}
 
+	/// <summary>Usuwa ture, o ile jest ostatnia (numery pozostalych tur nie moga sie zmienic).</summary>
+	internal static void RemoveLast(Trip t)
+	{
+		int num = list.Count - 1;
+		if (num >= boundary && list[num] == t)
+		{
+			list.RemoveAt(num);
+		}
+	}
+
+	/// <summary>Tekst do kolumny deklinacji: wartosc, "auto" albo pusty, gdy pomiar nie ma tury.</summary>
+	internal static string DeclText(int idx)
+	{
+		Trip trip = ByIndex(idx);
+		if (trip == null)
+		{
+			return "";
+		}
+		return trip.automatic ? "auto" : GetAng(trip.declCorr);
+	}
+
+	/// <summary>Czy tura ma te same dane, co ustawienia "Aktualnej tury" dla nowych pomiarow.</summary>
+	internal bool IsCurrent()
+	{
+		Angle angle = Config.declCorr;
+		bool flag = (int)angle == -32768;
+		return Equals(Config.tripDate, flag, flag ? ((Angle)0) : angle, Config.tripComment);
+	}
+
+	internal void MakeCurrent()
+	{
+		Config.tripDate = date;
+		Config.declCorr = (automatic ? ((Angle)(-32768)) : declCorr);
+		Config.tripComment = Comment;
+	}
+
 	internal static string GetAng(Angle val)
 	{
 		double num = val.ToUnit(Config.fullCircle);
@@ -286,14 +323,26 @@ internal class Trip
 		return text;
 	}
 
-	internal static void SetAng(ref Angle val, string s)
+	/// <summary>
+	/// Zamienia tekst na kat. Przyjmuje przecinek i kropke dziesietna.
+	/// Gdy tekst nie jest liczba, zwraca false i nie zmienia wartosci.
+	/// </summary>
+	internal static bool SetAng(ref Angle val, string s)
 	{
 		try
 		{
-			val = new Angle(float.Parse(s), Config.fullCircle);
+			string sep = NumberFormatInfo.CurrentInfo.NumberDecimalSeparator;
+			float num = float.Parse(s.Trim().Replace(",", sep).Replace(".", sep));
+			if (!(Math.Abs(num) < (float)Config.fullCircle))
+			{
+				return false;
+			}
+			val = new Angle(num, Config.fullCircle);
+			return true;
 		}
 		catch
 		{
+			return false;
 		}
 	}
 }

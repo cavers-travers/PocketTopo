@@ -100,6 +100,9 @@ internal class TripForm : Form
 		{
 			checkBoxAuto.Checked = false;
 		}
+		// W oryginale pole "auto" bylo zawsze zablokowane, wiec deklinacji tury
+		// oznaczonej jako automatyczna nie dalo sie zmienic.
+		checkBoxAuto.Enabled = writable && auto;
 		if (writable)
 		{
 			try
@@ -117,7 +120,7 @@ internal class TripForm : Form
 		if (!canceled)
 		{
 			DateTime value = dateTimePicker.Value;
-			Angle val = 0;
+			Angle val = decl;
 			auto = checkBoxAuto.Checked;
 			Trip.SetAng(ref val, textDecl.Text);
 			string text = textComment.Text;

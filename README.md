@@ -20,3 +20,12 @@ Gotowy program jest w `bin\Release\net48\`. Do innego komputera trzeba skopiowa�
 
 Fragmenty działające tylko na Pocket PC (.NET Compact Framework) są otoczone blokami `#if POCKETPC`.
 W kompilacji na PC są pomijane, ale zostają w źródłach.
+
+## Zmiany względem PocketTopo 1.372
+
+- Tabela ma kolumnę „Dekl.” z deklinacją magnetyczną. Pierwszy wiersz każdej tury jest wyróżniony.
+  Wartość można zmienić w tabeli; zmiana dotyczy całej tury i można ją cofnąć.
+- Deklinację tury oznaczonej jako „auto” można zmienić (w oryginale pole było zablokowane).
+- Deklinacja przyjmuje przecinek i kropkę. W oryginale wpis z niewłaściwym separatorem zerował ją bez ostrzeżenia.
+- Po poprawieniu bieżącej tury nowe pomiary dostają poprawioną deklinację.
+- Na PC pole edycji komórki pojawia się w komórce, a nie poza oknem.
