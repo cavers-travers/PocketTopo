@@ -214,7 +214,7 @@ internal class VisualTopoExp : Exporter
 		try
 		{
 			using FileStream stream = File.Open(name, FileMode.Create);
-			using TextWriter textWriter = new StreamWriter(stream, Encoding.Default);
+			using TextWriter textWriter = new StreamWriter(stream, Ansi);
 			wr = textWriter;
 			WriteList();
 			textWriter.Close();

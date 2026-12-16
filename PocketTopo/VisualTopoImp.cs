@@ -361,7 +361,7 @@ internal class VisualTopoImp : Importer
 		{
 			using (FileStream stream = File.OpenRead(name))
 			{
-				using TextReader textReader = new StreamReader(stream, Encoding.Default);
+				using TextReader textReader = new StreamReader(stream, Ansi);
 				rd = textReader;
 				Open();
 				trip = null;

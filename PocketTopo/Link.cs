@@ -207,6 +207,7 @@ internal static class Link
 									dist = (dist - 90000) * 10;
 								}
 								return true;
+#if !MOBILE
 							case 2:
 								Calibrate.AddG((short)dist, azimuth, incl);
 								break;
@@ -214,6 +215,7 @@ internal static class Link
 								Calibrate.AddM((short)dist, azimuth, incl);
 								Calibrate.Evaluate(evaluate: false);
 								break;
+#endif
 							}
 						}
 					}

@@ -1,0 +1,306 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Android.App;
+using Android.Content;
+using Android.Content.PM;
+using Android.Widget;
+using static PocketTopo.Dialogs;
+
+namespace PocketTopo;
+
+/// <summary>Polecenia tabel, mapy, szkicow, opcji i przyrzadu.</summary>
+public partial class MainActivity
+{
+	private void DataClick(int row, int col)
+	{
+		if (row >= main.database.Count)
+		{
+			return;
+		}
+		main.survey.selectedRow = Survey.First(main.database, row, rev: false);
+		dataTable.NotifyDataSetChanged();
+		EditCell(main.database, row, col);
+	}
+
+	private void EditCell(System.Windows.Forms.BindingSource data, int row, int col)
+	{
+		if (row >= data.Count)
+		{
+			return;
+		}
+		if (!Survey.Writable(data, row))
+		{
+			Toast.MakeText(this, L.T("Ten wiersz pochodzi z innego pliku (tylko do odczytu)", "This row belongs to another file (read only)"), ToastLength.Short).Show();
+			return;
+		}
+		Station station = (Station)data[row];
+		bool shots = data == main.database;
+		string[] names = shots
+			? new string[] { L.T("Od", "From"), L.T("Do", "To"), L.T("Długość", "Distance") + " [" + Config.unitCh + "]", L.T("Azymut", "Azimuth"), L.T("Nachylenie", "Inclination"), L.T("Komentarz", "Comment"), L.T("Deklinacja", "Declination"), L.T("Data (RRRR.MM.DD)", "Date (YYYY.MM.DD)") }
+			: new string[] { L.T("Punkt", "Station"), L.T("Wschód [m]", "East [m]"), L.T("Północ [m]", "North [m]"), L.T("Wysokość [m]", "Altitude [m]"), "", L.T("Komentarz", "Comment") };
+		string hint = (shots && col >= Station.DeclCol) ? L.T("Zmiana dotyczy całej tury. Aby zmienić tylko od tego wiersza w dół, przytrzymaj wiersz.", "Applies to the whole trip. To change it only from this row down, long-press the row.") : null;
+		int last = shots ? 4 : 3;
+		Action next = null;
+		if (col <= last)
+		{
+			next = delegate
+			{
+				NextCell(data, row, col, last);
+			};
+		}
+		string old = station.Get(col);
+		Edit(this, station.Get(0) + (shots ? (" " + station.Get(1)) : "") + "   " + names[col], hint, old, col != TableAdapter.CommentCol, delegate(string text)
+		{
+			// Bez zmiany nic nie zapisujemy: zaokraglony tekst zepsulby dokladna wartosc.
+			bool ok = text == old || main.Change(data, row, col, text);
+			RefreshAll();
+			return ok;
+		}, next);
+	}
+
+	/// <summary>Przejscie do nastepnej komorki, a za ostatnia - do nowego wiersza.</summary>
+	private void NextCell(System.Windows.Forms.BindingSource data, int row, int col, int last)
+	{
+		if (col < last)
+		{
+			EditCell(data, row, col + 1);
+			return;
+		}
+		bool shots = data == main.database;
+		if (row + 1 >= data.Count)
+		{
+			if (shots)
+			{
+				main.InsertRow(-1);
+			}
+			else
+			{
+				main.InsertReference(-1);
+			}
+		}
+		if (shots)
+		{
+			main.survey.selectedRow = row + 1;
+		}
+		EditCell(data, row + 1, 0);
+	}
+
+	private void DataMenu(int row, int col)
+	{
+		if (row >= main.database.Count)
+		{
+			return;
+		}
+		Survey survey = main.survey;
+		survey.Update();
+		Station station = (Station)main.database[row];
+		Station shot = (Station)main.database[Survey.First(main.database, row, rev: true)];
+		Trip trip = Trip.ByIndex(station.trip);
+		bool writable = Survey.Writable(main.database, row);
+		survey.selectedRow = Survey.First(main.database, row, rev: false);
+		dataTable.NotifyDataSetChanged();
+		string id = ((col == 0 && station.from != ID.UNDEF) ? station.from : ((col == 1 && station.to != ID.UNDEF) ? station.to : station.num)).ToString();
+		Menu(this, station.From + "  " + station.To + "  " + station.Dist,
+			new Command(L.T("Komentarz…", "Comment…"), () => EditCell(main.database, row, TableAdapter.CommentCol), writable),
+			new Command(survey.ToBack(row) ? L.T("Zmień kierunek ( <- )", "Turn direction ( <- )") : L.T("Zrób ciąg ( -> )", "Turn to leg ( -> )"), () => survey.TurnToBranch(row), writable),
+			new Command(L.T("Numeruj stąd w dół", "Renumber from here"), () => survey.Renumber(row), writable && row > 0),
+			new Command(L.T("Nowy ciąg od ", "Start here: ") + id, () => main.StartHere(row, col), id != ""),
+			new Command(L.T("Kontynuuj od ", "Continue here: ") + id, () => main.ContinueHere(row, col), id != ""),
+			new Command(L.T("Zakończ na ", "End here: ") + id, () => main.EndHere(row, col), id != ""),
+			new Command(L.T("Tura tego pomiaru…", "Trip of this shot…"), () => TripData(this, main, trip, -1, writable, RefreshAll), trip != null),
+			new Command(L.T("Tura od tego wiersza w dół…", "Trip from this row down…"), () => TripData(this, main, trip ?? Trip.FromConfig(), row, true, RefreshAll), writable),
+			new Command(L.T("Wstaw wiersz powyżej", "Insert row above"), () => main.InsertRow(row), writable),
+			new Command(L.T("Usuń wiersz", "Delete row"), () => survey.Delete(main.database, row), writable),
+			new Command(L.T("Kopiuj: ", "Copy: ") + station.Get(col), () => main.clipboard = station.Get(col), station.Get(col) != ""),
+			new Command(L.T("Wklej: ", "Paste: ") + main.clipboard, () => main.Change(main.database, row, col, main.clipboard), writable && main.clipboard != null),
+			new Command(L.T("Pokaż na mapie", "Show on map"), () => GoTo(shot, Map)),
+			new Command(L.T("Pokaż na planie", "Show on plan"), () => GoTo(shot, Plan), Config.paintAll || !shot.readOnly),
+			new Command(L.T("Pokaż na przekroju", "Show on side view"), () => GoTo(shot, Side), !shot.readOnly));
+	}
+
+	private void RefsMenu(int row, int col)
+	{
+		if (row >= main.references.Count)
+		{
+			return;
+		}
+		main.survey.Update();
+		Reference reference = (Reference)main.references[row];
+		bool writable = Survey.Writable(main.references, row);
+		bool named = reference.num != ID.UNDEF;
+		Menu(this, reference.Id,
+			new Command(L.T("Komentarz…", "Comment…"), () => EditCell(main.references, row, TableAdapter.CommentCol), writable),
+			new Command(L.T("Nowy ciąg od tego punktu", "Start here"), delegate
+			{
+				main.StartHere(reference.num);
+				Show(Data);
+			}, named),
+			new Command(L.T("Wstaw wiersz powyżej", "Insert row above"), () => main.InsertReference(row), writable),
+			new Command(L.T("Usuń wiersz", "Delete row"), () => main.survey.Delete(main.references, row), writable),
+			new Command(L.T("Pokaż na mapie", "Show on map"), () => GoTo(reference, Map), named),
+			new Command(L.T("Pokaż na planie", "Show on plan"), () => GoTo(reference, Plan), named),
+			new Command(L.T("Pokaż na przekroju", "Show on side view"), () => GoTo(reference, Side), named));
+	}
+
+	private void GoTo(Station station, int num)
+	{
+		main.survey.Update();
+		if (num == Map)
+		{
+			main.mapMap.SetOrigin(station.x, station.y);
+		}
+		else
+		{
+			main.outlineMap.SetOrigin(station.x, station.y);
+			main.sideviewMap.SetOrigin(station.d, station.h);
+		}
+		Show(num);
+	}
+
+	private void GoToTable(Station station)
+	{
+		if (station is Reference)
+		{
+			Show(Refs);
+			refsList.SetSelection(Math.Max(0, station.idx));
+		}
+		else
+		{
+			main.survey.selectedRow = station.idx;
+			Show(Data);
+			dataList.SetSelection(Math.Max(0, station.idx - 2));
+		}
+	}
+
+	private void MapMenu(int x, int y)
+	{
+		main.mapMap.Screen2World(x, y, out var wx, out var wy);
+		Station s = main.survey.Nearest(wx, wy, main.mapMap.Delta, all: true, null, main.mapView.tapped);
+		Menu(this, (s != null) ? s.num.ToString() : L.T("Mapa", "Map"),
+			new Command(L.T("Pokaż w danych", "Show in data"), () => GoToTable(s), s != null && s.idx >= 0),
+			new Command(L.T("Pokaż na planie", "Show on plan"), () => GoTo(s, Plan), s != null && (Config.paintAll || !s.readOnly)),
+			new Command(L.T("Pokaż na przekroju", "Show on side view"), () => GoTo(s, Side), s != null && !s.readOnly),
+			new Command(L.T("Wyrównaj pętle", "Close loops"), () => Loops(close: true)),
+			new Command(L.T("Cofnij wyrównanie pętli", "Reset loops"), () => Loops(close: false)),
+			new Command(L.T("Opcje…", "Options…"), Options));
+	}
+
+	private void Loops(bool close)
+	{
+		main.survey.CloseLoops(close, all: true);
+		main.Refresh();
+	}
+
+	private void SketchMenu(int x, int y)
+	{
+		Survey survey = main.survey;
+		bool side = tab == Side;
+		Mapping map = side ? main.sideviewMap : main.outlineMap;
+		map.Screen2World(x, y, out var wx, out var wy);
+		Station s = side ? survey.DefiningStation(survey.NearestSide(wx, wy, map.Delta, null, main.sketchView.tapped)) : survey.Nearest(wx, wy, map.Delta, Config.paintAll, null, main.sketchView.tapped);
+		bool own = s != null && !s.readOnly;
+		bool shot = side && s != null && !(s is Reference);
+		Menu(this, (s != null) ? s.num.ToString() : (side ? L.T("Przekrój", "Side view") : L.T("Plan", "Plan")),
+			new Command(side ? L.T("Przekrój poprzeczny pionowy", "Vertical cross section") : L.T("Przekrój poprzeczny", "Cross section"), () => Section(s, hor: false), own),
+			new Command(L.T("Przekrój poziomy", "Horizontal cross section"), () => Section(s, hor: true), own && side),
+			new Command(L.T("Odbij ciąg", "Flip shot"), delegate
+			{
+				survey.Flip(s, all: false);
+				RefreshAll();
+			}, shot),
+			new Command(L.T("Odbij od tego miejsca", "Flip from here on"), delegate
+			{
+				survey.Flip(s, all: true);
+				RefreshAll();
+			}, shot),
+			new Command(L.T("Rzutowanie (wł./wył.)", "Projected (on/off)"), delegate
+			{
+				survey.Project(s);
+				RefreshAll();
+			}, shot),
+			new Command(L.T("Pokaż w danych", "Show in data"), () => GoToTable(s), s != null && s.idx >= 0),
+			new Command(L.T("Pokaż na mapie", "Show on map"), () => GoTo(s, Map), s != null),
+			new Command(L.T("Pokaż na planie", "Show on plan"), () => GoTo(s, Plan), s != null && side),
+			new Command(L.T("Pokaż na przekroju", "Show on side view"), () => GoTo(s, Side), own && !side),
+			new Command(L.T("Opcje…", "Options…"), Options));
+	}
+
+	private void Section(Station station, bool hor)
+	{
+		XSection.Create(main.survey, station, hor);
+		Toast.MakeText(this, L.T("Dotknij miejsca na przekrój poprzeczny", "Tap where the cross section should be"), ToastLength.Long).Show();
+	}
+
+	private void Options()
+	{
+		(string Text, Func<bool> Get, Action<bool> Set)[] list = new (string, Func<bool>, Action<bool>)[]
+		{
+			(L.T("Trzy zgodne pomiary = ciąg", "Three equal shots make a leg"), () => Config.smartMode, v => Config.smartMode = v),
+			(L.T("Pomiary wstecz", "Reverse (backward) shots"), () => Config.reverse, v => Config.reverse = v),
+			(L.T("Nowa tura przy zmianie dnia", "New trip on a new day"), () => Config.autoDate, v => Config.autoDate = v),
+			(L.T("Na planie także inne pliki", "Show other files on the plan"), () => Config.paintAll, v => Config.paintAll = v),
+			(L.T("Siatka na szkicach", "Grid on sketches"), () => Config.rasterVisible, v => Config.rasterVisible = v),
+			(L.T("Numery punktów na mapie", "Station IDs on the map"), () => Config.showMapId, v => Config.showMapId = v),
+			(L.T("Numery punktów na szkicach", "Station IDs on sketches"), () => Config.showSketchId, v => Config.showSketchId = v),
+			(L.T("Grube linie", "Thick lines"), () => Config.thickLines, v => Config.thickLines = v),
+			(L.T("Grady (400) zamiast stopni", "Grads (400) instead of degrees"), () => Config.fullCircle == 400, v => Config.fullCircle = v ? 400 : 360),
+			(L.T("Stopy zamiast metrów", "Feet instead of meters"), () => !Config.metricUnits, v => Config.metricUnits = !v)
+		};
+		new AlertDialog.Builder(this).SetTitle(L.T("Opcje", "Options")).SetMultiChoiceItems(list.Select(o => o.Text).ToArray(), list.Select(o => o.Get()).ToArray(), (object s, DialogMultiChoiceClickEventArgs e) =>
+		{
+			list[e.Which].Set(e.IsChecked);
+			RefreshAll();
+		}).SetPositiveButton(L.T("Zamknij", "Close"), (EventHandler<DialogClickEventArgs>)null).Show();
+	}
+
+	private void DeviceMenu()
+	{
+		bool any = Config.portName != "";
+		Menu(this, L.T("Przyrząd pomiarowy", "Instrument"),
+			new Command(L.T("Wybierz przyrząd…", "Choose instrument…"), () => WithBluetooth(ChooseDevice)),
+			new Command(L.T("Połącz", "Connect"), () => WithBluetooth(Link.Reconnect), any && !Link.IsConnected()),
+			new Command(L.T("Rozłącz", "Disconnect"), delegate
+			{
+				// Inaczej program polaczylby sie z powrotem po kilku sekundach.
+				Config.autoConnect = false;
+				Link.Close();
+				ShowStatus();
+			}, Link.IsOpen()),
+			new Command(Config.autoConnect ? L.T("Wyłącz automatyczne łączenie", "Turn auto-connect off") : L.T("Włącz automatyczne łączenie", "Turn auto-connect on"), () => Config.autoConnect = !Config.autoConnect, any),
+			new Command(L.T("Laser: włącz", "Laser on"), () => Link.LaserOn(), Link.IsConnected()),
+			new Command(L.T("Laser: wyłącz", "Laser off"), () => Link.LaserOff(), Link.IsConnected()),
+			new Command(L.T("Zmierz", "Measure"), () => Link.Measure(), Link.IsConnected()));
+	}
+
+	private void ChooseDevice()
+	{
+		List<Command> list = new List<Command>();
+		list.Add(new Command("Cavway X1", () => UseDevice(Cavway.PortName)));
+		List<string> paired = DistoLink.Paired();
+		foreach (string name in paired)
+		{
+			list.Add(new Command(name, () => UseDevice(name)));
+		}
+		if (paired.Count == 0)
+		{
+			list.Add(new Command(L.T("DistoX (najpierw sparuj go w ustawieniach Bluetooth)…", "DistoX (pair it in Bluetooth settings first)…"), () => StartActivity(new Intent(Android.Provider.Settings.ActionBluetoothSettings))));
+		}
+		list.Add(new Command(L.T("Brak", "None"), () => UseDevice("")));
+		Menu(this, L.T("Wybierz przyrząd", "Choose instrument"), list.ToArray());
+	}
+
+	private void UseDevice(string name)
+	{
+		Link.Close();
+		Config.portName = name;
+		Config.autoConnect = name != "";
+		Link.Open();
+		ShowStatus();
+	}
+
+	private void About()
+	{
+		Message(this, "PocketTopo\nAndroid " + PackageManager.GetPackageInfo(PackageName, (PackageInfoFlags)0).VersionName + "\n\n" + L.T("Na podstawie PocketTopo 1.372, autor: Beat Heeb.", "Based on PocketTopo 1.372 by Beat Heeb."));
+	}
+}

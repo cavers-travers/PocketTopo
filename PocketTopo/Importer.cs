@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 using System.Windows.Forms;
 
 namespace PocketTopo;
@@ -6,6 +7,13 @@ namespace PocketTopo;
 public abstract class Importer : Extension
 {
 	private CultureInfo inv = CultureInfo.InvariantCulture;
+
+#if MOBILE
+	/// <summary>Strona kodowa Windows dla tekstow ANSI (Encoding.Default to na Androidzie UTF-8).</summary>
+	internal static Encoding Ansi => CodePagesEncodingProvider.Instance.GetEncoding(1250);
+#else
+	internal static Encoding Ansi => Encoding.Default;
+#endif
 
 	internal static MainForm main;
 

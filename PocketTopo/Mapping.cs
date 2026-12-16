@@ -1,3 +1,4 @@
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -41,6 +42,23 @@ internal class Mapping
 	{
 		PixPerMm = 10;
 		delta = 16;
+	}
+
+	/// <summary>Ekran dotykowy: 10 punktow na mm i wiekszy zasieg trafiania palcem.</summary>
+	internal static void SetTouch()
+	{
+		PixPerMm = 10;
+		delta = 30;
+	}
+
+	/// <summary>Plynna zmiana skali; punkt (sx, sy) ekranu zostaje w miejscu.</summary>
+	internal void SetScale(double factor, int sx, int sy)
+	{
+		Screen2World(sx, sy, out var wx, out var wy);
+		scaleFact = Math.Max(1, Math.Min(50000 / PixPerMm, (int)Math.Round(factor)));
+		x0 = wx - (sx - mx) * scaleFact;
+		y0 = wy - (sy - my) * scaleFact;
+		ctrl.Invalidate();
 	}
 
 	internal string ScaleText()
@@ -317,6 +335,6 @@ internal class Mapping
 	{
 		x0 = r.r.ReadInt32();
 		y0 = r.r.ReadInt32();
-		scaleFact = r.r.ReadInt32() / PixPerMm;
+		scaleFact = Math.Max(1, r.r.ReadInt32() / PixPerMm);
 	}
 }

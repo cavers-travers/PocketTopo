@@ -44,4 +44,13 @@ W kompilacji na PC są pomijane, ale zostają w źródłach.
 - Data tury pochodzi z zegara przyrządu (gdy opcja „Nowa tura przy zmianie dnia” jest włączona).
 - Znaczniki (Generic, Backsight, Ridge, Feature) i ostrzeżenie ACC ERR trafiają do komentarza pomiaru.
 - Protokół: dokument producenta „Cavway X1 Communication Protocol” 1.0 (github.com/tswcmpass/Cavwaydocs).
-- Nie sprawdzono jeszcze z prawdziwym przyrządem.
+- Sprawdzone z prawdziwym przyrządem na Windows 11 (15.12.2026).
+
+## Android (folder Android)
+
+- `Rdzen` – zastępstwa elementów Windows; pliki z folderu `PocketTopo` są kompilowane bez kopiowania, więc poprawka w nich działa na PC i na Androidzie.
+- `Aplikacja` – ekran, dotyk, Bluetooth i pliki (Android 7.0 lub nowszy).
+- `Test` – porównanie z wersją PC: `Zgodnosc folder_z_kopiami folder_wynikow` oraz `Zgodnosc rdzen plik.top folder_roboczy`.
+- Budowanie: `bash Android/buduj.sh -c Release` (narzędzia w `../narzedzia`, klucz podpisu w `../klucz-android`).
+- Jeszcze bez: kalibracji DistoX, Toporobota, pracy w tle (usługi).
+- Nie uruchomiono jeszcze na telefonie.

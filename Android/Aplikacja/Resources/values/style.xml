@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="Wyglad" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:colorPrimary">#37474F</item>
+    <item name="android:colorPrimaryDark">#263238</item>
+    <item name="android:colorAccent">#B71C1C</item>
+    <item name="android:windowBackground">#263238</item>
+  </style>
+</resources>

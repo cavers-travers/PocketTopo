@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Ten sam test na kodzie z PC (net48) i na rdzeniu z Androida (net10.0). -->
+  <PropertyGroup>
+    <TargetFrameworks>net48;net10.0</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <StartupObject>PocketTopo.Zgodnosc</StartupObject>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <Prefer32Bit>false</Prefer32Bit>
+    <UseWindowsForms Condition="'$(TargetFramework)'=='net48'">true</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)'=='net48'">
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.19041.1" />
+    <Compile Include="..\..\PocketTopo\*.cs" Link="Wspolne\%(Filename).cs" />
+  </ItemGroup>
+  <Import Project="..\Rdzen\Rdzen.props" Condition="'$(TargetFramework)'!='net48'" />
+</Project>

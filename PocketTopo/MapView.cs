@@ -1,5 +1,7 @@
 using System.Drawing;
+#if !MOBILE
 using System.Drawing.Imaging;
+#endif
 using System.IO;
 using System.Windows.Forms;
 
@@ -25,7 +27,9 @@ internal class MapView : Control
 
 	internal Station tapped;
 
+#if !MOBILE
 	private Bitmap buffer;
+#endif
 
 	internal void Setup()
 	{
@@ -70,6 +74,20 @@ internal class MapView : Control
 		return survey.PaintOutline(map, g, clip, all: true, Config.showMapId, MainForm.shotRd, null, MainForm.black, null);
 	}
 
+#if MOBILE
+	internal void PaintDirect(Graphics g)
+	{
+		survey.Update();
+		int num = PaintAll(g, new Rectangle(0, 0, Width, Height));
+		if (first && num == 0)
+		{
+			survey.GetRef(out var num2, out var num3, out var _, out var _);
+			map.SetOrigin(num2, num3);
+			Invalidate();
+		}
+		first = false;
+	}
+#else
 	internal static void WritePict(Bitmap pict, string name)
 	{
 		string text = Path.GetExtension(name).ToLower();
@@ -116,6 +134,7 @@ internal class MapView : Control
 		}
 		first = false;
 	}
+#endif
 
 	protected override void OnMouseDown(MouseEventArgs a)
 	{

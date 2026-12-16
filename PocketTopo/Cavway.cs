@@ -258,12 +258,14 @@ internal static class Cavway
 #if POCKETPC
 		state = State.Unsupported;
 #else
+#if !MOBILE
 		// Windows 7 (6.1) nie ma obslugi BLE.
 		if (Environment.OSVersion.Version < new Version(6, 2))
 		{
 			state = State.Unsupported;
 			return;
 		}
+#endif
 		try
 		{
 			state = State.Searching;

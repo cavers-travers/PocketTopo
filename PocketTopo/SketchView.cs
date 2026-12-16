@@ -41,9 +41,11 @@ internal class SketchView : Control
 
 	private static StringFormat format = new StringFormat();
 
+#if !MOBILE
 	private Bitmap buffer;
 
 	private Graphics bufferG;
+#endif
 
 	internal void Setup(Drawing list, Mapping map, bool side)
 	{
@@ -108,6 +110,43 @@ internal class SketchView : Control
 		return num5 + list.Paint(g, clip, x, y);
 	}
 
+#if MOBILE
+	internal bool Drawing => actualLine != null;
+
+	internal int PaintDirect(Graphics g)
+	{
+		int num = PaintAll(g, new Rectangle(0, 0, Width, Height));
+		if (first && num == 0)
+		{
+			CenterRef();
+		}
+		first = false;
+		return num;
+	}
+
+	private void CenterRef()
+	{
+		survey.GetRef(out var num2, out var num3, out var h, out var d);
+		if (side)
+		{
+			num2 = d;
+			num3 = h;
+		}
+		map.SetOrigin(num2, num3);
+		Invalidate();
+	}
+
+	/// <summary>Drugi palec na ekranie: zaczeta linia jest pomylka albo sie konczy.</summary>
+	internal void BreakLine(bool remove)
+	{
+		if (actualLine != null && remove)
+		{
+			list.Undo(this);
+		}
+		actualLine = null;
+		mX = int.MinValue;
+	}
+#else
 	internal void Dump(string name)
 	{
 		Bitmap bitmap = new Bitmap(Width, Height);
@@ -152,6 +191,7 @@ internal class SketchView : Control
 		}
 		first = false;
 	}
+#endif
 
 	protected override void OnMouseDown(MouseEventArgs a)
 	{

@@ -29,12 +29,12 @@ public struct Angle
 
 	public Angle(double value)
 	{
-		this.value = (short)Math.Round(value * (32768.0 / Math.PI));
+		this.value = (short)(int)Math.Round(value * (32768.0 / Math.PI));
 	}
 
 	public Angle(double value, int unit)
 	{
-		this.value = (short)Math.Round(value * 65536.0 / (double)unit);
+		this.value = (short)(int)Math.Round(value * 65536.0 / (double)unit);
 	}
 
 	public static implicit operator Angle(int value)

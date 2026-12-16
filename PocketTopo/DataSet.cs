@@ -97,7 +97,8 @@ internal class DataSet
 
 	internal void Write(string name)
 	{
-		using FileStream output = File.Open(name, FileMode.Create);
+		// Najpierw calosc w pamieci: blad w trakcie nie moze zniszczyc istniejacego pliku.
+		using MemoryStream output = new MemoryStream();
 		using BinaryWriter binaryWriter = new BinaryWriter(output);
 		binaryWriter.Write((byte)84);
 		binaryWriter.Write((byte)111);
@@ -109,7 +110,9 @@ internal class DataSet
 		outline.Write(w);
 		sideview.Write(w);
 		binaryWriter.Write(0);
-		binaryWriter.Close();
+		binaryWriter.Flush();
+		using FileStream file = File.Open(name, FileMode.Create);
+		file.Write(output.GetBuffer(), 0, (int)output.Length);
 	}
 
 	internal bool Read(string name, bool template)
@@ -180,6 +183,15 @@ internal class DataSet
 		}
 		Cursor.Current = null;
 		return result;
+	}
+
+	/// <summary>Zapis kopii bez czekania na zegar (Android moze zamknac program w tle w kazdej chwili).</summary>
+	internal void BackupNow()
+	{
+		if (dirty > 1)
+		{
+			Write(back);
+		}
 	}
 
 	internal void CheckBackup()

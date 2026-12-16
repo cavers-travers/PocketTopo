@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android36.1</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>PocketTopo</RootNamespace>
+    <AssemblyName>PocketTopo.Android</AssemblyName>
+    <ApplicationId>pl.pockettopo.android</ApplicationId>
+    <ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'">
+    <RuntimeIdentifiers Condition="'$(RuntimeIdentifiers)'==''">android-arm64;android-arm</RuntimeIdentifiers>
+    <!-- Kompilator AOT nie radzi sobie ze znakiem ^ w nazwie folderu D:\^CLAUDE. -->
+    <RunAOTCompilation>false</RunAOTCompilation>
+  </PropertyGroup>
+  <!-- Klucz podpisu jest poza gitem; bez niego APK podpisuje klucz testowy. -->
+  <Import Project="..\..\..\klucz-android\podpis.props" Condition="Exists('..\..\..\klucz-android\podpis.props')" />
+  <Import Project="..\Rdzen\Rdzen.props" />
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);CA1422;XA4301</NoWarn>
+  </PropertyGroup>
+</Project>
