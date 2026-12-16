@@ -577,7 +577,7 @@ public class Station : IComparable
 		}
 	}
 
-	internal void PaintOutline(Mapping m, Graphics g, Pen pen, int showStat)
+	internal void PaintOutline(Mapping m, Graphics g, Pen pen, int showStat, bool wide = false)
 	{
 		m.World2Screen(x, y, out var sx, out var sy);
 		if (start != null && (flags & Flags.invisible) == 0)
@@ -606,7 +606,7 @@ public class Station : IComparable
 					pen = MainForm.shotDa;
 				}
 			}
-			g.DrawLine(pen, sx, sy, sx2, sy2);
+			Drawing.WideLine(g, pen, wide ? Config.LegWidth : pen.Width, sx, sy, sx2, sy2);
 		}
 		if (showStat > 0 && m.BigScale)
 		{
@@ -618,7 +618,7 @@ public class Station : IComparable
 		}
 	}
 
-	internal void PaintSideview(Mapping m, Graphics g, Pen pen, int showStat)
+	internal void PaintSideview(Mapping m, Graphics g, Pen pen, int showStat, bool wide = false)
 	{
 		m.World2Screen(d, h, out var sx, out var sy);
 		if (start != null && (flags & Flags.invisible) == 0)
@@ -637,7 +637,7 @@ public class Station : IComparable
 					pen = MainForm.selectedDa;
 				}
 			}
-			g.DrawLine(pen, sx, sy, sx2, sy2);
+			Drawing.WideLine(g, pen, wide ? Config.LegWidth : pen.Width, sx, sy, sx2, sy2);
 		}
 		if (showStat > 0 && m.BigScale)
 		{
@@ -983,10 +983,10 @@ public class Station : IComparable
 		}
 		else
 		{
-			p = new Point(x, y);
+			p = w.StationPoint(this);
 			if (start != null && (flags & Flags.invisible) == 0)
 			{
-				Point point = new Point(start.x, start.y);
+				Point point = w.StationPoint(start);
 				if (to == ID.UNDEF && Math.Abs((int)incl) > 8192)
 				{
 					pen = dashed;
@@ -1017,7 +1017,13 @@ public class Station : IComparable
 			{
 				for (Station station = cross; station != null; station = station.next)
 				{
-					Point point2 = new Point(x + station.dx, y - station.dy);
+					int num = station.dx;
+					int num2 = station.dy;
+					if ((w.opt & DXFWriter.Options.NODECL) != 0)
+					{
+						Angle.ToRect(station.dd, station.azimuth, out num, out num2);
+					}
+					Point point2 = new Point(x + num, y - num2);
 					Pen pen = MainForm.shotXs;
 					if (Math.Abs((int)station.incl) > 8192)
 					{

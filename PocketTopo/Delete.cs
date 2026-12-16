@@ -5,7 +5,7 @@ namespace PocketTopo;
 
 internal class Delete : Element
 {
-	private Element deleted;
+	internal Element deleted;
 
 	internal static void AddNew(Drawing list, Element e)
 	{

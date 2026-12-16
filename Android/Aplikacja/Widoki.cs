@@ -121,7 +121,7 @@ internal class DrawView : View
 		CancelLongPress2();
 		if (started)
 		{
-			if (control is SketchView sketch && sketch.Drawing)
+			if (control is SketchView sketch && sketch.LineStarted)
 			{
 				sketch.BreakLine(e.EventTime - startTime < 300);
 			}
@@ -240,7 +240,8 @@ internal class ToolButton : View
 	{
 		Move,
 		Pen,
-		Erase
+		Erase,
+		Pin
 	}
 
 	private readonly Kind kind;
@@ -290,6 +291,14 @@ internal class ToolButton : View
 				canvas.DrawLine(cx + r * 0.35f, cy - r * 0.65f, cx, cy - r, paint);
 				canvas.Restore();
 			}
+			break;
+		case Kind.Pin:
+			paint.SetStyle(Paint.Style.Fill);
+			paint.Color = new Color(0, 90, 200);
+			canvas.DrawRect(cx - r * 0.4f, cy - r, cx + r * 0.4f, cy - r * 0.7f, paint);
+			canvas.DrawRect(cx - r * 0.22f, cy - r * 0.7f, cx + r * 0.22f, cy - r * 0.1f, paint);
+			canvas.DrawRect(cx - r * 0.65f, cy - r * 0.1f, cx + r * 0.65f, cy + r * 0.15f, paint);
+			canvas.DrawRect(cx - r * 0.07f, cy + r * 0.15f, cx + r * 0.07f, cy + r, paint);
 			break;
 		case Kind.Erase:
 			canvas.Save();

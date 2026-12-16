@@ -265,4 +265,5 @@ ZW0uRHJhd2luZy5Qb2ludAIAAAABeAF5AAAICAIAAACzAAAAAgAAAAs=</value></data><data nam
 dWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABNTeXN0
 ZW0uRHJhd2luZy5TaXplAgAAAAV3aWR0aAZoZWlnaHQAAAgIAgAAABkAAAAUAAAACw==</value></data><data name="checkBoxLabels.TabIndex" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"><value>9</value></data>
   <data name="&gt;&gt;labelShots.ZOrder" xml:space="preserve"><value>16</value></data>
-  </root>
+    <data name="labelDecl.Text" xml:space="preserve"><value>Include declination</value></data>
+</root>

@@ -181,14 +181,85 @@ public partial class MainActivity
 			new Command(L.T("Pokaż w danych", "Show in data"), () => GoToTable(s), s != null && s.idx >= 0),
 			new Command(L.T("Pokaż na planie", "Show on plan"), () => GoTo(s, Plan), s != null && (Config.paintAll || !s.readOnly)),
 			new Command(L.T("Pokaż na przekroju", "Show on side view"), () => GoTo(s, Side), s != null && !s.readOnly),
-			new Command(L.T("Wyrównaj pętle", "Close loops"), () => Loops(close: true)),
-			new Command(L.T("Cofnij wyrównanie pętli", "Reset loops"), () => Loops(close: false)),
+			new Command(L.T("Zamykanie pętli…", "Loop closure…"), LoopMenu),
 			new Command(L.T("Opcje…", "Options…"), Options));
 	}
 
-	private void Loops(bool close)
+	private void LoopMenu()
 	{
-		main.survey.CloseLoops(close, all: true);
+		Survey survey = main.survey;
+		List<Loop> loops = survey.GetLoops(all: true);
+		if (loops.Count == 0)
+		{
+			Message(this, L.T("W pomiarach nie ma zamkniętych pętli.", "There are no closed loops in the data."));
+			return;
+		}
+		Menu(this, L.T("Zamykanie pętli", "Loop closure") + " (" + loops.Count + ")",
+			new Command(L.T("Skręć odcinki (długości bez zmian)", "Twist the legs (keep lengths)"), () => LoopPreview(loops, LoopSolver.Twist)),
+			new Command(L.T("Wskaż zakłócony odcinek…", "Choose a disturbed leg…"), () => ChooseLoop(loops)),
+			new Command(L.T("Dotychczasowa metoda (zmienia długości)", "Original method (changes lengths)"), () => CloseLoops(LoopSolver.Classic)),
+			new Command(L.T("Cofnij wyrównanie", "Reset"), delegate
+			{
+				survey.CloseLoops(close: false, all: true);
+				main.Refresh();
+			}));
+	}
+
+	private static string Meters(double mm)
+	{
+		return (mm / Config.unit).ToString("f2") + " " + Config.unitCh;
+	}
+
+	private void ChooseLoop(List<Loop> loops)
+	{
+		Menu(this, L.T("Wybierz pętlę (od największego błędu)", "Choose a loop (worst first)"), loops.Select(loop => (Loop: loop, Ratio: LoopSolver.Ratio(loop))).OrderByDescending(p => p.Ratio).Select(p => new Command(
+			(LoopSolver.IsGross(p.Loop) ? L.T("⚠ sprawdź numery! ", "⚠ check IDs! ") : (p.Ratio > 2.0) ? "⚠ " : "") + p.Loop.Name + ":  " + L.T("błąd ", "error ") + Meters(p.Loop.Misclosure) + L.T(" na ", " in ") + Meters(p.Loop.Length) + " (" + (100.0 * p.Loop.Misclosure / p.Loop.Length).ToString("f1") + "%)",
+			() => ChooseLegs(p.Loop, loops))).ToArray());
+	}
+
+	private void ChooseLegs(Loop loop, List<Loop> loops)
+	{
+		HashSet<Station> disturbed = main.survey.disturbed;
+		List<LoopSolver.Suspect> suspects = LoopSolver.FindSuspects(loop, loops, disturbed);
+		string[] names = suspects.Select(s => LoopSolver.LegName(s.station) + ":  " + L.T("skręcić o ", "twist by ") + LoopSolver.TwistText(s.twist) + L.T(" – wyjaśnia ", " – explains ") + (100.0 * s.explained).ToString("f0") + "%").ToArray();
+		new AlertDialog.Builder(this).SetTitle(L.T("Zakłócony odcinek (od najbardziej podejrzanego)", "Disturbed leg (most suspicious first)")).SetMultiChoiceItems(names, suspects.Select(s => disturbed.Contains(s.station)).ToArray(), (object o, DialogMultiChoiceClickEventArgs e) =>
+		{
+			if (e.IsChecked)
+			{
+				disturbed.Add(suspects[e.Which].station);
+			}
+			else
+			{
+				disturbed.Remove(suspects[e.Which].station);
+			}
+		}).SetPositiveButton(L.T("Dalej", "Next"), delegate
+		{
+			if (disturbed.Count > 0)
+			{
+				LoopPreview(loops, LoopSolver.Disturbed);
+			}
+		}).SetNegativeButton(L.T("Anuluj", "Cancel"), (EventHandler<DialogClickEventArgs>)null).Show();
+	}
+
+	private void LoopPreview(List<Loop> loops, int method)
+	{
+		LoopSolver solver = new LoopSolver(loops, (method == LoopSolver.Disturbed) ? main.survey.disturbed : null);
+		solver.Solve();
+		LoopSolver.Leg leg = solver.LargestTwist();
+		string text = loops.Exists(LoopSolver.IsGross) ? L.T("Uwaga: w niektórych pętlach błąd jest ogromny. Najpierw sprawdź tam numery punktów.\n\n", "Warning: some loops have a huge error. Check the station IDs there first.\n\n") : "";
+		text += (leg == null) ? "" : (L.T("Największe skręcenie: ", "Largest twist: ") + LoopSolver.LegName(leg.station) + L.T(" o ", " by ") + LoopSolver.TwistText(leg.TwistDegrees) + "\n");
+		text += L.T("Największa zmiana długości: ", "Largest length change: ") + Meters(solver.LargestStretch());
+		if (solver.Residual > 10.0)
+		{
+			text += "\n" + L.T("Samo skręcanie nie domyka wszystkich pętli; reszta będzie rozłożona dotychczasową metodą: ", "Twisting alone does not close all loops; the rest will be distributed the original way: ") + Meters(solver.Residual);
+		}
+		Ask(this, text + "\n\n" + L.T("Wartości w tabeli pozostaną bez zmian.", "The table values will not change."), L.T("Wyrównaj", "Close loops"), () => CloseLoops(method));
+	}
+
+	private void CloseLoops(int method)
+	{
+		Config.loopMethod = method;
+		main.survey.CloseLoops(close: true, all: true);
 		main.Refresh();
 	}
 
@@ -223,6 +294,11 @@ public partial class MainActivity
 			new Command(L.T("Pokaż na mapie", "Show on map"), () => GoTo(s, Map), s != null),
 			new Command(L.T("Pokaż na planie", "Show on plan"), () => GoTo(s, Plan), s != null && side),
 			new Command(L.T("Pokaż na przekroju", "Show on side view"), () => GoTo(s, Side), own && !side),
+			new Command(L.T("Przypnij cały szkic od nowa", "Re-pin the whole sketch"), delegate
+			{
+				Repin.AddAll(ActualList);
+				RefreshAll();
+			}),
 			new Command(L.T("Opcje…", "Options…"), Options));
 	}
 

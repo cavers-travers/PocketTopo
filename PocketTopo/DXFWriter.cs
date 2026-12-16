@@ -20,7 +20,9 @@ internal class DXFWriter
 		SEPC = 0x100,
 		GEO = 0x200,
 		ENG = 0x400,
-		SEPG = 0x800
+		SEPG = 0x800,
+		/// <summary>Bez deklinacji (polnoc magnetyczna).</summary>
+		NODECL = 0x1000
 	}
 
 	internal int scale;
@@ -30,6 +32,25 @@ internal class DXFWriter
 	internal TextWriter w;
 
 	private Survey survey;
+
+	/// <summary>Null, gdy deklinacja ma byc uwzgledniona (przekroj od niej nie zalezy).</summary>
+	private NoDeclination noDecl;
+
+	internal Point StationPoint(Station s)
+	{
+		return (noDecl == null) ? new Point(s.x, s.y) : noDecl.GetStation(s);
+	}
+
+	/// <summary>Punkt szkicu; x0, y0 to polozenie poczatku szkicu.</summary>
+	internal Point SketchPoint(Point p, int x0, int y0)
+	{
+		if (noDecl == null)
+		{
+			return p;
+		}
+		p = noDecl.GetSketch(p.X + x0, p.Y + y0);
+		return new Point(p.X - x0, p.Y - y0);
+	}
 
 	internal void DxfLayer(Pen pen)
 	{
@@ -260,11 +281,16 @@ internal class DXFWriter
 			dXFWriter.opt = opt;
 			dXFWriter.scale = scale;
 			dXFWriter.survey = survey;
+			list.Sync();
 			survey.GetRef(out var x, out var y, out var h, out var d);
 			if ((opt & Options.SIDE) != 0)
 			{
 				x = d;
 				y = h;
+			}
+			else if ((opt & Options.NODECL) != 0)
+			{
+				dXFWriter.noDecl = new NoDeclination(survey);
 			}
 			list.WriteDXF(dXFWriter, x, y);
 			survey.WriteDXF(dXFWriter);

@@ -32,6 +32,12 @@ internal class Mapping
 
 	internal int Delta => delta * scaleFact;
 
+	/// <summary>Czy przy tej skali [mm na punkt ekranu] widac punkty pomiarowe i ich numery.</summary>
+	internal static bool IsBigScale(double factor)
+	{
+		return factor * PixPerMm < 1000.0;
+	}
+
 	internal Mapping(Control ctrl)
 	{
 		this.ctrl = ctrl;

@@ -45,4 +45,5 @@
   <data name="labelSuff.Text" xml:space="preserve"><value>Pripona:</value></data>
   <data name="labelLayers.Text" xml:space="preserve"><value>Loči sloje:</value></data>
   <data name="labelColor.Text" xml:space="preserve"><value>Vse barve</value></data>
-  </root>
+    <data name="labelDecl.Text" xml:space="preserve"><value>Upoštevaj deklinacijo</value></data>
+</root>

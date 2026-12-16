@@ -44,4 +44,5 @@
   <data name="labelSuff.Text" xml:space="preserve"><value>Suffixe:</value></data>
   <data name="labelLayers.Text" xml:space="preserve"><value>Différent Calques:</value></data>
   <data name="labelColor.Text" xml:space="preserve"><value>Tout Couleur</value></data>
-  </root>
+    <data name="labelDecl.Text" xml:space="preserve"><value>Inclure la déclinaison</value></data>
+</root>

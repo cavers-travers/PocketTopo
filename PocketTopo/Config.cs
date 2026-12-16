@@ -33,6 +33,8 @@ public class Config
 
 	private static bool thick;
 
+	private static int loop = 0;
+
 	private static int angle = 360;
 
 	private static short decl = 0;
@@ -190,7 +192,24 @@ public class Config
 		}
 	}
 
+	/// <summary>Metoda zamykania petli (LoopSolver.Twist, Disturbed, Classic).</summary>
+	public static int loopMethod
+	{
+		get
+		{
+			return loop;
+		}
+		set
+		{
+			int num = (loop = value);
+			Set("LoopMethod", num.ToString());
+		}
+	}
+
 	public static int LineWidth => (!thick) ? 1 : 2;
+
+	/// <summary>Grubosc ciagu tam, gdzie widac go razem z domiarami.</summary>
+	public static int LegWidth => 2 * LineWidth;
 
 	public static bool metricUnits
 	{
@@ -306,6 +325,7 @@ public class Config
 		idP = (string)registryKey.GetValue("ShowMapId", "on") == "on";
 		rev = (string)registryKey.GetValue("Reverse", "off") == "on";
 		thick = (string)registryKey.GetValue("ThickLines", "off") == "on";
+		loop = int.TryParse((string)registryKey.GetValue("LoopMethod", "0"), out var num2) ? Math.Max(0, Math.Min(2, num2)) : 0;
 		next = new ID((string)registryKey.GetValue("NextId", "1.0"));
 		string s = (string)registryKey.GetValue("DeclCorr", "0");
 		try

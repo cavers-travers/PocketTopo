@@ -28,6 +28,9 @@ internal class DataSet
 
 	private static string hiddenBack2 = Path.Combine("backup", back2);
 
+	/// <summary>"PIN1" - znacznik przypiec szkicu za koncem danych, ktore czyta PocketTopo 1.372.</summary>
+	private const int PinMark = 0x314E4950;
+
 	internal static bool Dirty => dirty > 0;
 
 	internal DataSet(Survey survey, Mapping mapMap, Drawing outline, Drawing sideview)
@@ -105,14 +108,42 @@ internal class DataSet
 		binaryWriter.Write((byte)112);
 		binaryWriter.Write((byte)3);
 		FileWriter w = new FileWriter(binaryWriter);
+		outline.Sync();
+		sideview.Sync();
 		survey.Write(w);
 		mapMap.Write(w);
 		outline.Write(w);
 		sideview.Write(w);
 		binaryWriter.Write(0);
+		if (outline.HasPins() || sideview.HasPins())
+		{
+			binaryWriter.Write(PinMark);
+			outline.WritePins(w, survey.dataBoundary);
+			sideview.WritePins(w, survey.dataBoundary);
+		}
 		binaryWriter.Flush();
 		using FileStream file = File.Open(name, FileMode.Create);
 		file.Write(output.GetBuffer(), 0, (int)output.Length);
+	}
+
+	/// <summary>Plik z innej wersji programu nie ma przypiec; szkic przypina sie wtedy sam do najblizszych odcinkow.</summary>
+	private void ReadPins(FileReader r)
+	{
+		try
+		{
+			Stream stream = r.r.BaseStream;
+			if (stream.Length - stream.Position < 8 || r.r.ReadInt32() != 0 || r.r.ReadInt32() != PinMark)
+			{
+				return;
+			}
+			SketchPin[] pins = outline.ReadPins(r, survey);
+			SketchPin[] pins2 = sideview.ReadPins(r, survey);
+			outline.SetPins(pins);
+			sideview.SetPins(pins2);
+		}
+		catch
+		{
+		}
 	}
 
 	internal bool Read(string name, bool template)
@@ -142,6 +173,13 @@ internal class DataSet
 					sideview.Read(r);
 				}
 				result = true;
+				if (!template)
+				{
+					ReadPins(r);
+					// Zanim uzytkownik zmieni pomiary, trzeba zapamietac, jak lezal szkic.
+					outline.Sync();
+					sideview.Sync();
+				}
 			}
 			binaryReader.Close();
 		}

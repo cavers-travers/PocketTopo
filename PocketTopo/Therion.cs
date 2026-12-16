@@ -6,6 +6,7 @@ internal class Therion
 {
 	private static void WriteThSketch(TextWriter w, Survey survey, Drawing list, bool side)
 	{
+		list.Sync();
 		survey.GetRef(out var x, out var y, out var h, out var d);
 		if (side)
 		{

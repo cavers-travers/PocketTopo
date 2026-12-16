@@ -29,6 +29,12 @@ public partial class MainActivity : Activity
 
 	private const int Side = 4;
 
+	/// <summary>Podglad 3D samego ciagu.</summary>
+	private const int Map3D = 5;
+
+	/// <summary>Podglad 3D ciagu z domiarami.</summary>
+	private const int Splays3D = 6;
+
 	/// <summary>Dane zyja dluzej niz ekran, bo Android moze go utworzyc od nowa.</summary>
 	private static MainForm main;
 
@@ -64,6 +70,8 @@ public partial class MainActivity : Activity
 
 	private DrawView sketchView;
 
+	private ModelView modelView;
+
 	private readonly List<TextView> tabs = new List<TextView>();
 
 	private readonly List<ToolButton> toolButtons = new List<ToolButton>();
@@ -92,6 +100,7 @@ public partial class MainActivity : Activity
 			// Kopie awaryjne (~back1.top, ~back2.top) sa w prywatnym folderze programu.
 			Directory.SetCurrentDirectory(FilesDir.AbsolutePath);
 			SerialPort.Connector = (string name) => new DistoLink(name);
+			SketchView.Delay = (Action action, int ms) => handler.PostDelayed(action, ms);
 			main = new MainForm();
 			Cavway.DataReady += delegate
 			{
@@ -239,6 +248,7 @@ public partial class MainActivity : Activity
 		AddTool(ToolButton.Kind.Pen, MainForm.orange, L.T("Pomarańczowy", "Orange"));
 		AddTool(ToolButton.Kind.Pen, MainForm.green, L.T("Zielony", "Green"));
 		AddTool(ToolButton.Kind.Erase, null, L.T("Gumka", "Eraser"));
+		AddTool(ToolButton.Kind.Pin, null, L.T("Przypnij kreskę", "Pin a line"));
 		root.AddView(tools);
 
 		dataTable = new TableAdapter(this, main.database, new TableColumn[]
@@ -290,20 +300,24 @@ public partial class MainActivity : Activity
 			main.sketchView.PaintDirect(g);
 		});
 		sketchView.CurrentMap = () => (tab == Side) ? main.sideviewMap : main.outlineMap;
-		sketchView.Editing = () => main.sketchView.erase || main.sketchView.pen != null || XSection.actual != null;
+		sketchView.Editing = () => main.sketchView.erase || main.sketchView.pinTool || main.sketchView.pen != null || XSection.actual != null;
 		sketchView.LongPressed = SketchMenu;
 		content.AddView(sketchView);
+		modelView = new ModelView(this, main.view3D);
+		content.AddView(modelView);
 		root.AddView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, 0, 1f));
 
 		LinearLayout bottom = new LinearLayout(this);
-		string[] names = new string[5] { L.T("Dane", "Data"), L.T("Punkty", "Refs"), L.T("Mapa", "Map"), L.T("Plan", "Plan"), L.T("Przekrój", "Side") };
+		string[] names = new string[7] { L.T("Dane", "Data"), L.T("Punkty", "Refs"), L.T("Mapa", "Map"), L.T("Plan", "Plan"), L.T("Przekrój", "Side"), L.T("Ciąg\n3D", "Legs\n3D"), L.T("Domiary\n3D", "Splays\n3D") };
 		for (int i = 0; i < names.Length; i++)
 		{
 			int num = i;
 			TextView view = new TextView(this);
 			view.Text = names[i];
 			view.Gravity = GravityFlags.Center;
-			view.SetTextSize(Android.Util.ComplexUnitType.Sp, 14f);
+			// Siedem zakladek musi sie zmiescic na waskim ekranie.
+			view.SetTextSize(Android.Util.ComplexUnitType.Sp, 11f);
+			view.SetMaxLines(2);
 			view.Click += delegate
 			{
 				Show(num);
@@ -390,16 +404,25 @@ public partial class MainActivity : Activity
 		main.sketchView.pen = button.Pen;
 		main.sketchView.erase = button.Tool == ToolButton.Kind.Erase;
 		main.sketchView.offset = false;
+		bool pin = button.Tool == ToolButton.Kind.Pin;
+		if (pin && !main.sketchView.pinTool)
+		{
+			Toast.MakeText(this, L.T("Dotknij kreski, a potem odcinka ciągu", "Tap a line, then a survey leg"), ToastLength.Long).Show();
+		}
+		main.sketchView.pinTool = pin;
+		main.sketchView.ResetFocus();
 	}
 
 	private void Show(int num)
 	{
 		tab = num;
-		bool sketch = num >= Plan;
+		bool sketch = num == Plan || num == Side;
+		bool model = num == Map3D || num == Splays3D;
 		dataList.Visibility = dataHeader.Visibility = (num == Data) ? ViewStates.Visible : ViewStates.Gone;
 		refsList.Visibility = refsHeader.Visibility = (num == Refs) ? ViewStates.Visible : ViewStates.Gone;
 		mapView.Visibility = (num == Map) ? ViewStates.Visible : ViewStates.Gone;
 		sketchView.Visibility = tools.Visibility = sketch ? ViewStates.Visible : ViewStates.Gone;
+		modelView.Visibility = model ? ViewStates.Visible : ViewStates.Gone;
 		for (int i = 0; i < tabs.Count; i++)
 		{
 			tabs[i].SetTextColor((i == num) ? Color.White : new Color(144, 164, 174));
@@ -417,6 +440,10 @@ public partial class MainActivity : Activity
 		{
 			main.sketchView.Setup(main.sideview, main.sideviewMap, side: true);
 		}
+		else if (model)
+		{
+			main.view3D.Setup(splays: num == Splays3D);
+		}
 		RefreshAll();
 	}
 
@@ -429,8 +456,8 @@ public partial class MainActivity : Activity
 		refsTable.NotifyDataSetChanged();
 		main.Refresh();
 		Drawing list = ActualList;
-		undo.Enabled = (list != null) ? list.CanUndo() : (tab != Map && main.survey.undo.CanUndo());
-		redo.Enabled = (list != null) ? list.CanRedo() : (tab != Map && main.survey.undo.CanRedo());
+		undo.Enabled = (list != null) ? list.CanUndo() : (tab < Map && main.survey.undo.CanUndo());
+		redo.Enabled = (list != null) ? list.CanRedo() : (tab < Map && main.survey.undo.CanRedo());
 		undo.Alpha = undo.Enabled ? 1f : 0.35f;
 		redo.Alpha = redo.Enabled ? 1f : 0.35f;
 		ShowStatus();

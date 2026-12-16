@@ -45,4 +45,5 @@
   <data name="labelSuff.Text" xml:space="preserve"><value>Endung:</value></data>
   <data name="labelLayers.Text" xml:space="preserve"><value>Separate Ebenen:</value></data>
   <data name="labelColor.Text" xml:space="preserve"><value>Alle Farben</value></data>
-  </root>
+    <data name="labelDecl.Text" xml:space="preserve"><value>Deklination berücksichtigen</value></data>
+</root>

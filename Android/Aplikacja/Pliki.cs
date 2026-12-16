@@ -122,7 +122,7 @@ public partial class MainActivity
 			new Command(L.T("Tekst (.txt)", "Text (.txt)"), () => Export(".txt", (string f) => Exporter.WriteText(f, main.survey))),
 			new Command("Therion (.txt)", () => Export(".txt", (string f) => Therion.WriteExport(f, main.survey, main.outline, main.sideview))),
 			new Command(L.T("DXF: plan i przekrój", "DXF: plan and side view"), ExportDxf),
-			new Command(L.T("DXF: model 3D", "DXF: 3D model"), () => Export(".dxf", (string f) => ThreeD.WriteDXF(f, main.survey, side: false))),
+			new Command(L.T("DXF: model 3D", "DXF: 3D model"), Export3D),
 			new Command("VisualTopo (.tro)", () => Export(".tro", delegate(string f)
 			{
 				System.Windows.Forms.FileDialog.Chosen = f;
@@ -131,7 +131,10 @@ public partial class MainActivity
 			new Command(L.T("Obraz tego widoku (.png)", "Image of this view (.png)"), () => Export(".png", delegate(string f)
 			{
 				using FileStream stream = File.Create(f);
-				((tab == Map) ? mapView : sketchView).ToBitmap().Compress(Bitmap.CompressFormat.Png, 100, stream);
+				main.sketchView.plain = true;
+				Bitmap bitmap = (tab >= Map3D) ? modelView.ToBitmap() : ((tab == Map) ? mapView : sketchView).ToBitmap();
+				main.sketchView.plain = false;
+				bitmap.Compress(Bitmap.CompressFormat.Png, 100, stream);
 			}), tab >= Map));
 	}
 
@@ -178,11 +181,23 @@ public partial class MainActivity
 		}
 	}
 
+	private void Export3D()
+	{
+		bool[] on = new bool[1] { true };
+		new AlertDialog.Builder(this).SetTitle(L.T("DXF: model 3D", "DXF: 3D model")).SetMultiChoiceItems(new string[1] { L.T("Uwzględnij deklinację", "Include declination") }, on, (object s, DialogMultiChoiceClickEventArgs e) =>
+		{
+			on[0] = e.IsChecked;
+		}).SetNegativeButton(L.T("Anuluj", "Cancel"), (EventHandler<DialogClickEventArgs>)null).SetPositiveButton(L.T("Dalej", "Next"), delegate
+		{
+			Export(".dxf", (string f) => ThreeD.WriteDXF(f, main.survey, side: false, declination: on[0]));
+		}).Show();
+	}
+
 	private void ExportDxf()
 	{
-		string[] names = new string[4] { L.T("Numery punktów", "Station labels"), L.T("Siatka", "Grid"), L.T("Osobna warstwa na każdy kolor", "One layer per color"), L.T("Także inne pliki z folderu", "Also other files of the folder") };
-		DXFWriter.Options[] flags = new DXFWriter.Options[4] { DXFWriter.Options.ENL, DXFWriter.Options.ENG, DXFWriter.Options.SEPC, DXFWriter.Options.ENA };
-		bool[] on = new bool[4] { true, false, true, false };
+		string[] names = new string[5] { L.T("Uwzględnij deklinację", "Include declination"), L.T("Numery punktów", "Station labels"), L.T("Siatka", "Grid"), L.T("Osobna warstwa na każdy kolor", "One layer per color"), L.T("Także inne pliki z folderu", "Also other files of the folder") };
+		DXFWriter.Options[] flags = new DXFWriter.Options[5] { DXFWriter.Options.NONE, DXFWriter.Options.ENL, DXFWriter.Options.ENG, DXFWriter.Options.SEPC, DXFWriter.Options.ENA };
+		bool[] on = new bool[5] { true, true, false, true, false };
 		new AlertDialog.Builder(this).SetTitle("DXF").SetMultiChoiceItems(names, on, (object s, DialogMultiChoiceClickEventArgs e) =>
 		{
 			on[e.Which] = e.IsChecked;
@@ -192,6 +207,10 @@ public partial class MainActivity
 			for (int i = 0; i < flags.Length; i++)
 			{
 				o |= on[i] ? flags[i] : DXFWriter.Options.NONE;
+			}
+			if (!on[0])
+			{
+				o |= DXFWriter.Options.NODECL;
 			}
 			Edit(this, L.T("Skala 1:", "Scale 1:"), null, "500", true, delegate(string text)
 			{

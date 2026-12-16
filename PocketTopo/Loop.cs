@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace PocketTopo;
 
@@ -76,6 +77,54 @@ internal class Loop
 		{
 			start.flags &= (Station.Flags)223;
 			start = start.start;
+		}
+	}
+
+	/// <summary>Suma dlugosci odcinkow [mm].</summary>
+	internal int Length => wSum;
+
+	internal string Name => end1.num.ToString();
+
+	/// <summary>Odcinki petli i kierunek, w ktorym wchodza do sumy. Najpierw trzeba wywolac Setup.</summary>
+	internal List<KeyValuePair<Station, int>> Legs()
+	{
+		List<KeyValuePair<Station, int>> list = new List<KeyValuePair<Station, int>>();
+		for (Station s = end1; s != st1; s = s.start)
+		{
+			if (s.dist > 0)
+			{
+				list.Add(new KeyValuePair<Station, int>(s, 1));
+			}
+		}
+		for (Station s = end2; s != st2; s = s.start)
+		{
+			if (s.dist > 0)
+			{
+				list.Add(new KeyValuePair<Station, int>(s, -1));
+			}
+		}
+		return list;
+	}
+
+	/// <summary>Roznica poczatkow obu galezi (E, N, w gore); rozna od zera tylko miedzy dwoma stalymi punktami.</summary>
+	internal double[] FixedPart()
+	{
+		return new double[3] { (double)st1.x - st2.x, (double)st2.y - st1.y, (double)st2.h - st1.h };
+	}
+
+	/// <summary>Niedomkniecie zmierzone, niezaleznie od obecnego wyrownania [mm].</summary>
+	internal double Misclosure
+	{
+		get
+		{
+			double[] sum = FixedPart();
+			foreach (KeyValuePair<Station, int> item in Legs())
+			{
+				sum[0] += item.Value * (double)item.Key.dx;
+				sum[1] += item.Value * (double)item.Key.dy;
+				sum[2] += item.Value * (double)item.Key.dh;
+			}
+			return Math.Sqrt(sum[0] * sum[0] + sum[1] * sum[1] + sum[2] * sum[2]);
 		}
 	}
 

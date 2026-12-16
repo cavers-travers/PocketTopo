@@ -192,6 +192,10 @@ internal class MainForm : Form
 
 	private PictureBox pictDelete;
 
+	private PictureBox pictPin;
+
+	private PictureBox pictSelPin;
+
 	private PictureBox pictSelDelete;
 
 	private PictureBox pictSelRed;
@@ -257,6 +261,16 @@ internal class MainForm : Form
 	private MenuItem menuSep8;
 
 	private ToolBarButton toolBarMap;
+
+	/// <summary>Podglad 3D samego ciagu.</summary>
+	private ToolBarButton toolBarMap3D;
+
+	/// <summary>Podglad 3D ciagu z domiarami.</summary>
+	private ToolBarButton toolBarSketch3D;
+
+	private readonly ToolTip toolTip = new ToolTip();
+
+	private View3D view3D;
 
 	private ContextMenu planContextMenu;
 
@@ -1330,6 +1344,7 @@ internal class MainForm : Form
 	internal MainForm()
 	{
 		InitializeComponent();
+		Create3D();
 		CheckFramework();
 		Config.Open();
 		Trip.Reset();
@@ -1342,6 +1357,9 @@ internal class MainForm : Form
 			imageList.ImageSize = new Size(32, 32);
 			Mapping.SetVga();
 		}
+		Add3DButtons();
+		AddPinTool();
+		AddLoopMenu();
 		survey = new Survey(database, references, menu_Enable);
 		undo = survey.undo;
 		mapMap = new Mapping(mapView);
@@ -1377,6 +1395,7 @@ internal class MainForm : Form
 		moveRU.MouseUp += sketchView.MoveMouseUp;
 		mapView.survey = survey;
 		mapView.map = mapMap;
+		view3D.survey = survey;
 		sketchView.survey = survey;
 		sketchView.form = this;
 		XSection.survey = survey;
@@ -1397,6 +1416,145 @@ internal class MainForm : Form
 		Power.Start();
 	}
 
+	private void Create3D()
+	{
+		view3D = new View3D();
+		view3D.Name = "view3D";
+		view3D.Visible = false;
+		Controls.Add(view3D);
+	}
+
+	/// <summary>Przyciski 3D maja ikony mapy i planu z dopisanym "3D".</summary>
+	private void Add3DButtons()
+	{
+		imageList.Images.Add(Icon3D(imageList.Images[2]));
+		imageList.Images.Add(Icon3D(imageList.Images[3]));
+		toolBarMap3D = new ToolBarButton();
+		toolBarMap3D.ImageIndex = imageList.Images.Count - 2;
+		toolBarSketch3D = new ToolBarButton();
+		toolBarSketch3D.ImageIndex = imageList.Images.Count - 1;
+		int num = toolBar.Buttons.IndexOf(toolBarSketch) + 1;
+		toolBar.Buttons.Insert(num, toolBarMap3D);
+		toolBar.Buttons.Insert(num + 1, toolBarSketch3D);
+	}
+
+	/// <summary>Narzedzie "Przypnij" obok gumki oraz polecenie w menu planu i przekroju.</summary>
+	private void AddPinTool()
+	{
+		int step = pictDelete.Left - pictGreen.Left;
+		string text = Local("Przypnij kreskę: dotknij jej, a potem odcinka ciągu", "Pin a line: tap it, then tap a survey leg", "Linie anheften: zuerst die Linie, dann den Messzug antippen", "Épingler un trait : toucher le trait, puis la visée", "Pripni črto: dotakni se črte, nato vizure");
+		pictPin = PinBox(pictDelete, step, selected: false, text);
+		pictSelPin = PinBox(pictSelDelete, step, selected: true, text);
+		pictSelPin.Visible = false;
+		pictPin.Click += symbol_Click;
+		AddPinMenu(planContextMenu);
+		AddPinMenu(sideContextMenu);
+	}
+
+	private void AddLoopMenu()
+	{
+		MenuItem item = new MenuItem();
+		item.Text = Local("Błędy i metoda...", "Errors and Method...", "Fehler und Methode...", "Erreurs et méthode...", "Napake in metoda...");
+		item.Click += delegate
+		{
+			using LoopForm form = new LoopForm(survey, delegate
+			{
+				sketchView.Invalidate();
+				mapView.Invalidate();
+				view3D.Invalidate();
+			});
+			form.ShowDialog(this);
+		};
+		menuLoops.MenuItems.Add(0, item);
+	}
+
+	private PictureBox PinBox(PictureBox model, int step, bool selected, string text)
+	{
+		PictureBox box = new PictureBox();
+		box.Location = new Point(model.Left + step, model.Top);
+		box.Size = model.Size;
+		box.SizeMode = PictureBoxSizeMode.StretchImage;
+		box.Image = IconPin(model.Width, model.Height, selected);
+		panelPaint.Controls.Add(box);
+		box.BringToFront();
+		toolTip.SetToolTip(box, text);
+		return box;
+	}
+
+	private static Bitmap IconPin(int width, int height, bool selected)
+	{
+		string[] text = new string[10] { "...####...", "...####...", "....##....", "....##....", "..######..", ".########.", "....##....", "....##....", "....##....", "....##...." };
+		Bitmap bitmap = new Bitmap(12, 12);
+		for (int i = 0; i < 12; i++)
+		{
+			for (int j = 0; j < 12; j++)
+			{
+				bool frame = i == 0 || j == 0 || i == 11 || j == 11;
+				bool mark = !frame && text[i - 1][j - 1] == '#';
+				bitmap.SetPixel(j, i, (frame && selected) ? Color.Black : (mark ? Color.FromArgb(0, 90, 200) : Color.White));
+			}
+		}
+		Bitmap result = new Bitmap(width, height);
+		using (Graphics g = Graphics.FromImage(result))
+		{
+			g.InterpolationMode = InterpolationMode.NearestNeighbor;
+			g.PixelOffsetMode = PixelOffsetMode.Half;
+			g.DrawImage(bitmap, 0, 0, width, height);
+		}
+		return result;
+	}
+
+	private void AddPinMenu(ContextMenu menu)
+	{
+		MenuItem item = new MenuItem();
+		item.Text = Local("Przypnij cały szkic od nowa", "Re-pin the whole sketch", "Ganze Skizze neu anheften", "Réépingler tout le croquis", "Znova pripni celo skico");
+		item.Click += delegate
+		{
+			Repin.AddAll(actualList);
+			sketchView.Invalidate();
+		};
+		menu.MenuItems.Add(new MenuItem("-"));
+		menu.MenuItems.Add(item);
+	}
+
+	internal static string Local(string pl, string en, string de, string fr, string sl)
+	{
+		return System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName switch
+		{
+			"pl" => pl,
+			"de" => de,
+			"fr" => fr,
+			"sl" => sl,
+			_ => en,
+		};
+	}
+
+	private Bitmap Icon3D(Image image)
+	{
+		string[] text = new string[5] { "##..##.", "..#.#.#", "##..#.#", "..#.#.#", "##..##." };
+		Size size = imageList.ImageSize;
+		int num = Math.Max(1, size.Width / 16);
+		Bitmap bitmap = new Bitmap(size.Width, size.Height);
+		using (Graphics g = Graphics.FromImage(bitmap))
+		{
+			g.DrawImage(image, 0, 0, size.Width, size.Height);
+			int num2 = size.Width - 8 * num;
+			int num3 = size.Height - 6 * num;
+			g.FillRectangle(Brushes.White, num2 - num, num3 - num, 9 * num, 7 * num);
+			for (int i = 0; i < text.Length; i++)
+			{
+				for (int j = 0; j < text[i].Length; j++)
+				{
+					if (text[i][j] == '#')
+					{
+						g.FillRectangle(Brushes.Blue, num2 + j * num, num3 + i * num, num, num);
+					}
+				}
+			}
+		}
+		return bitmap;
+	}
+
 	private void CheckFramework()
 	{
 		SuspendLayout();
@@ -1405,6 +1563,7 @@ internal class MainForm : Form
 		panelData.Dock = DockStyle.Top;
 		panelMap.Dock = DockStyle.Top;
 		panelPaint.Dock = DockStyle.Top;
+		view3D.Dock = DockStyle.Top;
 		ResumeLayout();
 		database.AllowNew = false;
 		references.AllowNew = false;
@@ -1432,6 +1591,7 @@ internal class MainForm : Form
 		panelData.Height = control.Top;
 		panelMap.Height = control.Top;
 		panelPaint.Height = control.Top;
+		view3D.Height = control.Top;
 		Refresh();
 	}
 
@@ -1522,6 +1682,7 @@ internal class MainForm : Form
 		CloseGridEdit(save: false);
 		toolBarMap.Pushed = false;
 		toolBarSketch.Pushed = false;
+		Hide3D();
 		panelMap.Visible = false;
 		panelPaint.Visible = false;
 		actualList = null;
@@ -1580,6 +1741,7 @@ internal class MainForm : Form
 		CloseGridEdit(save: false);
 		toolBarData.Pushed = false;
 		toolBarSketch.Pushed = false;
+		Hide3D();
 		panelData.Visible = false;
 		panelPaint.Visible = false;
 		activeGrid = null;
@@ -1590,6 +1752,35 @@ internal class MainForm : Form
 		menu_Enable(null, EventArgs.Empty);
 		mapView.Setup();
 		mapView.Focus();
+	}
+
+	private void Hide3D()
+	{
+		toolBarMap3D.Pushed = false;
+		toolBarSketch3D.Pushed = false;
+		view3D.Visible = false;
+	}
+
+	private void SwitchTo3D(bool splays)
+	{
+		CloseGridEdit(save: false);
+		toolBarData.Pushed = false;
+		toolBarMap.Pushed = false;
+		toolBarSketch.Pushed = false;
+		panelData.Visible = false;
+		panelMap.Visible = false;
+		panelPaint.Visible = false;
+		activeGrid = null;
+		// W tym widoku nie ma czego cofac.
+		actualList = dummy;
+		actualMap = null;
+		toolBarMap3D.Pushed = !splays;
+		toolBarSketch3D.Pushed = splays;
+		view3D.Height = toolBar.Top;
+		view3D.Visible = true;
+		menu_Enable(null, EventArgs.Empty);
+		view3D.Setup(splays);
+		view3D.Focus();
 	}
 
 	private void SwitchToMap(Station at)
@@ -1607,6 +1798,7 @@ internal class MainForm : Form
 		CloseGridEdit(save: false);
 		toolBarData.Pushed = false;
 		toolBarMap.Pushed = false;
+		Hide3D();
 		panelData.Visible = false;
 		panelMap.Visible = false;
 		activeGrid = null;
@@ -1719,6 +1911,7 @@ internal class MainForm : Form
 		survey.AppendNew(act);
 		sketchView.Invalidate();
 		mapView.Invalidate();
+		view3D.Invalidate();
 		if (dataGrid.CurrentCell.RowNumber == database.Count - 2)
 		{
 			SelectLast(both: false);
@@ -1857,6 +2050,12 @@ internal class MainForm : Form
 			if (panelPaint.Visible)
 			{
 				symbol_Click(null, EventArgs.Empty);
+			}
+			break;
+		case Keys.P:
+			if (panelPaint.Visible)
+			{
+				symbol_Click(pictPin, EventArgs.Empty);
 			}
 			break;
 		case Keys.D:
@@ -2098,6 +2297,13 @@ internal class MainForm : Form
 				survey.Increment(currentCell.RowNumber, currentCell.ColumnNumber, inc);
 			}
 		}
+		else if (view3D.Visible)
+		{
+			if (inc != 0)
+			{
+				view3D.ZoomStep(inc);
+			}
+		}
 		else if (inc > 0)
 		{
 			actualMap.Larger();
@@ -2160,6 +2366,14 @@ internal class MainForm : Form
 		{
 			SwitchToMap();
 		}
+		else if (button == toolBarMap3D)
+		{
+			SwitchTo3D(splays: false);
+		}
+		else if (button == toolBarSketch3D)
+		{
+			SwitchTo3D(splays: true);
+		}
 		else if (button == toolBarSketch)
 		{
 			if (toolBarSketch.Pushed)
@@ -2185,7 +2399,9 @@ internal class MainForm : Form
 		pictSelGreen.Visible = false;
 		pictSelDelete.Visible = false;
 		pictSelMove.Visible = false;
+		pictSelPin.Visible = false;
 		this.sketchView.erase = false;
+		this.sketchView.pinTool = false;
 		this.sketchView.offset = false;
 		this.sketchView.pen = null;
 		this.sketchView.cornerMove = true;
@@ -2234,6 +2450,12 @@ internal class MainForm : Form
 		{
 			this.sketchView.cornerMove = false;
 			pictSelMove.Visible = true;
+		}
+		else if (pictureBox == pictPin)
+		{
+			this.sketchView.pinTool = true;
+			this.sketchView.cornerMove = false;
+			pictSelPin.Visible = true;
 		}
 		else if (pictureBox == null)
 		{
@@ -2395,6 +2617,7 @@ internal class MainForm : Form
 		Config.metricUnits = true;
 		dataGrid.Invalidate();
 		mapView.Invalidate();
+		view3D.Invalidate();
 		sketchView.Invalidate();
 	}
 
@@ -2403,6 +2626,7 @@ internal class MainForm : Form
 		Config.metricUnits = false;
 		dataGrid.Invalidate();
 		mapView.Invalidate();
+		view3D.Invalidate();
 		sketchView.Invalidate();
 	}
 
@@ -2475,6 +2699,7 @@ internal class MainForm : Form
 			Config.actualFile = "";
 			sketchView.Invalidate();
 			mapView.Invalidate();
+			view3D.Invalidate();
 			mapView.map.Reset();
 		}
 	}
@@ -2497,6 +2722,7 @@ internal class MainForm : Form
 			SelectLast(both: true);
 			sketchView.Invalidate();
 			mapView.Invalidate();
+			view3D.Invalidate();
 			Cursor.Current = null;
 		}
 	}
@@ -2523,6 +2749,7 @@ internal class MainForm : Form
 				SelectLast(both: true);
 				sketchView.Invalidate();
 				mapView.Invalidate();
+				view3D.Invalidate();
 			}
 			else
 			{
@@ -2949,6 +3176,7 @@ internal class MainForm : Form
 	{
 		Config.thickLines = !Config.thickLines;
 		mapView.Invalidate();
+		view3D.Invalidate();
 		sketchView.Invalidate();
 	}
 
@@ -3112,11 +3340,22 @@ internal class MainForm : Form
 
 	private void menuExp3D_Click(object sender, EventArgs e)
 	{
+		bool declination = true;
+		survey.Update();
+		if (Trip.AnyDeclination())
+		{
+			DialogResult answer = MessageBox.Show(dxfForm.DeclinationText + "?", "DXF 3D", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
+			if (answer == DialogResult.Cancel)
+			{
+				return;
+			}
+			declination = answer == DialogResult.Yes;
+		}
 		dxfForm.saveFileDialog.FileName = Path.GetFileNameWithoutExtension(Config.actualFile);
 		DialogResult dialogResult = dxfForm.saveFileDialog.ShowDialog();
 		if (dialogResult == DialogResult.OK)
 		{
-			ThreeD.WriteDXF(dxfForm.saveFileDialog.FileName, survey, side: false);
+			ThreeD.WriteDXF(dxfForm.saveFileDialog.FileName, survey, side: false, declination);
 		}
 	}
 
@@ -3157,6 +3396,7 @@ internal class MainForm : Form
 		survey.CloseLoops(close: true, all: true);
 		sketchView.Invalidate();
 		mapView.Invalidate();
+		view3D.Invalidate();
 		Cursor.Current = null;
 	}
 
@@ -3166,6 +3406,7 @@ internal class MainForm : Form
 		survey.CloseLoops(close: true, all: false);
 		sketchView.Invalidate();
 		mapView.Invalidate();
+		view3D.Invalidate();
 		Cursor.Current = null;
 	}
 
@@ -3175,6 +3416,7 @@ internal class MainForm : Form
 		survey.CloseLoops(close: false, all: true);
 		sketchView.Invalidate();
 		mapView.Invalidate();
+		view3D.Invalidate();
 		Cursor.Current = null;
 	}
 

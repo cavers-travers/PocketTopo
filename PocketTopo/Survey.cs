@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
@@ -464,6 +465,11 @@ public class Survey
 	private int lastIndex;
 
 	internal int selectedRow;
+
+	private static int evaluations;
+
+	/// <summary>Zmienia sie po kazdym przeliczeniu wspolrzednych.</summary>
+	internal int evaluation;
 
 	internal int TotLength => tLength + aLength;
 
@@ -1032,8 +1038,48 @@ public class Survey
 		}
 	}
 
+	/// <summary>Odcinki aktualnego pliku wzgledem punktu odniesienia szkicu.</summary>
+	internal SketchFrame GetFrame(bool side, out int x0, out int y0)
+	{
+		GetRef(out x0, out y0, out var h, out var d);
+		if (side)
+		{
+			x0 = d;
+			y0 = h;
+		}
+		List<SketchFrame.Leg> list = new List<SketchFrame.Leg>();
+		for (Station next = actual; next != null; next = next.next)
+		{
+			if (next.start == null)
+			{
+				continue;
+			}
+			// Zawsze od "from" do "to", niezaleznie od kierunku obliczen.
+			Station a = (next.num == next.from) ? next : next.start;
+			Station b = (next.num == next.from) ? next.start : next;
+			SketchFrame.Leg leg = default(SketchFrame.Leg);
+			leg.station = next;
+			leg.from = next.from;
+			leg.to = next.to;
+			leg.x1 = (side ? a.d : a.x) - x0;
+			leg.y1 = (side ? a.h : a.y) - y0;
+			leg.x2 = (side ? b.d : b.x) - x0;
+			leg.y2 = (side ? b.h : b.y) - y0;
+			leg.decl = side ? 0.0 : Trip.DeclCorrByIndex(next.trip).ToRad();
+			leg.usable = !next.invisible && next.dist > 0;
+			list.Add(leg);
+		}
+		// Lista w programie jest od konca; nowe odcinki maja dochodzic na koncu.
+		list.Reverse();
+		return new SketchFrame(list.ToArray());
+	}
+
 	internal void Update()
 	{
+		if (!templateValid || !valid)
+		{
+			evaluation = ++evaluations;
+		}
 		if (!templateValid)
 		{
 			Hashtable hashtable = actDir;
@@ -1063,6 +1109,28 @@ public class Survey
 		}
 	}
 
+	/// <summary>Odcinki wskazane przez uzytkownika jako zaklocone magnetycznie.</summary>
+	internal readonly HashSet<Station> disturbed = new HashSet<Station>();
+
+	/// <summary>Petle gotowe do obliczen; "all" = takze z innych plikow z folderu.</summary>
+	internal List<Loop> GetLoops(bool all)
+	{
+		Update();
+		List<Loop> list = new List<Loop>();
+		for (int i = 0; i < (all ? 2 : 1); i++)
+		{
+			for (Loop loop = (i == 0) ? loops : tmpLoops; loop != null; loop = loop.next)
+			{
+				loop.Setup(all);
+				if (loop.Length > 0)
+				{
+					list.Add(loop);
+				}
+			}
+		}
+		return list;
+	}
+
 	internal void CloseLoops(bool close, bool all)
 	{
 		int i = 0;
@@ -1082,7 +1150,19 @@ public class Survey
 		Update();
 		if (close)
 		{
-			Loop.CloseLoops(loops, all ? tmpLoops : null, all);
+			bool rest = true;
+			if (Config.loopMethod != LoopSolver.Classic)
+			{
+				LoopSolver solver = new LoopSolver(GetLoops(all), (Config.loopMethod == LoopSolver.Disturbed) ? disturbed : null);
+				solver.Solve();
+				solver.Apply();
+				// Gdy skrecanie nie wystarcza (np. gruba pomylka w dlugosci), reszte rozklada stara metoda.
+				rest = solver.Residual > 10.0;
+			}
+			if (rest)
+			{
+				Loop.CloseLoops(loops, all ? tmpLoops : null, all);
+			}
 			valid = false;
 			if (all)
 			{
@@ -1115,6 +1195,7 @@ public class Survey
 		tplDir.Clear();
 		valid = true;
 		undo.Reset();
+		disturbed.Clear();
 	}
 
 	internal void SetBoundary()
@@ -1285,7 +1366,7 @@ public class Survey
 			{
 				if (next.OutlineVisible(w))
 				{
-					next.PaintOutline(m, g, tLine, showStat);
+					next.PaintOutline(m, g, tLine, showStat, tCross != null);
 					if (tCross != null)
 					{
 						for (Station station = next.cross; station != null; station = station.next)
@@ -1301,7 +1382,7 @@ public class Survey
 		{
 			if (next.OutlineVisible(w))
 			{
-				next.PaintOutline(m, g, line, showStat);
+				next.PaintOutline(m, g, line, showStat, cross != null);
 				if (cross != null)
 				{
 					for (Station station = next.cross; station != null; station = station.next)
@@ -1334,7 +1415,7 @@ public class Survey
 		{
 			if (next.SideviewVisible(w))
 			{
-				next.PaintSideview(m, g, line, showStat);
+				next.PaintSideview(m, g, line, showStat, cross != null);
 				if (cross != null)
 				{
 					for (Station station = next.cross; station != null; station = station.next)
@@ -1577,6 +1658,28 @@ public class Survey
 				if (tMaxY > num5)
 				{
 					num5 = tMaxY;
+				}
+			}
+			if ((w.opt & DXFWriter.Options.NODECL) != 0)
+			{
+				// Obrocony plan zajmuje inny prostokat.
+				num2 = (num4 = int.MaxValue);
+				num3 = (num5 = int.MinValue);
+				Station[] stations = GetStations((w.opt & DXFWriter.Options.ENA) != 0);
+				foreach (Station station in stations)
+				{
+					if (!station.invisible)
+					{
+						Point point = w.StationPoint(station);
+						num2 = Math.Min(num2, point.X);
+						num3 = Math.Max(num3, point.X);
+						num4 = Math.Min(num4, point.Y);
+						num5 = Math.Max(num5, point.Y);
+					}
+				}
+				if (num2 > num3)
+				{
+					return;
 				}
 			}
 		}

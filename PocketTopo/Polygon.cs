@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 
@@ -13,6 +14,144 @@ internal class Polygon : Element
 	private Pen pen;
 
 	private Rectangle box;
+
+	/// <summary>Odcinek, z ktorym kreska teraz sie porusza (numer w list.frame).</summary>
+	internal int leg = -1;
+
+	/// <summary>Zastepcze przypiecie na czas, gdy wlasciwego odcinka nie ma w ciagu.</summary>
+	private SketchPin spare;
+
+	internal Point[] Points => points;
+
+	internal override bool Moved => pin != null && points != pin.points;
+
+	internal void PinTo(SketchFrame frame, int leg, bool manual)
+	{
+		ChangePin(new SketchPin(points, frame, leg, manual));
+		this.leg = leg;
+	}
+
+	internal override void ChangePin(SketchPin pin)
+	{
+		base.ChangePin(pin);
+		spare = null;
+	}
+
+	internal override SketchPin NewPin(Drawing list)
+	{
+		Point[] shape = (pin != null) ? pin.points : points;
+		return new SketchPin(shape, list.frame, list.frame.Nearest(shape), manual: false);
+	}
+
+	internal override void Sync(Drawing list)
+	{
+		if (pin == null || (pin.leg < 0 && list.frame.legs.Length > 0))
+		{
+			// Stary szkic albo rysunek starszy niz pierwszy odcinek: zostaje na miejscu.
+			pin = new SketchPin(points, list.frame, list.frame.Nearest(points), manual: false);
+		}
+		FrameMap map = list.GetMap(pin.frame);
+		leg = map.Target(pin.leg);
+		if (leg >= 0)
+		{
+			spare = null;
+			SetPoints(map.Apply(pin.points, pin.leg, pin.manual));
+			return;
+		}
+		// Odcinek usunieto lub odlaczono. Wlasciwe przypiecie zostaje, bo zmiana moze byc cofnieta.
+		if (spare != null)
+		{
+			map = list.GetMap(spare.frame);
+			leg = map.Target(spare.leg);
+			if (leg >= 0)
+			{
+				SetPoints(map.Apply(spare.points, spare.leg, manual: false));
+				return;
+			}
+		}
+		leg = list.frame.Nearest(points);
+		spare = new SketchPin(points, list.frame, leg, manual: false);
+	}
+
+	private void SetPoints(Point[] value)
+	{
+		if (value == points)
+		{
+			return;
+		}
+		points = value;
+		int x1 = int.MaxValue;
+		int y1 = int.MaxValue;
+		int x2 = int.MinValue;
+		int y2 = int.MinValue;
+		foreach (Point p in points)
+		{
+			x1 = Math.Min(x1, p.X);
+			y1 = Math.Min(y1, p.Y);
+			x2 = Math.Max(x2, p.X);
+			y2 = Math.Max(y2, p.Y);
+		}
+		box = Rectangle.FromLTRB(x1, y1, x2, y2);
+	}
+
+	internal override SketchFrame OwnFrame => (pin != null && (Moved || spare != null)) ? pin.frame : null;
+
+	internal override void Rebase(SketchFrame old, SketchFrame now, FrameMap map)
+	{
+		if (pin != null && pin.frame == old && pin.leg >= 0)
+		{
+			pin = new SketchPin(pin.points, now, map.Target(pin.leg), pin.manual);
+		}
+	}
+
+	internal override void WritePin(FileWriter w, List<SketchFrame> frames)
+	{
+		// Uklad 0 to obecny: ksztalt jest wtedy taki, jak w zwyklej czesci pliku.
+		SketchFrame own = OwnFrame;
+		w.w.Write((own != null) ? frames.IndexOf(own) : 0);
+		w.w.Write((own != null) ? pin.leg : leg);
+		w.w.Write((byte)((pin != null && pin.manual) ? 1 : 0));
+		w.w.Write((byte)((own != null) ? 1 : 0));
+		if (own != null)
+		{
+			foreach (Point p in pin.points)
+			{
+				w.w.Write(p.X);
+				w.w.Write(p.Y);
+			}
+		}
+	}
+
+	internal override SketchPin ReadPin(FileReader r, SketchFrame[] frames)
+	{
+		int index = r.r.ReadInt32();
+		int num = r.r.ReadInt32();
+		bool manual = r.r.ReadByte() != 0;
+		Point[] shape = points;
+		if (r.r.ReadByte() != 0)
+		{
+			shape = new Point[points.Length];
+			for (int i = 0; i < shape.Length; i++)
+			{
+				int x = r.r.ReadInt32();
+				shape[i] = new Point(x, r.r.ReadInt32());
+			}
+		}
+		if (index < 0 || index >= frames.Length || num < -1 || num >= frames[index].legs.Length)
+		{
+			throw new FormatException();
+		}
+		return new SketchPin(shape, frames[index], num, manual);
+	}
+
+	/// <summary>Kreska w kolorze zaznaczenia.</summary>
+	internal void PaintMarked(Graphics g, Pen mark)
+	{
+		Pen old = pen;
+		pen = mark;
+		Paint(g, Rectangle.Inflate(box, 2, 2));
+		pen = old;
+	}
 
 	private static Point left;
 
@@ -37,6 +176,7 @@ internal class Polygon : Element
 		polygon.points = array;
 		temp = (last = array[0]);
 		polygon.pen = pen;
+		polygon.pinned = true;
 		Rectangle s = (polygon.box = new Rectangle(x, y, 1, 1));
 		list.Add(polygon);
 		list.mapping.AltWorld2Screen(s, ref s);
@@ -174,13 +314,16 @@ internal class Polygon : Element
 
 	internal override void Offset(int dx, int dy)
 	{
+		// Nowa tablica, bo stara moze byc zapamietanym ksztaltem przypiecia.
+		Point[] array = new Point[points.Length];
 		for (int i = 0; i < points.Length; i++)
 		{
-			points[i].X += dx;
-			points[i].Y += dy;
+			array[i] = new Point(points[i].X + dx, points[i].Y + dy);
 		}
+		points = array;
 		box.X += dx;
 		box.Y += dy;
+		PinTo(list.frame, leg, pin != null && pin.manual && spare == null);
 	}
 
 	internal override void Write(FileWriter w)
@@ -287,13 +430,13 @@ internal class Polygon : Element
 			w.DxfPolygon(pen);
 			for (int i = 0; i < points.Length; i++)
 			{
-				w.DxfVertex(pen, points[i], x0, y0);
+				w.DxfVertex(pen, w.SketchPoint(points[i], x0, y0), x0, y0);
 			}
 			w.DxfEnd();
 		}
 		else
 		{
-			w.DxfPoint(points[0], pen, x0, y0);
+			w.DxfPoint(w.SketchPoint(points[0], x0, y0), pen, x0, y0);
 		}
 	}
 

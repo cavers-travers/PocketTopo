@@ -150,6 +150,9 @@ internal class ThreeD
 
 	private Vector prev;
 
+	/// <summary>Null, gdy deklinacja ma byc uwzgledniona.</summary>
+	private NoDeclination noDecl;
+
 	internal ThreeD(TextWriter wr)
 	{
 		this.wr = wr;
@@ -195,11 +198,24 @@ internal class ThreeD
 		{
 			s = s.start;
 		}
-		new Point(s.x >> 4, -s.y >> 4, -s.h >> 4, ref points);
+		AddPoint(s);
 		for (Station station = s.cross; station != null; station = station.next)
 		{
-			new Point(station.x >> 4, -station.y >> 4, -station.h >> 4, ref points);
+			AddPoint(station);
 		}
+	}
+
+	private void AddPoint(Station s)
+	{
+		int x = s.x;
+		int y = s.y;
+		if (noDecl != null)
+		{
+			System.Drawing.Point point = noDecl.GetStation(s);
+			x = point.X;
+			y = point.Y;
+		}
+		new Point(x >> 4, -y >> 4, -s.h >> 4, ref points);
 	}
 
 	private Point FindFace(Point a, Point b)
@@ -325,9 +341,13 @@ internal class ThreeD
 		}
 	}
 
-	private static void WriteDXF3D(TextWriter w, Survey survey)
+	private static void WriteDXF3D(TextWriter w, Survey survey, bool declination)
 	{
 		ThreeD threeD = new ThreeD(w);
+		if (!declination)
+		{
+			threeD.noDecl = new NoDeclination(survey);
+		}
 		Station[] stations = survey.GetStations(inclTemplate: true);
 		foreach (Station station in stations)
 		{
@@ -338,7 +358,7 @@ internal class ThreeD
 		}
 	}
 
-	internal static void WriteDXF(string name, Survey survey, bool side)
+	internal static void WriteDXF(string name, Survey survey, bool side, bool declination = true)
 	{
 		try
 		{
@@ -358,7 +378,7 @@ internal class ThreeD
 			textWriter.WriteLine("SECTION");
 			textWriter.WriteLine(2);
 			textWriter.WriteLine("ENTITIES");
-			WriteDXF3D(textWriter, survey);
+			WriteDXF3D(textWriter, survey, declination);
 			textWriter.WriteLine(0);
 			textWriter.WriteLine("ENDSEC");
 			textWriter.WriteLine(0);

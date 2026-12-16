@@ -75,6 +75,8 @@ internal class MainForm
 
 	internal readonly SketchView sketchView = new SketchView();
 
+	internal readonly View3D view3D = new View3D();
+
 	internal readonly MenuItem menuExport = new MenuItem();
 
 	internal readonly MenuItem menuImport = new MenuItem();
@@ -112,6 +114,7 @@ internal class MainForm
 		new VisualTopoImp().Install();
 		mapView.survey = survey;
 		mapView.map = mapMap;
+		view3D.survey = survey;
 		mapView.Setup();
 		sketchView.survey = survey;
 		sketchView.form = this;
@@ -163,6 +166,7 @@ internal class MainForm
 	{
 		mapView.Invalidate();
 		sketchView.Invalidate();
+		view3D.Invalidate();
 	}
 
 	internal void AddMeasurement(int dist, short azimuth, short incl, byte roll, DateTime today, string comment)

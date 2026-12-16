@@ -137,6 +137,19 @@ internal class Trip
 		return null;
 	}
 
+	/// <summary>Czy we wczytanych danych jest jakas deklinacja rozna od zera.</summary>
+	internal static bool AnyDeclination()
+	{
+		foreach (Trip trip in list)
+		{
+			if ((int)trip.Declination != 0)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	internal static Angle DeclCorrByIndex(int i)
 	{
 		if (i >= 0 && i < list.Count)

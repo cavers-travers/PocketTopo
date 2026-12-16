@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 
@@ -27,6 +28,7 @@ internal class XSection : Element
 		XSection xSection = new XSection();
 		xSection.station = station;
 		xSection.num = station.num;
+		xSection.pinned = true;
 		if (hor)
 		{
 			xSection.direction = -1;
@@ -51,6 +53,53 @@ internal class XSection : Element
 		list.Add(actual);
 		actual = null;
 		list.mapping.ctrl.Invalidate();
+	}
+
+	internal override bool Moved => pin != null && center != pin.points[0];
+
+	private Station FindStation()
+	{
+		return survey.SearchById((station != null) ? station.num : num);
+	}
+
+	/// <summary>Przekroj poprzeczny nalezy do punktu pomiarowego i przesuwa sie razem z nim.</summary>
+	internal override void Sync(Drawing list)
+	{
+		Station s = FindStation();
+		if (s == null)
+		{
+			return;
+		}
+		station = s;
+		Point pos = list.Position(s);
+		if (pin == null)
+		{
+			pin = new SketchPin(center, pos);
+		}
+		center = new Point(pin.points[0].X + pos.X - pin.anchor.X, pin.points[0].Y + pos.Y - pin.anchor.Y);
+		SetBox();
+	}
+
+	internal override SketchPin NewPin(Drawing list)
+	{
+		Station s = FindStation();
+		return (s == null || pin == null) ? null : new SketchPin(pin.points[0], list.Position(s));
+	}
+
+	internal override void WritePin(FileWriter w, List<SketchFrame> frames)
+	{
+		// Polozenie punktu pomiarowego odpowiadajace obecnemu polozeniu przekroju.
+		w.w.Write((byte)((pin != null) ? 1 : 0));
+		w.w.Write((pin != null) ? (pin.anchor.X + center.X - pin.points[0].X) : 0);
+		w.w.Write((pin != null) ? (pin.anchor.Y + center.Y - pin.points[0].Y) : 0);
+	}
+
+	internal override SketchPin ReadPin(FileReader r, SketchFrame[] frames)
+	{
+		bool known = r.r.ReadByte() != 0;
+		int x = r.r.ReadInt32();
+		int y = r.r.ReadInt32();
+		return known ? new SketchPin(center, new Point(x, y)) : null;
 	}
 
 	private void SetBox()
@@ -108,7 +157,9 @@ internal class XSection : Element
 	{
 		center.X += dx;
 		center.Y += dy;
-		station = null;
+		pin = null;
+		pinned = true;
+		Sync(list);
 	}
 
 	internal override void Write(FileWriter w)
@@ -142,10 +193,11 @@ internal class XSection : Element
 		}
 		if (station != null)
 		{
-			w.DxfLine(to: (!list.side) ? new Point(station.x, station.y) : new Point(station.d, station.h), from: center, pen: MainForm.dashed, x0f: x0, y0f: y0, x0t: 0, y0t: 0);
+			Point point = w.SketchPoint(center, x0, y0);
+			w.DxfLine(to: (!list.side) ? w.StationPoint(station) : new Point(station.d, station.h), from: point, pen: MainForm.dashed, x0f: x0, y0f: y0, x0t: 0, y0t: 0);
 			if ((w.opt & DXFWriter.Options.ENS) != 0)
 			{
-				station.WriteXSectDXF(w, center.X, center.Y, direction, x0, y0);
+				station.WriteXSectDXF(w, point.X, point.Y, direction, x0, y0);
 			}
 		}
 	}

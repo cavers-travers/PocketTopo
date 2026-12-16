@@ -49,4 +49,5 @@ dWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABRTeXN0
 ZW0uRHJhd2luZy5Qb2ludAIAAAABeAF5AAAICAIAAAB8AAAACwAAAAs=</value></data><data name="labelSuff.Text" xml:space="preserve"><value>Przyrostek:</value></data>
   <data name="labelLayers.Text" xml:space="preserve"><value>Wydzielone warstwy:</value></data>
   <data name="labelColor.Text" xml:space="preserve"><value>Wszystkie kolory</value></data>
-  </root>
+    <data name="labelDecl.Text" xml:space="preserve"><value>Uwzględnij deklinację</value></data>
+</root>

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
@@ -17,6 +18,20 @@ internal class Drawing
 
 	internal bool side;
 
+	/// <summary>Uklad odcinkow, do ktorego dopasowany jest teraz szkic.</summary>
+	internal SketchFrame frame;
+
+	/// <summary>Trwa rysowanie kreski: szkic nie moze sie w tym czasie poruszyc.</summary>
+	internal bool busy;
+
+	private readonly Dictionary<SketchFrame, FrameMap> maps = new Dictionary<SketchFrame, FrameMap>();
+
+	private int evaluation = -1;
+
+	private int refX;
+
+	private int refY;
+
 	internal event EventHandler UndoChanged;
 
 	internal Drawing(Mapping map, bool side)
@@ -25,8 +40,169 @@ internal class Drawing
 		this.side = side;
 	}
 
+	private void Forget()
+	{
+		frame = null;
+		maps.Clear();
+		evaluation = -1;
+		busy = false;
+	}
+
+	/// <summary>Po zmianie pomiarow przesuwa szkic razem z ciagiem. Gdy nic sie nie zmienilo, od razu wraca.</summary>
+	internal void Sync()
+	{
+		Survey survey = Station.survey;
+		if (busy || survey == null)
+		{
+			return;
+		}
+		survey.Update();
+		if (frame != null && evaluation == survey.evaluation)
+		{
+			return;
+		}
+		SketchFrame now = survey.GetFrame(side, out refX, out refY);
+		if (frame == null || !frame.Same(now))
+		{
+			SketchFrame old = frame;
+			frame = now;
+			maps.Clear();
+			if (old != null)
+			{
+				FrameMap map = new FrameMap(old, now, side);
+				if (map.Same)
+				{
+					for (Element next = elems; next != null; next = next.next)
+					{
+						next.Rebase(old, now, map);
+					}
+					for (Element next = removed; next != null; next = next.next)
+					{
+						next.Rebase(old, now, map);
+					}
+				}
+			}
+		}
+		for (Element next = elems; next != null; next = next.next)
+		{
+			next.Sync(this);
+		}
+		for (Element next = removed; next != null; next = next.next)
+		{
+			next.Sync(this);
+		}
+		evaluation = survey.evaluation;
+	}
+
+	internal FrameMap GetMap(SketchFrame from)
+	{
+		if (!maps.TryGetValue(from, out var map))
+		{
+			map = new FrameMap(from, frame, side);
+			maps.Add(from, map);
+		}
+		return map;
+	}
+
+	/// <summary>Polozenie punktu pomiarowego wzgledem poczatku szkicu.</summary>
+	internal Point Position(Station s)
+	{
+		return side ? new Point(s.d - refX, s.h - refY) : new Point(s.x - refX, s.y - refY);
+	}
+
+	/// <summary>Elementy bez skasowanych, w tej samej kolejnosci co w pliku.</summary>
+	internal List<Element> Visible()
+	{
+		List<Element> list = new List<Element>();
+		HashSet<Element> deleted = new HashSet<Element>();
+		for (Element next = elems; next != null; next = next.next)
+		{
+			if (next is Delete)
+			{
+				deleted.Add(((Delete)next).deleted);
+			}
+			else if (!(next is Repin) && !deleted.Contains(next))
+			{
+				list.Add(next);
+			}
+		}
+		return list;
+	}
+
+	/// <summary>Czy plik musi zawierac przypiecia. Nieruszany stary szkic zapisuje sie dokladnie tak jak dawniej.</summary>
+	internal bool HasPins()
+	{
+		return Visible().Exists((Element e) => e.pinned || e.Moved);
+	}
+
+	internal void WritePins(FileWriter w, int boundary)
+	{
+		List<Element> list = Visible();
+		List<SketchFrame> frames = new List<SketchFrame> { frame ?? new SketchFrame(new SketchFrame.Leg[0]) };
+		foreach (Element element in list)
+		{
+			SketchFrame own = element.OwnFrame;
+			if (own != null && !frames.Contains(own))
+			{
+				frames.Add(own);
+			}
+		}
+		w.w.Write(frames.Count);
+		foreach (SketchFrame item in frames)
+		{
+			item.Write(w, boundary);
+		}
+		w.w.Write(list.Count);
+		foreach (Element element in list)
+		{
+			w.w.Write((byte)((element is XSection) ? 3 : 1));
+			element.WritePin(w, frames);
+		}
+	}
+
+	/// <summary>Czyta przypiecia, ale jeszcze ich nie uzywa. Niezgodnosc ze szkicem konczy sie wyjatkiem.</summary>
+	internal SketchPin[] ReadPins(FileReader r, Survey survey)
+	{
+		int count = r.r.ReadInt32();
+		if (count < 1 || count > 100000)
+		{
+			throw new FormatException();
+		}
+		List<SketchFrame> frames = new List<SketchFrame>();
+		for (int i = 0; i < count; i++)
+		{
+			frames.Add(SketchFrame.Read(r, survey));
+		}
+		SketchFrame[] array = frames.ToArray();
+		List<Element> list = Visible();
+		if (r.r.ReadInt32() != list.Count)
+		{
+			throw new FormatException();
+		}
+		SketchPin[] pins = new SketchPin[list.Count];
+		for (int i = 0; i < pins.Length; i++)
+		{
+			if (r.r.ReadByte() != ((list[i] is XSection) ? 3 : 1))
+			{
+				throw new FormatException();
+			}
+			pins[i] = list[i].ReadPin(r, array);
+		}
+		return pins;
+	}
+
+	internal void SetPins(SketchPin[] pins)
+	{
+		List<Element> list = Visible();
+		for (int i = 0; i < pins.Length; i++)
+		{
+			list[i].ChangePin(pins[i]);
+		}
+	}
+
 	internal void Reset(bool resetMapping)
 	{
+		Forget();
 		elems = null;
 		limit = null;
 		removed = null;
@@ -90,6 +266,7 @@ internal class Drawing
 
 	internal void Offset(int dx, int dy)
 	{
+		Sync();
 		dx *= mapping.ScaleFactor();
 		dy *= mapping.ScaleFactor();
 		for (Element next = elems; next != null; next = next.next)
@@ -108,10 +285,15 @@ internal class Drawing
 
 	internal void Add(Element e)
 	{
+		Sync();
 		e.next = elems;
 		elems = e;
 		removed = null;
 		e.list = this;
+		if (!busy)
+		{
+			e.Sync(this);
+		}
 		UndoChanged(e, EventArgs.Empty);
 	}
 
@@ -133,6 +315,7 @@ internal class Drawing
 			elems = element.next;
 			element.next = removed;
 			removed = element;
+			element.Undone();
 			UndoChanged(element, EventArgs.Empty);
 			ctrl?.Invalidate();
 		}
@@ -146,6 +329,7 @@ internal class Drawing
 			removed = element.next;
 			element.next = elems;
 			elems = element;
+			element.Redone();
 			UndoChanged(element, EventArgs.Empty);
 			ctrl?.Invalidate();
 		}
@@ -214,6 +398,7 @@ internal class Drawing
 		}
 		limit = elems;
 		removed = null;
+		Forget();
 	}
 
 	internal void WriteTherion(TextWriter w, int x0, int y0, int opt)
@@ -244,6 +429,14 @@ internal class Drawing
 				next.WriteDXF(w, x0, y0);
 			}
 		}
+	}
+
+	internal static void WideLine(Graphics g, Pen pen, float width, int x1, int y1, int x2, int y2)
+	{
+		float old = pen.Width;
+		pen.Width = width;
+		g.DrawLine(pen, x1, y1, x2, y2);
+		pen.Width = old;
 	}
 
 	internal static void SetupPen(Pen pen)

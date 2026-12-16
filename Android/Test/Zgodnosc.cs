@@ -34,6 +34,12 @@ internal static class Zgodnosc
 		Field(typeof(Config), "actual", "");
 		Field(typeof(Config), "tComment", "");
 		Field(typeof(Config), "port", "");
+		// Porownanie ze starymi wynikami wymaga starej metody zamykania petli.
+		Field(typeof(Config), "loop", LoopSolver.Classic);
+		if (args[0] == "petle")
+		{
+			return TestPetli.Run(args[1], args[2]);
+		}
 		int same = 0, mapOnly = 0, other = 0, bad = 0, old = 0;
 		foreach (string file in Directory.GetFiles(args[0], "*.top"))
 		{

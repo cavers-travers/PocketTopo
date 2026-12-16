@@ -82,6 +82,13 @@ internal class GraphicsForm : Form
 
 	private CheckBox checkBoxGridLayer;
 
+	private CheckBox checkBoxDecl;
+
+	private Label labelDecl;
+
+	/// <summary>Napis "Uwzglednij deklinacje" w jezyku programu.</summary>
+	internal string DeclinationText => labelDecl.Text;
+
 	internal GraphicsForm(MainForm main)
 	{
 		this.main = main;
@@ -141,6 +148,10 @@ internal class GraphicsForm : Form
 				if (checkBoxColor.Checked)
 				{
 					options |= DXFWriter.Options.SEPC;
+				}
+				if (!checkBoxDecl.Checked)
+				{
+					options |= DXFWriter.Options.NODECL;
 				}
 				string text = Path.Combine(Path.GetDirectoryName(saveFileDialog.FileName), Path.GetFileNameWithoutExtension(saveFileDialog.FileName));
 				string extension = Path.GetExtension(saveFileDialog.FileName);
@@ -270,6 +281,8 @@ internal class GraphicsForm : Form
 		this.checkBoxGrid = new System.Windows.Forms.CheckBox();
 		this.labelGrid = new System.Windows.Forms.Label();
 		this.checkBoxGridLayer = new System.Windows.Forms.CheckBox();
+		this.checkBoxDecl = new System.Windows.Forms.CheckBox();
+		this.labelDecl = new System.Windows.Forms.Label();
 		base.SuspendLayout();
 		this.mainMenu.MenuItems.Add(this.menuSave);
 		this.mainMenu.MenuItems.Add(this.menuCancel);
@@ -371,6 +384,16 @@ internal class GraphicsForm : Form
 		resources.ApplyResources(this.checkBoxGridLayer, "checkBoxGridLayer");
 		this.checkBoxGridLayer.Name = "checkBoxGridLayer";
 		this.checkBoxGridLayer.CheckStateChanged += new System.EventHandler(this.checkBox_CheckStateChanged);
+		this.checkBoxDecl.Checked = true;
+		this.checkBoxDecl.CheckState = System.Windows.Forms.CheckState.Checked;
+		this.checkBoxDecl.Location = new System.Drawing.Point(23, 188);
+		this.checkBoxDecl.Size = new System.Drawing.Size(25, 20);
+		this.checkBoxDecl.TabIndex = 13;
+		this.checkBoxDecl.Name = "checkBoxDecl";
+		resources.ApplyResources(this.labelDecl, "labelDecl");
+		this.labelDecl.Location = new System.Drawing.Point(47, 190);
+		this.labelDecl.Size = new System.Drawing.Size(187, 16);
+		this.labelDecl.Name = "labelDecl";
 		base.AutoScaleDimensions = new System.Drawing.SizeF(96f, 96f);
 		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
 		resources.ApplyResources(this, "$this");
@@ -383,6 +406,8 @@ internal class GraphicsForm : Form
 		base.Controls.Add(this.labelInclude);
 		base.Controls.Add(this.labelGrid);
 		base.Controls.Add(this.checkBoxGrid);
+		base.Controls.Add(this.labelDecl);
+		base.Controls.Add(this.checkBoxDecl);
 		base.Controls.Add(this.labelAll);
 		base.Controls.Add(this.checkBoxAll);
 		base.Controls.Add(this.labelLabels);
