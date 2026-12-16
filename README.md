@@ -59,7 +59,6 @@ W kompilacji na PC są pomijane, ale zostają w źródłach.
 
 - Domyślnie uwzględniona. Po odznaczeniu opcji plan i model 3D są liczone dla północy magnetycznej (`NoDeclination.cs`), bez zmian w danych.
 - Ciągi obracane są o deklinację swojej tury, szkic razem z najbliższymi ciągami. Przekrój rozwinięty nie zależy od deklinacji.
-- Zmiana nie była jeszcze kompilowana ani testowana.
 
 ## Podgląd 3D (`View3D.cs`)
 
@@ -67,7 +66,6 @@ W kompilacji na PC są pomijane, ale zostają w źródłach.
 - Osie: X – wschód, Y – północ, Z – góra. Pozioma krata leży na wysokości najniższego punktu; na dole jest wielkość oczka, azymut patrzenia i pochylenie.
 - PC: lewy przycisk obraca, prawy przesuwa, rolka i +/- zmieniają skalę, podwójne kliknięcie przywraca widok całości.
 - Android: jeden palec obraca, dwa przybliżają i przesuwają, podwójne dotknięcie przywraca widok całości.
-- Zmiana nie była jeszcze kompilowana ani testowana.
 
 ## Przypinanie szkicu do ciągu (`SketchFrame.cs`, `Repin.cs`)
 
