@@ -1,0 +1,508 @@
+1	Sketch text
+2	Empty text removes it.
+3	Phone default
+4	Language
+5	No disagreeing shots.
+6	All
+7	Current station only
+8	Last 
+9	Hide
+10	Splays on the sketch
+11	Black
+12	Gray
+13	Brown
+14	Blue
+15	Red
+16	Orange
+17	Green
+18	Text
+19	Line
+20	Colour…
+21	Colour
+22	Change text…
+23	Simplify (loops and wiggles)
+24	The line is already simple.
+25	Move the whole line (drag)
+26	Join with another line (tap it)
+27	Delete
+28	Deselect
+29	ph.
+30	No markers. Add them from the station menu (long-press a station or a table row) or from the plan and side view menu (\"Marker and photos here\").
+31	Markers and photos
+32	Station not found: 
+33	Marker and photos…
+34	Show in data
+35	Show on map
+36	Show on plan
+37	Show on side view
+38	There are no survey legs to put a marker on.
+39	Marker 
+40	Edit marker and photos…
+41	Delete marker
+42	Delete the marker? Photos stay in the Pictures folder.
+43	Description
+44	Remove the photo from the list? (the file stays in Pictures)
+45	Remove
+46	Take a photo
+47	Photo from gallery
+48	Choose a photo
+49	Station 
+50	Cancel
+51	Save the file first - photos go to the Pictures folder next to it.
+52	Camera
+53	Cannot start the camera:\n
+54	Take the photo and return to PocketTopo.
+55	Cannot start the camera. Take the photo with the camera app and add it with \"Photo from gallery\".\n
+56	Could not save the photo.
+57	No new photo found. You can add it with \"Photo from gallery\".
+58	Could not copy the photo.
+59	File not found: 
+60	Cannot read the photo.
+61	Close
+62	Coordinate system of fixed points
+63	KML export needs a fixed point with coordinates.
+64	SVG: scale 1:
+65	_side.svg
+66	Turn on location (GPS) in the phone.
+67	Waiting for GPS (best under open sky)…
+68	Coordinates from GPS
+69	Save
+70	Accuracy too low: 
+71	Fixes: 
+72	Last accuracy: 
+73	Latitude: 
+74	Longitude: 
+75	Altitude: 
+76	 m a.s.l.
+77	 m above ellipsoid (correct by hand)
+78	Wait a while - the result is averaged.
+79	Saved in 
+80	Distance [cm]
+81	or % of shot length (if more)
+82	Direction [°]
+83	E.g. at 2 m: 
+84	 cm, at 50 m: 
+85	Mark disagreeing shots red
+86	Repeated or backsight shots of one leg that differ more are marked red. The same limits decide which shots form a leg.
+87	Shot agreement
+88	Latitude [°, N positive]
+89	Longitude [°, E positive]
+90	Azimuths to grid north (subtract convergence)
+91	IGRF-14 model (1980–2029). Date: 
+92	Enter the cave location (a few km is enough).
+93	The model covers 1980–2029.
+94	Declination: 
+95	Convergence (
+96	To enter: 
+97	Compute declination
+98	Use
+99	Cannot load the last file: 
+100	Cannot access the file: 
+101	The program crashed last time. Please take a screenshot:\n\n
+102	Nothing to undo. Press again to hide the app.
+103	Undo
+104	Redo
+105	Move
+106	Eraser
+107	Pin a line
+108	Edit a line
+109	From
+110	To
+111	Dist
+112	Azim.
+113	Incl.
+114	Decl.
+115	Date
+116	Station
+117	East
+118	North
+119	Altitude
+120	Add row
+121	Add station
+122	Data
+123	Refs
+124	Map
+125	Plan
+126	Side
+127	Legs\n3D
+128	Splays\n3D
+129	Tap a line, then a survey leg
+130	Tap where the text goes or an existing text
+131	Tap a line to select it; drag it to bend; long-press - colour, join
+132	(new file)
+133	no instrument
+134	searching for Cavway…
+135	connecting to 
+136	Cavway not found
+137	disconnected: 
+138	connection failed: 
+139	Cavway: Bluetooth is off
+140	access denied (pairing?)
+141	Cavway not connected
+142	: not connected
+143	Next
+144	Invalid value
+145	Date (YYYY.MM.DD)
+146	Declination
+147	Comment
+148	Next start ID
+149	Pick a date…
+150	Compute declination…
+151	Current trip (new shots)
+152	Trip from this row down
+153	Trip of this shot
+154	Invalid date
+155	Invalid number
+156	Save as
+157	Open
+158	New folder
+159	Cannot open the folder
+160	Up
+161	Invalid name
+162	The file exists. Replace it?
+163	Replace
+164	Open…
+165	Save as…
+166	New file in this folder
+167	New cave
+168	Export…
+169	Import from VisualTopo…
+170	Current trip…
+171	Markers and photos…
+172	Coordinate system…
+173	Instrument…
+174	Options…
+175	About
+176	Save changes?
+177	Don't save
+178	new
+179	The file was not saved!\n
+180	Saved
+181	Cannot read the file:\n
+182	Export
+183	Text (.txt)
+184	DXF: plan and side view
+185	DXF: 3D model
+186	SVG drawing: plan and side view
+187	Image of this view (.png)
+188	export
+189	Saved: 
+190	Export failed:\n
+191	Include declination
+192	Station labels
+193	Grid
+194	One layer per color
+195	Also other files of the folder
+196	Scale 1:
+197	_side.dxf
+198	To read and write your .top files the program needs access to files. Without it only its own folder can be used.
+199	Allow
+200	Own folder
+201	Without the location permission the GPS cannot be read.
+202	Without the Bluetooth (\"Nearby devices\") permission the instrument cannot be used.
+203	Phone storage
+204	SD card
+205	Downloads
+206	Documents
+207	Last
+208	This row belongs to another file (read only)
+209	Distance
+210	Azimuth
+211	Inclination
+212	East [m]
+213	North [m]
+214	Altitude [m]
+215	Applies to the whole trip. To change it only from this row down, long-press the row.
+216	Comment…
+217	Turn direction ( <- )
+218	Turn to leg ( -> )
+219	Renumber from here
+220	Start here: 
+221	Continue here: 
+222	End here: 
+223	Trip of this shot…
+224	Trip from this row down…
+225	Insert row above
+226	Delete row
+227	Copy: 
+228	Paste: 
+229	Marker and photos of 
+230	Next warning
+231	Start here
+232	Coordinates from GPS…
+233	Loop closure…
+234	There are no closed loops in the data.
+235	Loop closure
+236	Twist the legs (keep lengths)
+237	Choose a disturbed leg…
+238	Original method (changes lengths)
+239	Reset
+240	Choose a loop (worst first)
+241	⚠ check IDs! 
+242	error 
+243	 in 
+244	twist by 
+245	 – explains 
+246	Disturbed leg (most suspicious first)
+247	Warning: some loops have a huge error. Check the station IDs there first.\n\n
+248	Largest twist: 
+249	 by 
+250	Largest length change: 
+251	Twisting alone does not close all loops; the rest will be distributed the original way: 
+252	The table values will not change.
+253	Close loops
+254	Side view
+255	Marker and photos here…
+256	Splays…
+257	Vertical cross section
+258	Cross section
+259	Horizontal cross section
+260	Flip shot
+261	Flip from here on
+262	Projected (on/off)
+263	Re-pin the whole sketch
+264	Tap where the cross section should be
+265	Three equal shots make a leg
+266	Reverse (backward) shots
+267	New trip on a new day
+268	Show other files on the plan
+269	Grid on sketches
+270	Station IDs on the map
+271	Station IDs on sketches
+272	Thick lines
+273	Grads (400) instead of degrees
+274	Feet instead of meters
+275	Only the stylus draws (finger moves)
+276	Pinch to zoom (otherwise + − buttons)
+277	Options
+278	Shot agreement…
+279	Instrument
+280	Choose instrument…
+281	Connect
+282	Disconnect
+283	Turn auto-connect off
+284	Turn auto-connect on
+285	Laser on
+286	Laser off
+287	Measure
+288	DistoX-BLE (experimental)
+289	BRIC4 / BRIC5 (experimental)
+290	SAP5 / SAP6 (experimental)
+291	DistoX (pair it in Bluetooth settings first)…
+292	None
+293	Choose instrument
+294	Based on PocketTopo 1.372 by Beat Heeb.
+295	Two-finger rotation on
+296	Rotation off, north up
+297	Repeated or backsight shots of one leg agree when they differ by at most:
+298	distance [cm]:
+299	or % of length (if more):
+300	direction [°]:
+301	, at 50 m: 
+302	The same limits decide which shots are joined into a leg.
+303	Distance: 0.5–100 cm, percent: 0–10%, direction: 0.2–20°.
+304	Coordinate system
+305	Coordinates in the fixed point table are in:
+306	Latitude [°, N positive]:
+307	Longitude [°, E positive]:
+308	Survey date:
+309	Azimuths to map grid north (subtract convergence)
+310	Enter the cave location (a few km accuracy is enough).
+311	Magnetic declination: 
+312	Grid convergence (
+313	IGRF-14 model; local disturbances are not included.
+314	Marker of station 
+315	Photos (in the Pictures folder next to the file):
+316	Add...
+317	Show
+318	Pictures
+319	Kind
+320	No markers. Add them from the station menu (right click on the map or in the table) or from the plan and side view menu (\"Marker and photos here\").
+321	Double click: go to the station in the table.
+322	Loops (worst first):
+323	Closes at
+324	Legs
+325	Length
+326	Error
+327	Error %
+328	Rating
+329	Twist the legs (mostly azimuths, hardly any length change)
+330	Disturbed leg (those ticked below take most of the error)
+331	Original PocketTopo method (changes lengths too)
+332	Leg
+333	Twist needed
+334	Explains the error
+335	Other files of the folder, too
+336	Close window
+337	check the station IDs
+338	large - something is wrong
+339	normal
+340	Legs of the selected loop, most suspicious first:
+341	suspect
+342	No single azimuth explains this error. Check lengths, inclinations and station IDs, too.
+343	The error will be distributed by leg length.
+344	Tick the leg that was disturbed.
+345	Warning: some loops have a huge error. Check the station IDs there first.\n
+346	Closed. The table values are unchanged.
+347	Closure removed.
+348	Pin a line: tap it, then tap a survey leg
+349	Errors and Method...
+350	Text (empty removes it):
+351	SVG drawing (plan and section)...
+352	Shot agreement...
+353	System default
+354	The language will change after restarting PocketTopo.
+355	Coordinate system...
+356	Markers and photos...
+357	Station marker and photos...
+358	Marker and photos here...
+359	Splays
+360	Current station
+361	Text: tap a place or an existing text (key T)
+362	Edit line: tap to select, drag to bend; right click - colour, join (key E)
+363	Grey
+364	Change text...
+365	Move the whole line
+366	Join with another line
+367	Edit marker and photos...
+368	Delete marker 
+369	? Photos stay in the Pictures folder.
+370	Select a station first.
+371	This station belongs to another file.
+372	KML export needs a fixed point with coordinates (fixed point table).
+373	Drawing scale 1:
+374	Enter a number, e.g. 500.
+375	Unexplored
+376	To check
+377	Information
+378	No marker
+379	photos: 
+380	Tap the second line to join
+381	drag to move
+382	Drag to move the whole line
+383	Fixed points
+384	Legs of other files
+385	Plan sketch
+386	Markers
+387	Sketch
+388	Stations
+389	Legend
+390	extended section
+391	plan
+392	Compute declination...
+393	Grid altitude
+394	Grid height from start
+395	Calibration
+396	Auto
+397	Read
+398	Text File (.txt)|*.txt
+399	Update
+400	Calib File (.cal)|*.cal
+401	Start
+402	Stop
+403	Extra
+404	Connection Failed!
+405	Export...
+406	Open...
+407	Save...
+408	Initial
+409	New
+410	Update in Progress
+411	Calib File (.cal)|*.cal|All Files|*.*
+412	Menu
+413	Evaluate
+414	Labels
+415	Graphics
+416	P
+417	Include:
+418	Scale:
+419	Use Grid
+420	S
+421	Xsections
+422	All Data
+423	Drawing File (.dxf)|*.dxf
+424	Write Side
+425	Shots
+426	Write Plan
+427	Suffix:
+428	Separate Layers:
+429	All Colors
+430	Info
+431	XSection |
+432	XSection –
+433	Exit
+434	Trip...
+435	Thick Lines
+436	Screenshot...
+437	Paste
+438	Renumber
+439	-> Data
+440	-> Side View
+441	Calibration...
+442	-> Outline
+443	  Incl
+444	Shot ->
+445	Alt
+446	File
+447	-> Map
+448	Copy
+449	Text...
+450	  From
+451	Show IDs
+452	Close Actual
+453	  Azi
+454	File Read Error in 
+455	    To
+456	Delete Row
+457	Loops
+458	Info...
+459	Topo File (.top)|*.top
+460	Smart
+461	Connect Here
+462	Start Here
+463	New Row
+464	Show Grid
+465	Show All
+466	Save As...
+467	Import
+468	Other...
+469	Save Changes?
+470	feet
+471	Actual Trip...
+472	Close None
+473	  Dist
+474	Flip All
+475	Continue Here
+476	Units
+477	Title Bar
+478	Topo File (.top)|*.top|All Files|*.*
+479	Close All
+480	Flip
+481	New Cave
+482	Graphics...
+483	Reverse
+484	 Decl
+485	Declination from here...
+486	  Date
+487	New trip on new day
+488	searching for Cavway...
+489	connecting to {0}...
+490	{0} disconnected
+491	{0}: connection failed
+492	Bluetooth is off
+493	{0}: access denied (pairing?)
+494	Bluetooth LE needs Windows 10
+495	Add to Existing File
+496	Trip Number:
+497	Auto Declination
+498	Include Xsection Lines
+499	Code Number:
+500	Manual Declination
+501	Trip
+502	Date:
+503	Decl Correction:
+504	Next ID:
+505	Automatic
+506	Pin new lines to leg 
+507	Unlock leg 
+508	New lines pinned to 

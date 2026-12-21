@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:element name="root" msdata:IsDataSet="true">
@@ -49,4 +49,13 @@
   <data name="menuResult.Text" xml:space="preserve"><value>Résultat</value></data>
   <data name="menuLOff.Text" xml:space="preserve"><value>Éteindre le laser</value></data>
   <data name="menuEvaluate.Text" xml:space="preserve"><value>Évaluer</value></data>
-  </root>
+    <data name="menuExtra.Text" xml:space="preserve">
+    <value>Extra</value>
+  </data>
+  <data name="menuInitial.Text" xml:space="preserve">
+    <value>Initial</value>
+  </data>
+  <data name="menuMenu.Text" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+</root>

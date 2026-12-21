@@ -1,0 +1,508 @@
+1	Szöveg a vázlaton
+2	Az üres szöveg törli.
+3	A telefon szerint
+4	Nyelv
+5	Nincs eltérő mérés.
+6	Mind
+7	Csak az aktuális pont
+8	Utolsó
+9	Elrejtés
+10	Oldalmérések a vázlaton
+11	Fekete
+12	Szürke
+13	Barna
+14	Kék
+15	Piros
+16	Narancs
+17	Zöld
+18	Szöveg
+19	Vonal
+20	Szín…
+21	Szín
+22	Szöveg módosítása…
+23	Egyszerűsítés (hurkok és cikcakkok)
+24	A vonal már egyszerű.
+25	Az egész vonal mozgatása (húzással)
+26	Összekötés másik vonallal (koppintson rá)
+27	Törlés
+28	Kijelölés megszüntetése
+29	fotó
+30	Nincsenek jelölők. A pont menüjéből (hosszan nyomva egy pontot vagy egy táblázatsort) vagy az alaprajz és a hosszmetszet menüjéből („Jelölő és fotók ide”) adhatók hozzá.
+31	Jelölők és fotók
+32	A pont nem található:
+33	Jelölő és fotók…
+34	Megjelenítés az adatokban
+35	Megjelenítés a térképen
+36	Megjelenítés az alaprajzon
+37	Megjelenítés a hosszmetszeten
+38	Nincs szakasz, amelyre jelölőt lehetne tenni.
+39	Jelölő
+40	Jelölő és fotók szerkesztése…
+41	Jelölő törlése
+42	Törli a jelölőt? A fotók a Pictures mappában maradnak.
+43	Leírás
+44	Eltávolítja a fotót a listából? (a fájl a Pictures mappában marad)
+45	Eltávolítás
+46	Fénykép készítése
+47	Fotó a galériából
+48	Fotó kiválasztása
+49	Pont
+50	Mégse
+51	Előbb mentse a fájlt – a fotók a mellette lévő Pictures mappába kerülnek.
+52	Kamera
+53	A kamera nem indítható:
+54	Készítse el a fotót, és térjen vissza a PocketTopóhoz.
+55	A kamera nem indítható. Készítse el a fotót a kameraalkalmazással, és adja hozzá a „Fotó a galériából” gombbal.
+56	A fotót nem sikerült menteni.
+57	Nem található új fotó. Hozzáadhatja a „Fotó a galériából” gombbal.
+58	A fotót nem sikerült másolni.
+59	A fájl nem található:
+60	A fotó nem olvasható.
+61	Bezárás
+62	A fix pontok koordináta-rendszere
+63	A KML-exporthoz koordinátákkal megadott fix pont kell.
+64	SVG: méretarány 1:
+65	_metszet.svg
+66	Kapcsolja be a helymeghatározást (GPS) a telefonon.
+67	Várakozás a GPS-re (legjobb szabad ég alatt)…
+68	Koordináták GPS-ből
+69	Mentés
+70	Túl kicsi pontosság:
+71	Mérések:
+72	Utolsó pontosság:
+73	Szélesség:
+74	Hosszúság:
+75	Magasság:
+76	 m tszf.
+77	 m az ellipszoid felett (kézzel javítandó)
+78	Várjon egy kicsit – az eredmény átlagolódik.
+79	Mentve ide:
+80	Távolság [cm]
+81	vagy a mérés hosszának %-a (ha több)
+82	Irány [°]
+83	Pl. 2 m-en:
+84	 cm, 50 m-en:
+85	Az eltérő mérések pirossal jelölése
+86	Egy szakasz ismételt vagy visszamérései, amelyek jobban eltérnek, pirossal jelölődnek. Ugyanezek a határok döntik el, mely mérések alkotnak egy szakaszt.
+87	Mérések egyezése
+88	Szélesség [°, É pozitív]
+89	Hosszúság [°, K pozitív]
+90	Irányszögek a vetületi északhoz (a konvergencia levonásával)
+91	IGRF-14 modell (1980–2029). Dátum:
+92	Adja meg a barlang helyét (néhány km pontosság elég).
+93	A modell 1980–2029-re érvényes.
+94	Deklináció:
+95	Konvergencia (
+96	Beírandó:
+97	Deklináció számítása
+98	Használat
+99	Az utolsó fájl nem tölthető be:
+100	A fájl nem érhető el:
+101	A program legutóbb összeomlott. Kérjük, készítsen képernyőképet:
+102	Nincs mit visszavonni. Nyomja meg újra az alkalmazás elrejtéséhez.
+103	Visszavonás
+104	Újra
+105	Mozgatás
+106	Radír
+107	Vonal rögzítése
+108	Vonal szerkesztése
+109	Honnan
+110	Hova
+111	Táv
+112	Irány
+113	Lejt.
+114	Dekl.
+115	Dátum
+116	Pont
+117	Kelet
+118	Észak
+119	Magasság
+120	Sor hozzáadása
+121	Pont hozzáadása
+122	Adatok
+123	Fix
+124	Térkép
+125	Alaprajz
+126	Metszet
+127	Szakaszok\n3D
+128	Oldalm.\n3D
+129	Koppintson egy vonalra, majd egy szakaszra
+130	Koppintson a szöveg helyére vagy egy meglévő szövegre
+131	Koppintással kijelöl; húzással hajlít; hosszú nyomás – szín, összekötés
+132	(új fájl)
+133	nincs műszer
+134	Cavway keresése…
+135	kapcsolódás:
+136	A Cavway nem található
+137	bontva:
+138	sikertelen kapcsolódás:
+139	Cavway: a Bluetooth ki van kapcsolva
+140	hozzáférés megtagadva (párosítás?)
+141	A Cavway nincs csatlakoztatva
+142	: nincs csatlakoztatva
+143	Tovább
+144	Érvénytelen érték
+145	Dátum (ÉÉÉÉ.HH.NN)
+146	Deklináció
+147	Megjegyzés
+148	Következő kezdő szám
+149	Dátum választása…
+150	Deklináció számítása…
+151	Aktuális túra (új mérések)
+152	Túra ettől a sortól lefelé
+153	E mérés túrája
+154	Érvénytelen dátum
+155	Érvénytelen szám
+156	Mentés másként
+157	Megnyitás
+158	Új mappa
+159	A mappa nem nyitható meg
+160	Fel
+161	Érvénytelen név
+162	A fájl létezik. Felülírja?
+163	Felülírás
+164	Megnyitás…
+165	Mentés másként…
+166	Új fájl ebben a mappában
+167	Új barlang
+168	Exportálás…
+169	Importálás VisualTopóból…
+170	Aktuális túra…
+171	Jelölők és fotók…
+172	Koordináta-rendszer…
+173	Műszer…
+174	Beállítások…
+175	Névjegy
+176	Menti a változásokat?
+177	Nem menti
+178	uj
+179	A fájl nincs mentve!
+180	Mentve
+181	A fájl nem olvasható:
+182	Exportálás
+183	Szöveg (.txt)
+184	DXF: alaprajz és hosszmetszet
+185	DXF: 3D modell
+186	SVG-rajz: alaprajz és hosszmetszet
+187	E nézet képe (.png)
+188	export
+189	Mentve:
+190	Sikertelen exportálás:
+191	Deklinációval
+192	Pontszámok
+193	Rács
+194	Színenként külön réteg
+195	A mappa többi fájlja is
+196	Méretarány 1:
+197	_metszet.dxf
+198	A .top fájlok olvasásához és írásához a programnak hozzáférés kell a fájlokhoz. Enélkül csak a saját mappáját használhatja.
+199	Engedélyezés
+200	Saját mappa
+201	Helymeghatározási engedély nélkül a GPS nem olvasható.
+202	Bluetooth-engedély („Közeli eszközök”) nélkül a műszer nem használható.
+203	Telefon tárhelye
+204	SD-kártya
+205	Letöltések
+206	Dokumentumok
+207	Utolsó
+208	Ez a sor egy másik fájlhoz tartozik (csak olvasható)
+209	Távolság
+210	Irányszög
+211	Lejtés
+212	Kelet [m]
+213	Észak [m]
+214	Magasság [m]
+215	Az egész túrára vonatkozik. Ha csak ettől a sortól lefelé akarja módosítani, nyomja hosszan a sort.
+216	Megjegyzés…
+217	Irány megfordítása ( <- )
+218	Szakasszá alakítás ( -> )
+219	Újraszámozás innen
+220	Kezdés itt:
+221	Folytatás itt:
+222	Befejezés itt:
+223	E mérés túrája…
+224	Túra ettől a sortól lefelé…
+225	Sor beszúrása fölé
+226	Sor törlése
+227	Másolás:
+228	Beillesztés:
+229	Jelölő és fotók:
+230	Következő figyelmeztetés
+231	Kezdés itt
+232	Koordináták GPS-ből…
+233	Hurkok zárása…
+234	Az adatokban nincs zárt hurok.
+235	Hurkok zárása
+236	Szakaszok elforgatása (a hosszak maradnak)
+237	Zavart szakasz kiválasztása…
+238	Eredeti módszer (változtatja a hosszakat)
+239	Visszaállítás
+240	Hurok kiválasztása (a legrosszabb elöl)
+241	⚠ ellenőrizze a pontszámokat!
+242	hiba
+243	 /
+244	elforgatás:
+245	 – megmagyarázza:
+246	Zavart szakasz (a leggyanúsabb elöl)
+247	Figyelem: néhány huroknak óriási a hibája. Először ott ellenőrizze a pontszámokat.
+248	Legnagyobb elforgatás:
+249	 :
+250	Legnagyobb hosszváltozás:
+251	Az elforgatás egymagában nem zár minden hurkot; a maradékot az eredeti módszer osztja el:
+252	A táblázat értékei nem változnak.
+253	Hurkok zárása
+254	Hosszmetszet
+255	Jelölő és fotók ide…
+256	Oldalmérések…
+257	Függőleges keresztmetszet
+258	Keresztmetszet
+259	Vízszintes metszet
+260	Mérés tükrözése
+261	Tükrözés innen
+262	Vetített (be/ki)
+263	Az egész vázlat újrarögzítése
+264	Koppintson a keresztmetszet helyére
+265	Három egyforma mérés alkot egy szakaszt
+266	Visszamérések
+267	Új túra új napon
+268	Más fájlok megjelenítése az alaprajzon
+269	Rács a vázlatokon
+270	Pontszámok a térképen
+271	Pontszámok a vázlatokon
+272	Vastag vonalak
+273	Újfok (400) fok helyett
+274	Láb méter helyett
+275	Csak a toll rajzol (az ujj mozgat)
+276	Nagyítás két ujjal (különben + − gombok)
+277	Beállítások
+278	Mérések egyezése…
+279	Műszer
+280	Műszer kiválasztása…
+281	Kapcsolódás
+282	Bontás
+283	Automatikus kapcsolódás ki
+284	Automatikus kapcsolódás be
+285	Lézer be
+286	Lézer ki
+287	Mérés
+288	DistoX-BLE (kísérleti)
+289	BRIC4 / BRIC5 (kísérleti)
+290	SAP5 / SAP6 (kísérleti)
+291	DistoX (előbb párosítsa a Bluetooth-beállításokban)…
+292	Nincs
+293	Műszer kiválasztása
+294	Beat Heeb PocketTopo 1.372 programja alapján.
+295	Forgatás két ujjal be
+296	Forgatás ki, észak felül
+297	Egy szakasz ismételt vagy visszamérései egyeznek, ha legfeljebb ennyivel térnek el:
+298	távolság [cm]:
+299	vagy a hossz %-a (ha több):
+300	irány [°]:
+301	, 50 m-en:
+302	Ugyanezek a határok döntik el, mely mérések vonódnak össze egy szakasszá.
+303	Távolság: 0,5–100 cm, százalék: 0–10 %, irány: 0,2–20°.
+304	Koordináta-rendszer
+305	A fix pontok táblázatának koordinátái:
+306	Szélesség [°, É pozitív]:
+307	Hosszúság [°, K pozitív]:
+308	A felmérés dátuma:
+309	Irányszögek a térkép vetületi északához (a konvergencia levonásával)
+310	Adja meg a barlang helyét (néhány km pontosság elég).
+311	Mágneses deklináció:
+312	Vetületi meridiánkonvergencia (
+313	IGRF-14 modell; a helyi zavarokat nem tartalmazza.
+314	A pont jelölője:
+315	Fotók (a fájl melletti Pictures mappában):
+316	Hozzáadás...
+317	Megjelenítés
+318	Pictures
+319	Fajta
+320	Nincsenek jelölők. A pont menüjéből (jobb kattintás a térképen vagy a táblázatban) vagy az alaprajz és a hosszmetszet menüjéből („Jelölő és fotók ide”) adhatók hozzá.
+321	Dupla kattintás: ugrás a pontra a táblázatban.
+322	Hurkok (a legrosszabb elöl):
+323	Záródik:
+324	Szakaszok
+325	Hossz
+326	Hiba
+327	Hiba %
+328	Értékelés
+329	Szakaszok elforgatása (főleg irányszögek, alig változó hosszak)
+330	Zavart szakasz (a lent bejelöltek veszik fel a hiba nagy részét)
+331	Az eredeti PocketTopo-módszer (a hosszakat is változtatja)
+332	Szakasz
+333	Szükséges elforgatás
+334	Megmagyarázza a hibát
+335	A mappa többi fájlja is
+336	Ablak bezárása
+337	ellenőrizze a pontszámokat
+338	nagy – valami nincs rendben
+339	normál
+340	A kiválasztott hurok szakaszai, a leggyanúsabb elöl:
+341	gyanús
+342	Egyetlen irányszög sem magyarázza ezt a hibát. Ellenőrizze a hosszakat, lejtéseket és pontszámokat is.
+343	A hiba a szakaszok hossza szerint oszlik el.
+344	Jelölje be a zavart szakaszt.
+345	Figyelem: néhány huroknak óriási a hibája. Először ott ellenőrizze a pontszámokat.
+346	Lezárva. A táblázat értékei nem változtak.
+347	Zárás eltávolítva.
+348	Vonal rögzítése: koppintson rá, majd egy szakaszra
+349	Hibák és módszer...
+350	Szöveg (az üres törli):
+351	SVG-rajz (alaprajz és hosszmetszet)...
+352	Mérések egyezése...
+353	Rendszer nyelve
+354	A nyelv a PocketTopo újraindítása után változik meg.
+355	Koordináta-rendszer...
+356	Jelölők és fotók...
+357	A pont jelölője és fotói...
+358	Jelölő és fotók ide...
+359	Oldalmérések
+360	Aktuális pont
+361	Szöveg: koppintson egy helyre vagy meglévő szövegre (T billentyű)
+362	Vonal szerkesztése: koppintással kijelöl, húzással hajlít; jobb kattintás – szín, összekötés (E billentyű)
+363	Szürke
+364	Szöveg módosítása...
+365	Az egész vonal mozgatása
+366	Összekötés másik vonallal
+367	Jelölő és fotók szerkesztése...
+368	Törli a jelölőt:
+369	? A fotók a Pictures mappában maradnak.
+370	Előbb válasszon egy pontot.
+371	Ez a pont egy másik fájlhoz tartozik.
+372	A KML-exporthoz koordinátákkal megadott fix pont kell (fix pontok táblázata).
+373	A rajz méretaránya 1:
+374	Adjon meg egy számot, pl. 500.
+375	Feltáratlan
+376	Ellenőrizendő
+377	Információ
+378	Nincs jelölő
+379	fotók:
+380	Koppintson az összekötendő második vonalra
+381	húzással mozgat
+382	Húzással mozgatja az egész vonalat
+383	Fix pontok
+384	Más fájlok szakaszai
+385	Alaprajzi vázlat
+386	Jelölők
+387	Vázlat
+388	Pontok
+389	Jelmagyarázat
+390	kiterített hosszmetszet
+391	alaprajz
+392	Deklináció számítása...
+393	A rács magassága
+394	A rács magassága a kezdőponttól
+395	Kalibrálás
+396	Automatikus
+397	Olvasás
+398	Szövegfájl (.txt)|*.txt
+399	Frissítés
+400	Kalibrációs fájl (.cal)|*.cal
+401	Indítás
+402	Leállítás
+403	Extra
+404	Sikertelen kapcsolódás!
+405	Exportálás...
+406	Megnyitás...
+407	Mentés...
+408	Kezdeti
+409	Új
+410	Frissítés folyamatban
+411	Kalibrációs fájl (.cal)|*.cal|Minden fájl|*.*
+412	Menü
+413	Kiértékelés
+414	Feliratok
+415	Rajz
+416	A
+417	Tartalmazza:
+418	Méretarány:
+419	Rács használata
+420	M
+421	Keresztmetszetek
+422	Minden adat
+423	Rajz (.dxf)|*.dxf
+424	Hosszmetszet írása
+425	Mérések
+426	Alaprajz írása
+427	Utótag:
+428	Külön rétegek:
+429	Minden szín
+430	Info
+431	Keresztmetszet |
+432	Keresztmetszet –
+433	Kilépés
+434	Túra...
+435	Vastag vonalak
+436	Képernyőkép...
+437	Beillesztés
+438	Újraszámozás
+439	-> Adatok
+440	-> Hosszmetszet
+441	Kalibrálás...
+442	-> Alaprajz
+443	  Lejt.
+444	Mérés ->
+445	Mag.
+446	Fájl
+447	-> Térkép
+448	Másolás
+449	Szöveg...
+450	  Honnan
+451	Számok mutatása
+452	Aktuális zárása
+453	  Irány
+454	Olvasási hiba:
+455	    Hova
+456	Sor törlése
+457	Hurkok
+458	Info...
+459	Topo fájl (.top)|*.top
+460	Okos
+461	Kapcsolás ide
+462	Kezdés itt
+463	Új sor
+464	Rács mutatása
+465	Mindent mutat
+466	Mentés másként...
+467	Importálás
+468	Egyéb...
+469	Menti a változásokat?
+470	láb
+471	Aktuális túra...
+472	Nincs zárás
+473	  Táv
+474	Mindet tükrözi
+475	Folytatás itt
+476	Mértékegységek
+477	Címsor
+478	Topo fájl (.top)|*.top|Minden fájl|*.*
+479	Mindet zárja
+480	Tükrözés
+481	Új barlang
+482	Rajz...
+483	Visszamérés
+484	 Dekl
+485	Deklináció innen...
+486	  Dátum
+487	Új túra új napon
+488	Cavway keresése...
+489	kapcsolódás: {0}...
+490	{0} bontva
+491	{0}: sikertelen kapcsolódás
+492	A Bluetooth ki van kapcsolva
+493	{0}: hozzáférés megtagadva (párosítás?)
+494	A Bluetooth LE-hez Windows 10 kell
+495	Hozzáadás meglévő fájlhoz
+496	Túra száma:
+497	Automatikus deklináció
+498	Keresztmetszet-vonalakkal
+499	Kódszám:
+500	Kézi deklináció
+501	Túra
+502	Dátum:
+503	Dekl. korrekció:
+504	Következő szám:
+505	Automatikus
+506	Új vonalak rögzítése a szakaszhoz
+507	Szakasz feloldása
+508	Új vonalak rögzítve:

@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Text;
 
 namespace PocketTopo;
@@ -51,6 +52,17 @@ internal static class TestRdzenia
 				text.Append(q.X + "," + q.Y + " ");
 			}
 			text.Append("'" + Style(p) + "/>");
+		}
+
+		public override void FillPolygon(Brush b, Point[] pts)
+		{
+			Color c = ((SolidBrush)b).Color;
+			text.Append("<polygon points='");
+			foreach (Point q in pts)
+			{
+				text.Append(q.X + "," + q.Y + " ");
+			}
+			text.Append("' fill='rgb(" + c.R + "," + c.G + "," + c.B + ")'/>");
 		}
 
 		public override void DrawEllipse(Pen p, int x, int y, int w, int h)
@@ -143,6 +155,43 @@ internal static class TestRdzenia
 		Eq("potwierdzenia", sent.Count, 3);
 		Eq("ostatni wiersz zaznaczony", m.survey.selectedRow, 3);
 
+		// Inne przyrzady BLE (eksperymentalnie).
+		string Shot(CavwayShot s) => (s == null) ? "null" : (s.dist + " " + s.azimuth + " " + s.incl + " " + s.calibration);
+		byte[] F(params float[] v) => v.SelectMany(BitConverter.GetBytes).ToArray();
+		Config.portName = Cavway.PortNames[3];
+		Eq("SAP6", Shot(Cavway.ParseAny(new byte[1] { 7 }.Concat(F(90f, -45f, 0f, 12.345f)).ToArray(), null)), "12345 16384 -8192 False");
+		Eq("SAP5 (DistoX)", Shot(Cavway.ParseAny(new byte[8] { 0x41, 0x10, 0x27, 0, 0x40, 0, 0x20, 0 }, null)), "75536 16384 8192 False");
+		Config.portName = Cavway.PortNames[1];
+		Eq("DistoX-BLE", Shot(Cavway.ParseAny(new byte[17] { 0x5f, 0x01, 0xd2, 0x04, 0, 0x80, 0, 0, 0, 0x04, 0, 0, 0, 0, 0, 0, 0 }, null)), "1234 -32768 0 False");
+		Config.portName = Cavway.PortNames[2];
+		Eq("BRIC", Shot(Cavway.ParseAny(new byte[8] { 0xea, 0x07, 12, 21, 10, 0, 0, 0 }.Concat(F(5.5f, 180f, 10f)).ToArray(), Cavway.BricPrimary)), "5500 -32768 1820 False");
+		Eq("BRIC: inna charakterystyka", Shot(Cavway.ParseAny(new byte[20], "000058d2-0000-1000-8000-00805f9b34fb")), "null");
+		Config.portName = Cavway.PortName;
+
+		// Jezyki: slownik nowych tekstow.
+		CultureInfo ui = CultureInfo.CurrentUICulture;
+		string Po(string code, string pl, string en)
+		{
+			CultureInfo.CurrentUICulture = new CultureInfo(code);
+			string text = Lang.T(pl, en);
+			CultureInfo.CurrentUICulture = ui;
+			return text;
+		}
+		Eq("jezyk pl", Po("pl", "Zapisz", "Save"), "Zapisz");
+		Eq("jezyk en", Po("en", "Zapisz", "Save"), "Save");
+		Eq("jezyk hu", Po("hu", "Zapisz", "Save"), "Mentés");
+		Eq("jezyk cs + nowa linia", Po("cs", "", "Cannot read the file:\n"), "Soubor nelze přečíst:\n");
+		Eq("jezyk es spacje", Po("es", "", "Last "), "Últimas ");
+		Eq("jezyk de", Po("de", "", "Station"), "Messpunkt");
+		Eq("brak tlumaczenia", Po("it", "", "Xyz nieznane"), "Xyz nieznane");
+		foreach (string[] l in Lang.Languages)
+		{
+			if (l[0] != "pl" && l[0] != "en" && l[0] != "sl")
+			{
+				Eq("slownik " + l[0], Po(l[0], "", "Loop closure") != "Loop closure", true);
+			}
+		}
+
 		// Szkic: linia czarna, cofniecie, gumka, dwa palce.
 		m.sketchView.Setup(m.outline, m.outlineMap, side: false);
 		Draw(g => m.sketchView.PaintDirect(g), "pusty.svg");
@@ -158,6 +207,59 @@ internal static class TestRdzenia
 		m.sketchView.Move(310, 310);
 		m.sketchView.BreakLine(remove: true);
 		Eq("drugi palec usuwa zaczeta linie", m.outline.CanRedo(), true);
+
+		// Wybor odcinka: przy podobnej odleglosci wygrywa ostatnio zmierzony.
+		{
+			Station sOld = new Station(), sNew = new Station();
+			sOld.idx = 3;
+			sNew.idx = 40;
+			SketchFrame.Leg legOld = new SketchFrame.Leg { station = sOld, x1 = 0, y1 = 0, x2 = 1000, y2 = 0, usable = true };
+			SketchFrame.Leg legNew = new SketchFrame.Leg { station = sNew, x1 = 0, y1 = 100, x2 = 1000, y2 = 100, usable = true };
+			SketchFrame fr = new SketchFrame(new SketchFrame.Leg[2] { legNew, legOld });
+			Eq("podobnie blisko: nowszy", fr.Preferred(500, 40, 50), 0);
+			Eq("wyraznie blizej: starszy", fr.Preferred(500, 5, 50), 1);
+			Eq("bez wagi: najblizszy", fr.Preferred(500, 40, 0), 1);
+		}
+
+		// Rolka: skala zmienia sie wokol kursora, punkt pod kursorem zostaje w miejscu.
+		Mapping zm = m.sketchView.Map;
+		zm.Screen2World(120, 90, out var zx1, out var zy1);
+		string zs = zm.ScaleText();
+		zm.ZoomAt(true, 120, 90);
+		zm.Screen2World(120, 90, out var zx2, out var zy2);
+		Eq("rolka przybliza", zm.ScaleText() != zs, true);
+		Eq("punkt pod kursorem zostaje", System.Math.Abs(zx2 - zx1) <= 1 && System.Math.Abs(zy2 - zy1) <= 1, true);
+		zm.ZoomAt(false, 120, 90);
+		zm.Screen2World(120, 90, out zx2, out zy2);
+		Eq("rolka oddala", zm.ScaleText() == zs && System.Math.Abs(zx2 - zx1) <= 1 && System.Math.Abs(zy2 - zy1) <= 1, true);
+
+		// Blokada odcinka tylko z menu: dotkniecie strzalka niczego nie blokuje.
+		int bx = -1, by = -1;
+		for (int yy = 0; yy < 800 && bx < 0; yy += 4)
+		{
+			for (int xx = 0; xx < 600; xx += 4)
+			{
+				if (m.sketchView.LockChoice(xx, yy, out Station l, out _) && l != null)
+				{
+					bx = xx;
+					by = yy;
+					break;
+				}
+			}
+		}
+		Eq("jest odcinek pod palcem", bx >= 0, true);
+		m.sketchView.pen = null;
+		m.sketchView.Down(bx, by);
+		m.sketchView.Up(bx, by);
+		Eq("dotkniecie nie blokuje", m.sketchView.Locked == null, true);
+		m.sketchView.LockChoice(bx, by, out Station lockLeg, out string lockText);
+		m.sketchView.Lock(lockLeg);
+		Eq("blokada z menu", (m.sketchView.Locked == lockLeg) + " " + lockText, "True " + Lang.T("Przypinaj nowe kreski do odcinka ", "Pin new lines to leg ") + lockLeg.from + " - " + lockLeg.to);
+		Draw(g => m.sketchView.PaintDirect(g), "blokada.svg");
+		Eq("napis na dole", m.sketchView.footer.Contains(Lang.T("Kreski przypinane do ", "New lines pinned to ") + lockLeg.from), true);
+		Eq("menu odblokuj", m.sketchView.LockChoice(bx, by, out Station none, out string unlockText) && none == null && unlockText.StartsWith(Lang.T("Odblokuj odcinek", "Unlock leg")), true);
+		m.sketchView.Lock(null);
+		Eq("odblokowane", m.sketchView.Locked == null, true);
 		m.outlineMap.Screen2World(200, 700, out var wx, out var wy);
 		m.outlineMap.SetScale(m.outlineMap.ScaleFactor() / 2.0, 200, 700);
 		m.outlineMap.World2Screen(wx, wy, out var sx, out var sy);
@@ -202,6 +304,59 @@ internal static class TestRdzenia
 		}
 		Eq("ponowny zapis: dlugosc", b2.Length, a.Length);
 		Console.WriteLine("rozne bajty (tylko skala widoku): " + diff);
+
+		// Znacznik w polowie odcinka, przesuniety narzedziem "Popraw", zapisany i wczytany.
+		m.sketchView.Setup(m.outline, m.outlineMap, side: false);
+		Station leg = m.survey.Actual;
+		while (leg != null && (leg.start == null || leg.num == ID.UNDEF || leg.start.num == ID.UNDEF || leg.readOnly))
+		{
+			leg = leg.next;
+		}
+		m.outlineMap.Prepare();
+		m.outlineMap.World2Screen((leg.x + leg.start.x) / 2, (leg.y + leg.start.y) / 2, out var mx, out var my);
+		Note note = m.survey.notes.NewAt(m.outlineMap, false, mx, my);
+		Eq("znacznik na odcinku", note != null && note.OnLeg && note.t > 0.4f && note.t < 0.6f, true);
+		note.text = "test";
+		m.survey.notes.Replace(null, note);
+		Draw(g => m.sketchView.PaintDirect(g), "plan-znacznik.svg");
+		m.survey.notes.Position(note, false, out var nx, out var ny);
+		m.outlineMap.World2Screen(nx, ny, out var tx, out var ty);
+		m.sketchView.editTool = true;
+		m.sketchView.Down(tx, ty - 15);
+		m.sketchView.Move(tx + 20, ty - 15);
+		m.sketchView.Move(tx + 60, ty - 15);
+		m.sketchView.Up(tx + 60, ty - 15);
+		m.sketchView.editTool = false;
+		Note moved = m.survey.notes.list[m.survey.notes.list.Count - 1];
+		m.survey.notes.Position(moved, false, out var nx2, out var ny2);
+		m.outlineMap.World2Screen(nx2, ny2, out var tx2, out var ty2);
+		Eq("pinezka przesunieta", Math.Abs(tx2 - tx - 60) <= 2 && Math.Abs(ty2 - ty) <= 2 && moved != note, true);
+		Draw(g => m.sketchView.PaintDirect(g), "plan-przesuniety.svg");
+		m.sketchView.Setup(m.sideview, m.sideviewMap, side: true);
+		Draw(g => m.sketchView.PaintDirect(g), "przekroj-znacznik.svg");
+		string want = moved.Where + " " + moved.t + " " + moved.planDx + " " + moved.planDy + " " + moved.sideDx + " " + moved.sideDy + " " + moved.text;
+		string withNote = Path.Combine(Directory.GetCurrentDirectory(), "znaczniki.top");
+		m.SaveFile(withNote);
+		Eq("otwarcie ze znacznikiem", m.OpenFile(withNote), true);
+		Note read = m.survey.notes.list[m.survey.notes.list.Count - 1];
+		Eq("znacznik po wczytaniu", read.Where + " " + read.t + " " + read.planDx + " " + read.planDy + " " + read.sideDx + " " + read.sideDy + " " + read.text, want);
+		Console.WriteLine("znacznik: " + want);
+
+		// Napis stoi tam, gdzie kliknieto.
+		m.sketchView.Setup(m.outline, m.outlineMap, side: false);
+		Draw(g => m.sketchView.PaintDirect(g), "przed-napisem.svg");
+		SketchView.AskText = delegate(string initial, Action<string> ok)
+		{
+			ok("napis");
+		};
+		m.sketchView.textTool = true;
+		m.sketchView.Down(250, 400);
+		m.sketchView.Up(250, 400);
+		m.sketchView.textTool = false;
+		TextLabel label = m.outline.Labels()[m.outline.Labels().Count - 1];
+		Draw(g => m.sketchView.PaintDirect(g), "napis.svg");
+		m.outlineMap.AltWorld2Screen(label.Points[0].X, label.Points[0].Y, out var lx, out var ly);
+		Eq("napis w miejscu klikniecia", lx + "," + ly, "250,400");
 		Console.WriteLine("Bledy: " + bad);
 		return bad;
 	}

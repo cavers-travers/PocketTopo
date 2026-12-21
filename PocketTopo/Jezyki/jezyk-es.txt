@@ -1,0 +1,491 @@
+# PocketTopo: angielski tekst<TAB>tlumaczenie (es). Plik tworzony skryptem.
+Sketch text	Texto del croquis
+Empty text removes it.	Un texto vacío lo borra.
+Phone default	Como el teléfono
+Language	Idioma
+No disagreeing shots.	No hay visuales discordantes.
+All	Todas
+Current station only	Solo la estación actual
+Last 	Últimas 
+Hide	Ocultar
+Splays on the sketch	Radiales en el croquis
+Black	Negro
+Gray	Gris
+Brown	Marrón
+Blue	Azul
+Red	Rojo
+Orange	Naranja
+Green	Verde
+Text	Texto
+Line	Línea
+Colour…	Color…
+Colour	Color
+Change text…	Cambiar texto…
+Simplify (loops and wiggles)	Simplificar (bucles y zigzags)
+The line is already simple.	La línea ya es simple.
+Move the whole line (drag)	Mover toda la línea (arrastrar)
+Join with another line (tap it)	Unir con otra línea (tocarla)
+Delete	Borrar
+Deselect	Deseleccionar
+ph.	fot.
+No markers. Add them from the station menu (long-press a station or a table row) or from the plan and side view menu ("Marker and photos here").	No hay marcadores. Añádalos desde el menú de una estación (pulsación larga en una estación o en una fila de la tabla) o desde el menú de la planta y el alzado («Marcador y fotos aquí»).
+Markers and photos	Marcadores y fotos
+Station not found: 	Estación no encontrada: 
+Marker and photos…	Marcador y fotos…
+Show in data	Mostrar en los datos
+Show on map	Mostrar en el mapa
+Show on plan	Mostrar en la planta
+Show on side view	Mostrar en el alzado
+There are no survey legs to put a marker on.	No hay visuales donde poner un marcador.
+Marker 	Marcador 
+Edit marker and photos…	Editar marcador y fotos…
+Delete marker	Borrar marcador
+Delete the marker? Photos stay in the Pictures folder.	¿Borrar el marcador? Las fotos quedan en la carpeta Pictures.
+Description	Descripción
+Remove the photo from the list? (the file stays in Pictures)	¿Quitar la foto de la lista? (el archivo queda en Pictures)
+Remove	Quitar
+Take a photo	Hacer una foto
+Photo from gallery	Foto de la galería
+Choose a photo	Elegir una foto
+Station 	Estación 
+Cancel	Cancelar
+Save the file first - photos go to the Pictures folder next to it.	Guarde primero el archivo: las fotos van a la carpeta Pictures junto a él.
+Camera	Cámara
+Cannot start the camera:\n	No se puede iniciar la cámara:\n
+Take the photo and return to PocketTopo.	Haga la foto y vuelva a PocketTopo.
+Cannot start the camera. Take the photo with the camera app and add it with "Photo from gallery".\n	No se puede iniciar la cámara. Haga la foto con la aplicación de cámara y añádala con «Foto de la galería».\n
+Could not save the photo.	No se pudo guardar la foto.
+No new photo found. You can add it with "Photo from gallery".	No se encontró ninguna foto nueva. Puede añadirla con «Foto de la galería».
+Could not copy the photo.	No se pudo copiar la foto.
+File not found: 	Archivo no encontrado: 
+Cannot read the photo.	No se puede leer la foto.
+Close	Cerrar
+Coordinate system of fixed points	Sistema de coordenadas de los puntos fijos
+KML export needs a fixed point with coordinates.	La exportación KML necesita un punto fijo con coordenadas.
+SVG: scale 1:	SVG: escala 1:
+_side.svg	_alzado.svg
+Turn on location (GPS) in the phone.	Active la ubicación (GPS) del teléfono.
+Waiting for GPS (best under open sky)…	Esperando al GPS (mejor a cielo abierto)…
+Coordinates from GPS	Coordenadas del GPS
+Save	Guardar
+Accuracy too low: 	Precisión insuficiente: 
+Fixes: 	Lecturas: 
+Last accuracy: 	Última precisión: 
+Latitude: 	Latitud: 
+Longitude: 	Longitud: 
+Altitude: 	Altitud: 
+ m a.s.l.	 m s. n. m.
+ m above ellipsoid (correct by hand)	 m sobre el elipsoide (corregir a mano)
+Wait a while - the result is averaged.	Espere un poco: el resultado se promedia.
+Saved in 	Guardado en 
+Distance [cm]	Distancia [cm]
+or % of shot length (if more)	o % de la longitud de la visual (si es mayor)
+Direction [°]	Dirección [°]
+E.g. at 2 m: 	P. ej. a 2 m: 
+ cm, at 50 m: 	 cm, a 50 m: 
+Mark disagreeing shots red	Marcar en rojo las visuales discordantes
+Repeated or backsight shots of one leg that differ more are marked red. The same limits decide which shots form a leg.	Las visuales repetidas o inversas de un mismo tramo que difieren más se marcan en rojo. Los mismos límites deciden qué visuales forman un tramo.
+Shot agreement	Concordancia de visuales
+Latitude [°, N positive]	Latitud [°, N positivo]
+Longitude [°, E positive]	Longitud [°, E positivo]
+Azimuths to grid north (subtract convergence)	Rumbos al norte de cuadrícula (restar la convergencia)
+IGRF-14 model (1980–2029). Date: 	Modelo IGRF-14 (1980–2029). Fecha: 
+Enter the cave location (a few km is enough).	Introduzca la ubicación de la cueva (basta con unos km).
+The model covers 1980–2029.	El modelo cubre 1980–2029.
+Declination: 	Declinación: 
+Convergence (	Convergencia (
+To enter: 	A introducir: 
+Compute declination	Calcular la declinación
+Use	Usar
+Cannot load the last file: 	No se puede cargar el último archivo: 
+Cannot access the file: 	No se puede acceder al archivo: 
+The program crashed last time. Please take a screenshot:\n\n	El programa falló la última vez. Haga una captura de pantalla:\n\n
+Nothing to undo. Press again to hide the app.	Nada que deshacer. Pulse otra vez para ocultar la aplicación.
+Undo	Deshacer
+Redo	Rehacer
+Move	Mover
+Eraser	Goma
+Pin a line	Fijar una línea
+Edit a line	Editar una línea
+From	Desde
+To	Hasta
+Dist	Dist.
+Azim.	Rumbo
+Date	Fecha
+Station	Estación
+East	Este
+North	Norte
+Altitude	Altitud
+Add row	Añadir fila
+Add station	Añadir estación
+Data	Datos
+Refs	Ref.
+Map	Mapa
+Plan	Planta
+Side	Alzado
+Legs\n3D	Tramos\n3D
+Splays\n3D	Radiales\n3D
+Tap a line, then a survey leg	Toque una línea y luego una visual
+Tap where the text goes or an existing text	Toque donde va el texto o un texto existente
+Tap a line to select it; drag it to bend; long-press - colour, join	Toque una línea para elegirla; arrastre para curvarla; pulsación larga: color, unir
+(new file)	(archivo nuevo)
+no instrument	sin instrumento
+searching for Cavway…	buscando Cavway…
+connecting to 	conectando con 
+Cavway not found	Cavway no encontrado
+disconnected: 	desconectado: 
+connection failed: 	fallo de conexión: 
+Cavway: Bluetooth is off	Cavway: Bluetooth apagado
+access denied (pairing?)	acceso denegado (¿emparejamiento?)
+Cavway not connected	Cavway no conectado
+: not connected	: no conectado
+Next	Siguiente
+Invalid value	Valor no válido
+Date (YYYY.MM.DD)	Fecha (AAAA.MM.DD)
+Declination	Declinación
+Comment	Comentario
+Next start ID	Siguiente número inicial
+Pick a date…	Elegir una fecha…
+Compute declination…	Calcular la declinación…
+Current trip (new shots)	Salida actual (visuales nuevas)
+Trip from this row down	Salida desde esta fila hacia abajo
+Trip of this shot	Salida de esta visual
+Invalid date	Fecha no válida
+Invalid number	Número no válido
+Save as	Guardar como
+Open	Abrir
+New folder	Carpeta nueva
+Cannot open the folder	No se puede abrir la carpeta
+Up	Subir
+Invalid name	Nombre no válido
+The file exists. Replace it?	El archivo existe. ¿Reemplazarlo?
+Replace	Reemplazar
+Open…	Abrir…
+Save as…	Guardar como…
+New file in this folder	Archivo nuevo en esta carpeta
+New cave	Cueva nueva
+Export…	Exportar…
+Import from VisualTopo…	Importar de VisualTopo…
+Current trip…	Salida actual…
+Markers and photos…	Marcadores y fotos…
+Coordinate system…	Sistema de coordenadas…
+Instrument…	Instrumento…
+Options…	Opciones…
+About	Acerca de
+Save changes?	¿Guardar los cambios?
+Don't save	No guardar
+new	nuevo
+The file was not saved!\n	¡El archivo no se ha guardado!\n
+Saved	Guardado
+Cannot read the file:\n	No se puede leer el archivo:\n
+Export	Exportar
+Text (.txt)	Texto (.txt)
+DXF: plan and side view	DXF: planta y alzado
+DXF: 3D model	DXF: modelo 3D
+SVG drawing: plan and side view	Dibujo SVG: planta y alzado
+Image of this view (.png)	Imagen de esta vista (.png)
+export	exportacion
+Saved: 	Guardado: 
+Export failed:\n	Falló la exportación:\n
+Include declination	Incluir la declinación
+Station labels	Nombres de estaciones
+Grid	Cuadrícula
+One layer per color	Una capa por color
+Also other files of the folder	También otros archivos de la carpeta
+Scale 1:	Escala 1:
+_side.dxf	_alzado.dxf
+To read and write your .top files the program needs access to files. Without it only its own folder can be used.	Para leer y escribir sus archivos .top el programa necesita acceso a los archivos. Sin él solo se puede usar su propia carpeta.
+Allow	Permitir
+Own folder	Carpeta propia
+Without the location permission the GPS cannot be read.	Sin el permiso de ubicación no se puede leer el GPS.
+Without the Bluetooth ("Nearby devices") permission the instrument cannot be used.	Sin el permiso de Bluetooth («Dispositivos cercanos») no se puede usar el instrumento.
+Phone storage	Memoria del teléfono
+SD card	Tarjeta SD
+Downloads	Descargas
+Documents	Documentos
+Last	Última
+This row belongs to another file (read only)	Esta fila pertenece a otro archivo (solo lectura)
+Distance	Distancia
+Azimuth	Rumbo
+Inclination	Inclinación
+East [m]	Este [m]
+North [m]	Norte [m]
+Altitude [m]	Altitud [m]
+Applies to the whole trip. To change it only from this row down, long-press the row.	Se aplica a toda la salida. Para cambiarlo solo desde esta fila hacia abajo, mantenga pulsada la fila.
+Comment…	Comentario…
+Turn direction ( <- )	Invertir dirección ( <- )
+Turn to leg ( -> )	Convertir en tramo ( -> )
+Renumber from here	Renumerar desde aquí
+Start here: 	Empezar aquí: 
+Continue here: 	Continuar aquí: 
+End here: 	Terminar aquí: 
+Trip of this shot…	Salida de esta visual…
+Trip from this row down…	Salida desde esta fila hacia abajo…
+Insert row above	Insertar fila encima
+Delete row	Borrar fila
+Copy: 	Copiar: 
+Paste: 	Pegar: 
+Marker and photos of 	Marcador y fotos de 
+Next warning	Siguiente aviso
+Start here	Empezar aquí
+Coordinates from GPS…	Coordenadas del GPS…
+Loop closure…	Cierre de bucles…
+There are no closed loops in the data.	Los datos no tienen bucles cerrados.
+Loop closure	Cierre de bucles
+Twist the legs (keep lengths)	Girar los tramos (mantener longitudes)
+Choose a disturbed leg…	Elegir un tramo perturbado…
+Original method (changes lengths)	Método original (cambia longitudes)
+Reset	Restablecer
+Choose a loop (worst first)	Elegir un bucle (el peor primero)
+⚠ check IDs! 	⚠ ¡revisar nombres! 
+ in 	 en 
+twist by 	giro de 
+ – explains 	 – explica 
+Disturbed leg (most suspicious first)	Tramo perturbado (el más sospechoso primero)
+Warning: some loops have a huge error. Check the station IDs there first.\n\n	Atención: algunos bucles tienen un error enorme. Revise primero allí los nombres de las estaciones.\n\n
+Largest twist: 	Mayor giro: 
+ by 	 de 
+Largest length change: 	Mayor cambio de longitud: 
+Twisting alone does not close all loops; the rest will be distributed the original way: 	El giro por sí solo no cierra todos los bucles; el resto se repartirá con el método original: 
+The table values will not change.	Los valores de la tabla no cambiarán.
+Close loops	Cerrar bucles
+Side view	Alzado
+Marker and photos here…	Marcador y fotos aquí…
+Splays…	Radiales…
+Vertical cross section	Sección vertical
+Cross section	Sección transversal
+Horizontal cross section	Sección horizontal
+Flip shot	Invertir visual
+Flip from here on	Invertir desde aquí
+Projected (on/off)	Proyectado (sí/no)
+Re-pin the whole sketch	Volver a fijar todo el croquis
+Tap where the cross section should be	Toque donde debe ir la sección
+Three equal shots make a leg	Tres visuales iguales forman un tramo
+Reverse (backward) shots	Visuales inversas (hacia atrás)
+New trip on a new day	Nueva salida en un día nuevo
+Show other files on the plan	Mostrar otros archivos en la planta
+Grid on sketches	Cuadrícula en los croquis
+Station IDs on the map	Nombres de estaciones en el mapa
+Station IDs on sketches	Nombres de estaciones en los croquis
+Thick lines	Líneas gruesas
+Grads (400) instead of degrees	Grados centesimales (400) en vez de sexagesimales
+Feet instead of meters	Pies en vez de metros
+Only the stylus draws (finger moves)	Solo el lápiz dibuja (el dedo mueve)
+Pinch to zoom (otherwise + − buttons)	Zoom con dos dedos (si no, botones + −)
+Options	Opciones
+Shot agreement…	Concordancia de visuales…
+Instrument	Instrumento
+Choose instrument…	Elegir instrumento…
+Connect	Conectar
+Disconnect	Desconectar
+Turn auto-connect off	Desactivar conexión automática
+Turn auto-connect on	Activar conexión automática
+Laser on	Encender láser
+Laser off	Apagar láser
+Measure	Medir
+DistoX (pair it in Bluetooth settings first)…	DistoX (emparéjelo antes en los ajustes de Bluetooth)…
+None	Ninguno
+Choose instrument	Elegir instrumento
+Based on PocketTopo 1.372 by Beat Heeb.	Basado en PocketTopo 1.372 de Beat Heeb.
+Two-finger rotation on	Rotación con dos dedos activada
+Rotation off, north up	Rotación desactivada, norte arriba
+Repeated or backsight shots of one leg agree when they differ by at most:	Las visuales repetidas o inversas de un mismo tramo concuerdan si difieren como máximo:
+distance [cm]:	distancia [cm]:
+or % of length (if more):	o % de la longitud (si es mayor):
+direction [°]:	dirección [°]:
+, at 50 m: 	, a 50 m: 
+The same limits decide which shots are joined into a leg.	Los mismos límites deciden qué visuales se agrupan en un tramo.
+Distance: 0.5–100 cm, percent: 0–10%, direction: 0.2–20°.	Distancia: 0,5–100 cm, porcentaje: 0–10 %, dirección: 0,2–20°.
+Coordinate system	Sistema de coordenadas
+Coordinates in the fixed point table are in:	Las coordenadas de la tabla de puntos fijos están en:
+Latitude [°, N positive]:	Latitud [°, N positivo]:
+Longitude [°, E positive]:	Longitud [°, E positivo]:
+Survey date:	Fecha de la topografía:
+Azimuths to map grid north (subtract convergence)	Rumbos al norte de cuadrícula del mapa (restar la convergencia)
+Enter the cave location (a few km accuracy is enough).	Introduzca la ubicación de la cueva (basta con una precisión de unos km).
+Magnetic declination: 	Declinación magnética: 
+Grid convergence (	Convergencia de cuadrícula (
+IGRF-14 model; local disturbances are not included.	Modelo IGRF-14; no incluye las perturbaciones locales.
+Marker of station 	Marcador de la estación 
+Photos (in the Pictures folder next to the file):	Fotos (en la carpeta Pictures junto al archivo):
+Add...	Añadir...
+Show	Mostrar
+Kind	Tipo
+No markers. Add them from the station menu (right click on the map or in the table) or from the plan and side view menu ("Marker and photos here").	No hay marcadores. Añádalos desde el menú de una estación (clic derecho en el mapa o en la tabla) o desde el menú de la planta y el alzado («Marcador y fotos aquí»).
+Double click: go to the station in the table.	Doble clic: ir a la estación en la tabla.
+Loops (worst first):	Bucles (el peor primero):
+Closes at	Cierra en
+Legs	Tramos
+Length	Longitud
+Rating	Valoración
+Twist the legs (mostly azimuths, hardly any length change)	Girar los tramos (sobre todo rumbos, casi sin cambiar longitudes)
+Disturbed leg (those ticked below take most of the error)	Tramo perturbado (los marcados abajo absorben la mayor parte del error)
+Original PocketTopo method (changes lengths too)	Método original de PocketTopo (también cambia longitudes)
+Leg	Tramo
+Twist needed	Giro necesario
+Explains the error	Explica el error
+Other files of the folder, too	También otros archivos de la carpeta
+Close window	Cerrar ventana
+check the station IDs	revisar los nombres de las estaciones
+large - something is wrong	grande: algo está mal
+Legs of the selected loop, most suspicious first:	Tramos del bucle elegido, el más sospechoso primero:
+suspect	sospechoso
+No single azimuth explains this error. Check lengths, inclinations and station IDs, too.	Ningún rumbo por sí solo explica este error. Revise también longitudes, inclinaciones y nombres de estaciones.
+The error will be distributed by leg length.	El error se repartirá según la longitud de los tramos.
+Tick the leg that was disturbed.	Marque el tramo que fue perturbado.
+Warning: some loops have a huge error. Check the station IDs there first.\n	Atención: algunos bucles tienen un error enorme. Revise primero allí los nombres de las estaciones.\n
+Closed. The table values are unchanged.	Cerrado. Los valores de la tabla no cambian.
+Closure removed.	Cierre eliminado.
+Pin a line: tap it, then tap a survey leg	Fijar una línea: tóquela y luego toque una visual
+Errors and Method...	Errores y método...
+Text (empty removes it):	Texto (vacío lo borra):
+SVG drawing (plan and section)...	Dibujo SVG (planta y alzado)...
+Shot agreement...	Concordancia de visuales...
+System default	Idioma del sistema
+The language will change after restarting PocketTopo.	El idioma cambiará al reiniciar PocketTopo.
+Coordinate system...	Sistema de coordenadas...
+Markers and photos...	Marcadores y fotos...
+Station marker and photos...	Marcador y fotos de la estación...
+Marker and photos here...	Marcador y fotos aquí...
+Splays	Radiales
+Current station	Estación actual
+Text: tap a place or an existing text (key T)	Texto: toque un lugar o un texto existente (tecla T)
+Edit line: tap to select, drag to bend; right click - colour, join (key E)	Editar línea: toque para elegir, arrastre para curvar; clic derecho: color, unir (tecla E)
+Grey	Gris
+Change text...	Cambiar texto...
+Move the whole line	Mover toda la línea
+Join with another line	Unir con otra línea
+Edit marker and photos...	Editar marcador y fotos...
+Delete marker 	¿Borrar el marcador 
+? Photos stay in the Pictures folder.	? Las fotos quedan en la carpeta Pictures.
+Select a station first.	Elija primero una estación.
+This station belongs to another file.	Esta estación pertenece a otro archivo.
+KML export needs a fixed point with coordinates (fixed point table).	La exportación KML necesita un punto fijo con coordenadas (tabla de puntos fijos).
+Drawing scale 1:	Escala del dibujo 1:
+Enter a number, e.g. 500.	Introduzca un número, p. ej. 500.
+Unexplored	Sin explorar
+To check	Por revisar
+Information	Información
+No marker	Sin marcador
+photos: 	fotos: 
+Tap the second line to join	Toque la segunda línea para unir
+drag to move	arrastre para mover
+Drag to move the whole line	Arrastre para mover toda la línea
+Fixed points	Puntos fijos
+Legs of other files	Tramos de otros archivos
+Plan sketch	Croquis de planta
+Markers	Marcadores
+Sketch	Croquis
+Stations	Estaciones
+Legend	Leyenda
+extended section	alzado desarrollado
+plan	planta
+Compute declination...	Calcular la declinación...
+Grid altitude	Altitud de la cuadrícula
+Grid height from start	Altura de la cuadrícula desde el inicio
+Calibration	Calibración
+Auto	Automático
+Read	Leer
+Text File (.txt)|*.txt	Archivo de texto (.txt)|*.txt
+Update	Actualizar
+Calib File (.cal)|*.cal	Archivo de calibración (.cal)|*.cal
+Start	Iniciar
+Stop	Parar
+Connection Failed!	¡Fallo de conexión!
+Export...	Exportar...
+Open...	Abrir...
+Save...	Guardar...
+Initial	Inicial
+New	Nuevo
+Update in Progress	Actualización en curso
+Calib File (.cal)|*.cal|All Files|*.*	Archivo de calibración (.cal)|*.cal|Todos|*.*
+Menu	Menú
+Evaluate	Evaluar
+Labels	Etiquetas
+Graphics	Dibujo
+Include:	Incluir:
+Scale:	Escala:
+Use Grid	Usar cuadrícula
+S	A
+Xsections	Secciones
+All Data	Todos los datos
+Drawing File (.dxf)|*.dxf	Dibujo (.dxf)|*.dxf
+Write Side	Escribir alzado
+Shots	Visuales
+Write Plan	Escribir planta
+Suffix:	Sufijo:
+Separate Layers:	Capas separadas:
+All Colors	Todos los colores
+XSection |	Sección |
+XSection –	Sección –
+Exit	Salir
+Trip...	Salida...
+Thick Lines	Líneas gruesas
+Screenshot...	Captura de pantalla...
+Paste	Pegar
+Renumber	Renumerar
+-> Data	-> Datos
+-> Side View	-> Alzado
+Calibration...	Calibración...
+-> Outline	-> Planta
+Shot ->	Visual ->
+File	Archivo
+-> Map	-> Mapa
+Copy	Copiar
+Text...	Texto...
+  From	  Desde
+Show IDs	Mostrar nombres
+Close Actual	Cerrar actual
+  Azi	  Rumbo
+File Read Error in 	Error de lectura en 
+    To	    Hasta
+Delete Row	Borrar fila
+Loops	Bucles
+Topo File (.top)|*.top	Archivo Topo (.top)|*.top
+Smart	Inteligente
+Connect Here	Conectar aquí
+Start Here	Empezar aquí
+New Row	Fila nueva
+Show Grid	Mostrar cuadrícula
+Show All	Mostrar todo
+Save As...	Guardar como...
+Import	Importar
+Other...	Otro...
+Save Changes?	¿Guardar los cambios?
+feet	pies
+Actual Trip...	Salida actual...
+Close None	No cerrar ninguno
+Flip All	Invertir todo
+Continue Here	Continuar aquí
+Units	Unidades
+Title Bar	Barra de título
+Topo File (.top)|*.top|All Files|*.*	Archivo Topo (.top)|*.top|Todos|*.*
+Close All	Cerrar todos
+Flip	Invertir
+New Cave	Cueva nueva
+Graphics...	Dibujo...
+Reverse	Inversa
+Declination from here...	Declinación desde aquí...
+  Date	  Fecha
+New trip on new day	Nueva salida en un día nuevo
+searching for Cavway...	buscando Cavway...
+connecting to {0}...	conectando con {0}...
+{0} disconnected	{0} desconectado
+{0}: connection failed	{0}: fallo de conexión
+Bluetooth is off	Bluetooth apagado
+{0}: access denied (pairing?)	{0}: acceso denegado (¿emparejamiento?)
+Bluetooth LE needs Windows 10	Bluetooth LE necesita Windows 10
+Add to Existing File	Añadir a un archivo existente
+Trip Number:	Número de salida:
+Auto Declination	Declinación automática
+Include Xsection Lines	Incluir líneas de sección
+Code Number:	Número de código:
+Manual Declination	Declinación manual
+Trip	Salida
+Date:	Fecha:
+Decl Correction:	Corrección de decl.:
+Next ID:	Siguiente número:
+Automatic	Automático
+Pin new lines to leg 	Fijar los trazos nuevos al tramo 
+Unlock leg 	Desbloquear el tramo 
+New lines pinned to 	Trazos nuevos fijados a 

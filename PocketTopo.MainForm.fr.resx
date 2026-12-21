@@ -120,4 +120,61 @@
   <data name="menuR2M.Text" xml:space="preserve"><value>-&gt; Aperçu</value></data>
   <data name="menuSplitTrip.Text" xml:space="preserve"><value>Déclinaison à partir d'ici...</value></data>
 <data name="menuAutoDate.Text" xml:space="preserve"><value>Nouvelle sortie chaque jour</value></data>
+  <data name="cavway.Connecting" xml:space="preserve">
+    <value>connexion à {0}...</value>
+  </data>
+  <data name="cavway.Denied" xml:space="preserve">
+    <value>{0} : accès refusé (appairage ?)</value>
+  </data>
+  <data name="cavway.Failed" xml:space="preserve">
+    <value>{0} : échec de connexion</value>
+  </data>
+  <data name="cavway.Lost" xml:space="preserve">
+    <value>{0} déconnecté</value>
+  </data>
+  <data name="cavway.NoBluetooth" xml:space="preserve">
+    <value>Bluetooth désactivé</value>
+  </data>
+  <data name="cavway.NotFound" xml:space="preserve">
+    <value>Cavway introuvable</value>
+  </data>
+  <data name="cavway.Searching" xml:space="preserve">
+    <value>recherche du Cavway...</value>
+  </data>
+  <data name="cavway.Unsupported" xml:space="preserve">
+    <value>Bluetooth LE nécessite Windows 10</value>
+  </data>
+  <data name="dataGridTextBoxColumn3.HeaderText" xml:space="preserve">
+    <value>  Dist</value>
+  </data>
+  <data name="dataGridTextBoxColumn4.HeaderText" xml:space="preserve">
+    <value>  Azi</value>
+  </data>
+  <data name="dataGridTextBoxColumn5.HeaderText" xml:space="preserve">
+    <value>  Incl</value>
+  </data>
+  <data name="dataGridTextBoxColumn7.HeaderText" xml:space="preserve">
+    <value> Décl</value>
+  </data>
+  <data name="dataGridTextBoxColumn8.HeaderText" xml:space="preserve">
+    <value>  Date</value>
+  </data>
+  <data name="fileError.Text" xml:space="preserve">
+    <value>Erreur de lecture dans </value>
+  </data>
+  <data name="menuMenu.Text" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="menuOpt.Text" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="menuOptM.Text" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="menuOptP.Text" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="menuOptS.Text" xml:space="preserve">
+    <value>Options</value>
+  </data>
 </root>

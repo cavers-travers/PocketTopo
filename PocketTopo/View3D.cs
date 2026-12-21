@@ -1,5 +1,6 @@
 using System;
 using System.Drawing;
+using System.Globalization;
 #if !MOBILE
 using System.Drawing.Drawing2D;
 #endif
@@ -43,6 +44,12 @@ internal class View3D : Control
 	private const double StartPitch = 0.5;
 
 	private static readonly Pen gridPen = new Pen(Color.FromArgb(200, 208, 214));
+
+	private static readonly Pen gridEditPen = new Pen(Color.FromArgb(150, 175, 205));
+
+	private static readonly SolidBrush handleBrush = new SolidBrush(Color.FromArgb(110, 125, 140));
+
+	private static readonly SolidBrush handleActiveBrush = new SolidBrush(Color.FromArgb(0, 120, 215));
 
 	private static readonly Pen splayPen = new Pen(Color.FromArgb(255, 160, 160));
 
@@ -97,10 +104,187 @@ internal class View3D : Control
 
 	private int lines;
 
+	/// <summary>Klikniety punkt, ktorego opis jest na dole; null - zaden.</summary>
+	private Station tapped;
+
+	/// <summary>Wysokosc kraty (os Z) [mm]; NaN - pod najnizszym punktem jaskini.</summary>
+	private double gridZ = double.NaN;
+
+	/// <summary>Plik, dla ktorego ustawiono wysokosc kraty.</summary>
+	private string gridFile;
+
+	/// <summary>Najnizszy punkt jaskini przy ostatnim rysowaniu [mm].</summary>
+	private double gridBase;
+
+	/// <summary>Rogi kraty w terenie [mm] i na ekranie, z ostatniego rysowania.</summary>
+	private readonly double[] cornerWX = new double[4];
+
+	private readonly double[] cornerWY = new double[4];
+
+	private readonly double[] cornerX = new double[4];
+
+	private readonly double[] cornerY = new double[4];
+
+	private bool cornersKnown;
+
+	/// <summary>Rog, za ktory przesuwa sie krate; -1 - zaden.</summary>
+	private int activeCorner = -1;
+
+	/// <summary>Okienko z wysokoscia kraty jest pokazane.</summary>
+	internal bool gridEditing;
+
+	/// <summary>Miejsce okienka wysokosci (lewy gorny rog) w punktach widoku.</summary>
+	internal int gridBoxX;
+
+	internal int gridBoxY;
+
+	/// <summary>Menu punktu (prawy przycisk, przytrzymanie palca): punkt i miejsce na ekranie.</summary>
+	internal Action<Station, int, int> StationMenu;
+
+	/// <summary>Punkt najblizszy miejscu (x, y) w zasiegu trafiania; null - zaden. Wybrany punkt dostaje opis na dole.</summary>
+	internal Station StationAt(double x, double y)
+	{
+		Prepare();
+		Station result = null;
+		double dist = Mapping.TapRadius * 1.5;
+		foreach (Station s in GetVisible())
+		{
+			if (s.num == ID.UNDEF)
+			{
+				continue;
+			}
+			Project(s, out var sx, out var sy);
+			double d = Math.Abs(x - sx) + Math.Abs(y - sy);
+			if (d < dist)
+			{
+				dist = d;
+				result = s;
+			}
+		}
+		if (result != null)
+		{
+			tapped = result;
+			EndGridEdit();
+			Invalidate();
+		}
+		return result;
+	}
+
+	/// <summary>Pokazuje lub odswieza (true) albo chowa (false) okienko wysokosci kraty; dostarcza je PC lub Android.</summary>
+	internal Action<bool> GridBox;
+
 	internal void Setup(bool splays)
 	{
 		this.splays = splays;
+		tapped = null;
+		EndGridEdit();
 		Invalidate();
+	}
+
+	/// <summary>Polowa boku uchwytu w rogu kraty.</summary>
+	private static int HandleSize => Math.Max(5, Mapping.TapRadius / 2);
+
+	/// <summary>Uchwyt kraty w miejscu (x, y); -1 - brak.</summary>
+	internal int HandleAt(double x, double y)
+	{
+		if (!cornersKnown)
+		{
+			return -1;
+		}
+		int result = -1;
+		double best = Mapping.TapRadius + HandleSize;
+		for (int i = 0; i < 4; i++)
+		{
+			double d = Math.Abs(x - cornerX[i]) + Math.Abs(y - cornerY[i]);
+			if (d < best)
+			{
+				best = d;
+				result = i;
+			}
+		}
+		return result;
+	}
+
+	/// <summary>Chwyta krate za uchwyt w miejscu (x, y) i pokazuje okienko wysokosci; false - tam nie ma uchwytu.</summary>
+	internal bool GrabGrid(double x, double y)
+	{
+		int i = HandleAt(x, y);
+		if (i < 0)
+		{
+			return false;
+		}
+		activeCorner = i;
+		gridEditing = true;
+		if (double.IsNaN(gridZ))
+		{
+			gridZ = gridBase;
+		}
+		MoveGridBox();
+		Invalidate();
+		return true;
+	}
+
+	/// <summary>Przesuwa chwycona krate: ruch o dy punktow w dol ekranu ja obniza.</summary>
+	internal void DragGrid(double dy)
+	{
+		if (!gridEditing || dy == 0.0)
+		{
+			return;
+		}
+		Prepare();
+		// Pionowy odcinek na ekranie jest skrocony o cos(pochylenia); z gory krata prawie stoi w miejscu.
+		gridZ -= dy * scale / Math.Max(0.15, cosPitch);
+		MoveGridBox();
+		Invalidate();
+	}
+
+	/// <summary>Chowa okienko wysokosci; krata zostaje tam, gdzie jest.</summary>
+	internal void EndGridEdit()
+	{
+		if (gridEditing)
+		{
+			gridEditing = false;
+			activeCorner = -1;
+			GridBox?.Invoke(obj: false);
+			Invalidate();
+		}
+	}
+
+	/// <summary>Wysokosc odniesienia: nad poziomem morza, gdy pomiar ma punkt o znanych wspolrzednych.</summary>
+	private double HeightBase => (survey.refBase != null) ? survey.refBase.loc.alt : 0.0;
+
+	internal string GridHeightLabel => ((survey.refBase != null) ? Note.L("Wysokość kraty", "Grid altitude") : Note.L("Wysokość kraty od startu", "Grid height from start")) + " [" + Config.unitCh + "]:";
+
+	internal string GridHeightText()
+	{
+		double z = double.IsNaN(gridZ) ? gridBase : gridZ;
+		return ((HeightBase + z) / Config.unit).ToString("0.##", CultureInfo.InvariantCulture);
+	}
+
+	/// <summary>Wysokosc wpisana recznie (kropka lub przecinek); false - to nie jest liczba.</summary>
+	internal bool SetGridHeight(string text)
+	{
+		if (!double.TryParse(text.Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var value) || Math.Abs(value) > 100000.0)
+		{
+			return false;
+		}
+		gridZ = value * Config.unit - HeightBase;
+		Invalidate();
+		return true;
+	}
+
+	/// <summary>Okienko wysokosci obok chwyconego rogu.</summary>
+	private void MoveGridBox()
+	{
+		if (!gridEditing)
+		{
+			return;
+		}
+		Prepare();
+		Project(cornerWX[activeCorner], cornerWY[activeCorner], gridZ, out var sx, out var sy);
+		gridBoxX = (int)sx + HandleSize * 2;
+		gridBoxY = (int)sy + HandleSize * 2;
+		GridBox?.Invoke(obj: true);
 	}
 
 	/// <summary>Widok poczatkowy z calym pomiarem na ekranie.</summary>
@@ -118,6 +302,7 @@ internal class View3D : Control
 		double k = Math.PI / Math.Max(1, Math.Min(Width, Height));
 		yaw = (yaw + dx * k) % (2.0 * Math.PI);
 		pitch = Math.Max(-Math.PI / 2.0, Math.Min(Math.PI / 2.0, pitch + dy * k));
+		MoveGridBox();
 		Invalidate();
 	}
 
@@ -125,6 +310,7 @@ internal class View3D : Control
 	{
 		Prepare();
 		MoveCenter(-dx * scale, dy * scale);
+		MoveGridBox();
 		Invalidate();
 	}
 
@@ -135,12 +321,48 @@ internal class View3D : Control
 		double old = scale;
 		scale = Math.Max(0.1, Math.Min(1000000.0, scale / factor));
 		MoveCenter((sx - Width / 2.0) * (old - scale), (Height / 2.0 - sy) * (old - scale));
+		MoveGridBox();
 		Invalidate();
 	}
 
 	internal void ZoomStep(int inc)
 	{
 		Zoom((inc > 0) ? 1.25 : 0.8, Width / 2.0, Height / 2.0);
+	}
+
+	/// <summary>Punkty pokazywane w tym widoku.</summary>
+	private Station[] GetVisible()
+	{
+		return survey.GetStations(inclTemplate: !splays || Config.paintAll);
+	}
+
+	/// <summary>
+	/// Wybiera punkt najblizszy miejscu klikniecia, a klikniecie obok odwoluje wybor. Punkty, ktore
+	/// na ekranie leza jeden na drugim (np. w studni widzianej z gory), wybiera sie kolejnymi kliknieciami.
+	/// </summary>
+	internal void Tap(double x, double y)
+	{
+		// Klikniecie w inny punkt albo w puste miejsce konczy ustawianie kraty.
+		EndGridEdit();
+		Prepare();
+		Station result = null;
+		double dist = Mapping.TapRadius;
+		foreach (Station s in GetVisible())
+		{
+			Project(s, out var sx, out var sy);
+			double d = Math.Abs(x - sx) + Math.Abs(y - sy);
+			if (d < dist)
+			{
+				dist = d;
+				result = s;
+			}
+			if (s == tapped && d <= dist)
+			{
+				dist += 1.0;
+			}
+		}
+		tapped = result;
+		Invalidate();
 	}
 
 	private void Prepare()
@@ -222,10 +444,10 @@ internal class View3D : Control
 		DrawLine(g, pen, x1, y1, x2, y2, wide);
 	}
 
-	/// <summary>Zakres aktualnego pliku, a gdy jest pusty - wszystkich plikow z folderu.</summary>
-	private Box GetBounds(Station[] stations)
+	/// <summary>Zakres aktualnego pliku, a gdy jest pusty albo all - wszystkich wczytanych plikow.</summary>
+	private Box GetBounds(Station[] stations, bool all = false)
 	{
-		for (int pass = 0; pass < 2; pass++)
+		for (int pass = all ? 1 : 0; pass < 2; pass++)
 		{
 			Box box = default(Box);
 			box.minX = (box.minY = (box.minZ = double.MaxValue));
@@ -272,9 +494,15 @@ internal class View3D : Control
 		fitted = (size > 0.0) ? Config.actualFile : null;
 	}
 
-	/// <summary>Pozioma krata na wysokosci najnizszego punktu. Zwraca wielkosc oczka w jednostkach programu.</summary>
+	/// <summary>
+	/// Pozioma krata pod cala wczytana jaskinia: na wysokosci najnizszego punktu albo tam, gdzie ja
+	/// przesunieto. Zwraca wielkosc oczka w jednostkach programu.
+	/// </summary>
 	private int DrawGrid(Graphics g, Box box)
 	{
+		gridBase = box.minZ;
+		double z = double.IsNaN(gridZ) ? box.minZ : gridZ;
+		Pen pen = gridEditing ? gridEditPen : gridPen;
 		double raw = Math.Max(1.0, Math.Max(box.maxX - box.minX, box.maxY - box.minY) / Config.unit / 12.0);
 		double power = Math.Pow(10.0, Math.Floor(Math.Log10(raw)));
 		double digit = raw / power;
@@ -286,17 +514,45 @@ internal class View3D : Control
 		int y1 = (int)Math.Ceiling(box.maxY / size) + 1;
 		for (int i = x0; i <= x1; i++)
 		{
-			Project(i * size, y0 * size, box.minZ, out var ax, out var ay);
-			Project(i * size, y1 * size, box.minZ, out var bx, out var by);
-			DrawLine(g, gridPen, ax, ay, bx, by);
+			Project(i * size, y0 * size, z, out var ax, out var ay);
+			Project(i * size, y1 * size, z, out var bx, out var by);
+			DrawLine(g, pen, ax, ay, bx, by);
 		}
 		for (int i = y0; i <= y1; i++)
 		{
-			Project(x0 * size, i * size, box.minZ, out var ax, out var ay);
-			Project(x1 * size, i * size, box.minZ, out var bx, out var by);
-			DrawLine(g, gridPen, ax, ay, bx, by);
+			Project(x0 * size, i * size, z, out var ax, out var ay);
+			Project(x1 * size, i * size, z, out var bx, out var by);
+			DrawLine(g, pen, ax, ay, bx, by);
 		}
+		cornerWX[0] = cornerWX[3] = x0 * size;
+		cornerWX[1] = cornerWX[2] = x1 * size;
+		cornerWY[0] = cornerWY[1] = y0 * size;
+		cornerWY[2] = cornerWY[3] = y1 * size;
+		for (int i = 0; i < 4; i++)
+		{
+			Project(cornerWX[i], cornerWY[i], z, out cornerX[i], out cornerY[i]);
+		}
+		cornersKnown = true;
 		return step;
+	}
+
+	/// <summary>Uchwyty w rogach kraty, na wierzchu, zeby dalo sie je zawsze chwycic.</summary>
+	private void DrawHandles(Graphics g)
+	{
+		int a = HandleSize;
+		for (int i = 0; i < 4; i++)
+		{
+			int x = (int)Math.Round(cornerX[i]);
+			int y = (int)Math.Round(cornerY[i]);
+			if (x < -a || y < -a || x > Width + a || y > Height + a)
+			{
+				continue;
+			}
+			g.FillPolygon((i == activeCorner) ? handleActiveBrush : handleBrush, new Point[4]
+			{
+				new Point(x - a, y - a), new Point(x + a, y - a), new Point(x + a, y + a), new Point(x - a, y + a)
+			});
+		}
 	}
 
 	/// <summary>Wskaznik osi w lewym dolnym rogu.</summary>
@@ -325,18 +581,30 @@ internal class View3D : Control
 		g.Clear(Color.White);
 		survey.Update();
 		lines = 0;
-		Station[] stations = survey.GetStations(inclTemplate: !splays || Config.paintAll);
+		Station[] stations = GetVisible();
+		if (tapped != null && Array.IndexOf(stations, tapped) < 0)
+		{
+			// Punkt usunieto albo otwarto inny plik.
+			tapped = null;
+		}
 		Box box = GetBounds(stations);
 		if (fitted == null || fitted != Config.actualFile)
 		{
 			Fit(box);
+		}
+		if (gridFile != Config.actualFile)
+		{
+			// Inny plik: krata wraca pod najnizszy punkt.
+			gridFile = Config.actualFile;
+			gridZ = double.NaN;
+			EndGridEdit();
 		}
 		Prepare();
 		Pen other = splays ? MainForm.shotOr : MainForm.black;
 		Drawing.SetupPen(MainForm.shotRd);
 		Drawing.SetupPen(MainForm.selected);
 		Drawing.SetupPen(other);
-		int step = DrawGrid(g, box);
+		int step = DrawGrid(g, GetBounds(stations, all: true));
 		if (splays)
 		{
 			foreach (Station s in stations)
@@ -375,12 +643,27 @@ internal class View3D : Control
 				}
 			}
 		}
+		DrawHandles(g);
+		int bottom = Height;
+		if (tapped != null)
+		{
+			Project(tapped, out var tx, out var ty);
+			if (tx >= 0.0 && ty >= 0.0 && tx <= Width && ty <= Height)
+			{
+				g.DrawEllipse(MainForm.selected, (int)tx - 6, (int)ty - 6, 12, 12);
+			}
+			// Opis punktu, taki sam jak na mapie, pod danymi widoku.
+			string text = survey.StationInfo(tapped);
+			SizeF textSize = g.MeasureString(text, MainForm.textFont);
+			bottom -= (int)textSize.Height + 1;
+			g.DrawString(text, MainForm.textFont, MainForm.grayBrush, (Width - textSize.Width) / 2f, bottom);
+		}
 		// Wielkosc oczka kraty, azymut patrzenia i pochylenie widoku.
 		int azimuth = (int)Math.Round(yaw * 180.0 / Math.PI);
 		azimuth = (azimuth % 360 + 360) % 360;
 		string info = "# " + step + " " + Config.unitCh + "    " + azimuth + "° / " + (int)Math.Round(pitch * 180.0 / Math.PI) + "°";
 		SizeF infoSize = g.MeasureString(info, MainForm.textFont);
-		int bottom = Height - (int)infoSize.Height - 1;
+		bottom -= (int)infoSize.Height + 1;
 		g.DrawString(info, MainForm.textFont, MainForm.grayBrush, (Width - infoSize.Width) / 2f, bottom);
 		DrawAxes(g, bottom);
 	}
@@ -397,9 +680,73 @@ internal class View3D : Control
 
 	private MouseButtons button;
 
+	/// <summary>Mysz przesunieto, wiec to nie jest klikniecie.</summary>
+	private bool moved;
+
+	/// <summary>Lewy przycisk wcisnieto na uchwycie kraty.</summary>
+	private bool dragGrid;
+
+	private readonly Panel heightPanel = new Panel();
+
+	private readonly Label heightLabel = new Label();
+
+	private readonly TextBox heightText = new TextBox();
+
+	/// <summary>Tekst zmienia program, nie uzytkownik.</summary>
+	private bool updatingText;
+
 	internal View3D()
 	{
 		SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
+		heightPanel.BorderStyle = BorderStyle.FixedSingle;
+		heightPanel.BackColor = Color.FromArgb(255, 255, 225);
+		heightPanel.Visible = false;
+		heightLabel.AutoSize = true;
+		heightLabel.Location = new Point(4, 4);
+		heightText.Width = 90;
+		Dialogs.DecimalPoint(heightText);
+		heightText.TextChanged += delegate
+		{
+			if (!updatingText)
+			{
+				heightText.BackColor = SetGridHeight(heightText.Text) ? SystemColors.Window : Color.MistyRose;
+			}
+		};
+		heightText.KeyDown += delegate(object sender, KeyEventArgs e)
+		{
+			if (e.KeyCode == Keys.Return || e.KeyCode == Keys.Escape)
+			{
+				e.SuppressKeyPress = true;
+				EndGridEdit();
+				Focus();
+			}
+		};
+		heightPanel.Controls.Add(heightLabel);
+		heightPanel.Controls.Add(heightText);
+		Controls.Add(heightPanel);
+		GridBox = ShowGridBox;
+	}
+
+	private void ShowGridBox(bool show)
+	{
+		if (!show)
+		{
+			heightPanel.Visible = false;
+			return;
+		}
+		heightLabel.Text = GridHeightLabel;
+		if (!heightText.Focused)
+		{
+			updatingText = true;
+			heightText.Text = GridHeightText();
+			heightText.BackColor = SystemColors.Window;
+			updatingText = false;
+		}
+		heightText.Location = new Point(4, heightLabel.Bottom + 3);
+		heightPanel.Size = new Size(Math.Max(heightLabel.Right, heightText.Right) + 6, heightText.Bottom + 6);
+		heightPanel.Location = new Point(Math.Max(0, Math.Min(gridBoxX, Width - heightPanel.Width)), Math.Max(0, Math.Min(gridBoxY, Height - heightPanel.Height)));
+		heightPanel.Visible = true;
+		heightPanel.BringToFront();
 	}
 
 	protected override void OnPaint(PaintEventArgs a)
@@ -413,16 +760,37 @@ internal class View3D : Control
 	{
 		Focus();
 		button = a.Button;
+		moved = false;
 		mX = a.X;
 		mY = a.Y;
+		dragGrid = a.Button == MouseButtons.Left && GrabGrid(a.X, a.Y);
 	}
 
 	protected override void OnMouseMove(MouseEventArgs a)
 	{
-		if (button == MouseButtons.None || (a.X == mX && a.Y == mY))
+		if (button == MouseButtons.None)
+		{
+			Cursor = (HandleAt(a.X, a.Y) >= 0) ? Cursors.SizeNS : Cursors.Default;
+			return;
+		}
+		if (a.X == mX && a.Y == mY)
 		{
 			return;
 		}
+		if (dragGrid)
+		{
+			moved = true;
+			DragGrid(a.Y - mY);
+			mX = a.X;
+			mY = a.Y;
+			return;
+		}
+		if (!moved && Math.Abs(a.X - mX) + Math.Abs(a.Y - mY) < 4)
+		{
+			// Drobne drgniecie reki przy klikaniu.
+			return;
+		}
+		moved = true;
 		if (button == MouseButtons.Left)
 		{
 			Rotate(a.X - mX, a.Y - mY);
@@ -437,13 +805,34 @@ internal class View3D : Control
 
 	protected override void OnMouseUp(MouseEventArgs a)
 	{
+		if (dragGrid)
+		{
+			// Okienko wysokosci zostaje, az do klikniecia gdzie indziej.
+			dragGrid = false;
+			button = MouseButtons.None;
+			return;
+		}
+		if (button == MouseButtons.Left && a.Button == MouseButtons.Left && !moved)
+		{
+			Tap(a.X, a.Y);
+		}
+		else if (button == MouseButtons.Right && a.Button == MouseButtons.Right && !moved)
+		{
+			Station s = StationAt(a.X, a.Y);
+			if (s != null)
+			{
+				StationMenu?.Invoke(s, a.X, a.Y);
+			}
+		}
 		button = MouseButtons.None;
 	}
 
 	protected override void OnMouseDoubleClick(MouseEventArgs a)
 	{
-		if (a.Button == MouseButtons.Left)
+		if (a.Button == MouseButtons.Left && !dragGrid)
 		{
+			// To zdarzenie jest przed OnMouseUp: drugie klikniecie nie wybiera juz punktu.
+			moved = true;
 			ResetView();
 		}
 	}

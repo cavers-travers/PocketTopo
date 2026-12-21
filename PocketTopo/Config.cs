@@ -1,4 +1,6 @@
 using System;
+using System.Globalization;
+using System.Threading;
 using Microsoft.Win32;
 
 namespace PocketTopo;
@@ -46,6 +48,29 @@ public class Config
 	private static bool aDate = true;
 
 	private static ID next = ID.UNDEF;
+
+	private static int tolD = 50;
+
+	private static int tolA = 17;
+
+	private static int tolP;
+
+	private static string lang = "";
+
+	/// <summary>Jezyk systemu, zapamietany przy uruchomieniu.</summary>
+	private static readonly CultureInfo system = CultureInfo.CurrentUICulture;
+
+	private static bool warn = true;
+
+	private static int splay;
+
+	private static int epsg;
+
+	private static string geo = "";
+
+	private static bool stylus;
+
+	private static bool pinch = true;
 
 	public static string actualFile
 	{
@@ -287,6 +312,187 @@ public class Config
 		}
 	}
 
+	/// <summary>Najwieksza roznica dlugosci [mm] pomiarow tego samego ciagu.</summary>
+	public static int tolDist
+	{
+		get
+		{
+			return tolD;
+		}
+		set
+		{
+			tolD = value;
+			Set("TolDist", value.ToString());
+		}
+	}
+
+	/// <summary>Najwiekszy kat [0,1 stopnia] miedzy pomiarami tego samego ciagu.</summary>
+	public static int tolAngle
+	{
+		get
+		{
+			return tolA;
+		}
+		set
+		{
+			tolA = value;
+			Set("TolAngle", value.ToString());
+		}
+	}
+
+	/// <summary>Dodatkowa granica roznicy dlugosci w 0,1% dlugosci pomiaru (duze jaskinie); 0 = wylaczona.</summary>
+	public static int tolPercent
+	{
+		get
+		{
+			return tolP;
+		}
+		set
+		{
+			tolP = value;
+			Set("TolPercent", value.ToString());
+		}
+	}
+
+	/// <summary>Jezyk programu: "" = jak w systemie, inaczej kod, np. "pl". Dziala po ponownym uruchomieniu.</summary>
+	public static string language
+	{
+		get
+		{
+			return lang;
+		}
+		set
+		{
+			lang = value ?? "";
+			Set("Language", lang);
+			ApplyCulture();
+		}
+	}
+
+	/// <summary>Odczyt jezyka zaraz po uruchomieniu, zanim powstana okna.</summary>
+	internal static void ApplyLanguage()
+	{
+		try
+		{
+			RegistryKey registryKey = Registry.CurrentUser.OpenSubKey("PocketTopo", writable: false);
+			if (registryKey != null)
+			{
+				lang = (string)registryKey.GetValue("Language", "");
+				registryKey.Close();
+			}
+		}
+		catch
+		{
+		}
+		ApplyCulture();
+	}
+
+	private static void ApplyCulture()
+	{
+		CultureInfo culture = system;
+		try
+		{
+			if (lang != "")
+			{
+				culture = new CultureInfo(lang);
+			}
+		}
+		catch
+		{
+		}
+		Thread.CurrentThread.CurrentUICulture = culture;
+		CultureInfo.DefaultThreadCurrentUICulture = culture;
+	}
+
+	/// <summary>Dopuszczalna roznica dlugosci [mm] dla pomiaru o dlugosci dist [mm]: wieksza z dwoch granic.</summary>
+	internal static int DistLimit(int dist)
+	{
+		return Math.Max(tolD, (int)Math.Min(int.MaxValue, (long)Math.Abs(dist) * tolP / 1000));
+	}
+
+	/// <summary>To samo co tolAngle: odleglosc koncow dwoch kierunkow o dlugosci 1000.</summary>
+	internal static int AngleChord => (int)Math.Round(2000.0 * Math.Sin(tolA * Math.PI / 3600.0));
+
+	/// <summary>Czerwone komorki przy pomiarach niezgodnych z pozostalymi.</summary>
+	public static bool warnings
+	{
+		get
+		{
+			return warn;
+		}
+		set
+		{
+			SetBool("Warnings", warn = value);
+		}
+	}
+
+	/// <summary>Domiary na szkicach: 0 wszystkie, 1 biezacego punktu, 2 ostatnie, 3 zadne.</summary>
+	public static int splayMode
+	{
+		get
+		{
+			return splay;
+		}
+		set
+		{
+			splay = value;
+			Set("Splays", value.ToString());
+		}
+	}
+
+	/// <summary>Uklad wspolrzednych punktow odniesienia (numer EPSG); 0 = nie wybrano.</summary>
+	public static int crs
+	{
+		get
+		{
+			return epsg;
+		}
+		set
+		{
+			epsg = value;
+			Set("Crs", value.ToString());
+		}
+	}
+
+	/// <summary>Ostatnio podane polozenie geograficzne do obliczania deklinacji.</summary>
+	public static string geoPosition
+	{
+		get
+		{
+			return geo;
+		}
+		set
+		{
+			Set("GeoPosition", geo = value);
+		}
+	}
+
+	/// <summary>Rysuje tylko rysik, palec przesuwa szkic (Android).</summary>
+	public static bool stylusOnly
+	{
+		get
+		{
+			return stylus;
+		}
+		set
+		{
+			SetBool("StylusOnly", stylus = value);
+		}
+	}
+
+	/// <summary>Zmiana skali dwoma palcami (Android).</summary>
+	public static bool pinchZoom
+	{
+		get
+		{
+			return pinch;
+		}
+		set
+		{
+			SetBool("PinchZoom", pinch = value);
+		}
+	}
+
 	public static double unit => metric ? 1000.0 : 304.79999999999995;
 
 	public static char unitCh => metric ? 'm' : '\'';
@@ -296,6 +502,11 @@ public class Config
 		RegistryKey registryKey = Registry.CurrentUser.OpenSubKey("PocketTopo", writable: true);
 		registryKey.SetValue(name, value);
 		registryKey.Close();
+	}
+
+	private static int GetInt(RegistryKey key, string name, int def, int min, int max)
+	{
+		return int.TryParse((string)key.GetValue(name, ""), out var num) ? Math.Max(min, Math.Min(max, num)) : def;
 	}
 
 	private static void SetBool(string name, bool value)
@@ -327,6 +538,15 @@ public class Config
 		thick = (string)registryKey.GetValue("ThickLines", "off") == "on";
 		loop = int.TryParse((string)registryKey.GetValue("LoopMethod", "0"), out var num2) ? Math.Max(0, Math.Min(2, num2)) : 0;
 		next = new ID((string)registryKey.GetValue("NextId", "1.0"));
+		tolD = GetInt(registryKey, "TolDist", 50, 5, 1000);
+		tolA = GetInt(registryKey, "TolAngle", 17, 2, 200);
+		tolP = GetInt(registryKey, "TolPercent", 0, 0, 100);
+		warn = (string)registryKey.GetValue("Warnings", "on") == "on";
+		splay = GetInt(registryKey, "Splays", 0, 0, 3);
+		epsg = GetInt(registryKey, "Crs", 0, 0, 99999);
+		geo = (string)registryKey.GetValue("GeoPosition", "");
+		stylus = (string)registryKey.GetValue("StylusOnly", "off") == "on";
+		pinch = (string)registryKey.GetValue("PinchZoom", "on") == "on";
 		string s = (string)registryKey.GetValue("DeclCorr", "0");
 		try
 		{

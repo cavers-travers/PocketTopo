@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>  <data name="cavway.Connecting" xml:space="preserve">
+    <value>kapcsolódás: {0}...</value>
+  </data>
+  <data name="cavway.Denied" xml:space="preserve">
+    <value>{0}: hozzáférés megtagadva (párosítás?)</value>
+  </data>
+  <data name="cavway.Failed" xml:space="preserve">
+    <value>{0}: sikertelen kapcsolódás</value>
+  </data>
+  <data name="cavway.Lost" xml:space="preserve">
+    <value>{0} bontva</value>
+  </data>
+  <data name="cavway.NoBluetooth" xml:space="preserve">
+    <value>A Bluetooth ki van kapcsolva</value>
+  </data>
+  <data name="cavway.NotFound" xml:space="preserve">
+    <value>A Cavway nem található</value>
+  </data>
+  <data name="cavway.Searching" xml:space="preserve">
+    <value>Cavway keresése...</value>
+  </data>
+  <data name="cavway.Unsupported" xml:space="preserve">
+    <value>A Bluetooth LE-hez Windows 10 kell</value>
+  </data>
+  <data name="dataGridTextBoxColumn1.HeaderText" xml:space="preserve">
+    <value>  Honnan</value>
+  </data>
+  <data name="dataGridTextBoxColumn2.HeaderText" xml:space="preserve">
+    <value>    Hova</value>
+  </data>
+  <data name="dataGridTextBoxColumn3.HeaderText" xml:space="preserve">
+    <value>  Táv</value>
+  </data>
+  <data name="dataGridTextBoxColumn4.HeaderText" xml:space="preserve">
+    <value>  Irány</value>
+  </data>
+  <data name="dataGridTextBoxColumn5.HeaderText" xml:space="preserve">
+    <value>  Lejt.</value>
+  </data>
+  <data name="dataGridTextBoxColumn7.HeaderText" xml:space="preserve">
+    <value> Dekl</value>
+  </data>
+  <data name="dataGridTextBoxColumn8.HeaderText" xml:space="preserve">
+    <value>  Dátum</value>
+  </data>
+  <data name="dataGridTextBoxColumnR2.HeaderText" xml:space="preserve">
+    <value>Kelet</value>
+  </data>
+  <data name="dataGridTextBoxColumnR3.HeaderText" xml:space="preserve">
+    <value>Észak</value>
+  </data>
+  <data name="dataGridTextBoxColumnR4.HeaderText" xml:space="preserve">
+    <value>Mag.</value>
+  </data>
+  <data name="fileError.Text" xml:space="preserve">
+    <value>Olvasási hiba: </value>
+  </data>
+  <data name="menuAll.Text" xml:space="preserve">
+    <value>Mindent mutat</value>
+  </data>
+  <data name="menuAuto.Text" xml:space="preserve">
+    <value>Automatikus</value>
+  </data>
+  <data name="menuAutoDate.Text" xml:space="preserve">
+    <value>Új túra új napon</value>
+  </data>
+  <data name="menuCalib.Text" xml:space="preserve">
+    <value>Kalibrálás...</value>
+  </data>
+  <data name="menuCloseAct.Text" xml:space="preserve">
+    <value>Aktuális zárása</value>
+  </data>
+  <data name="menuCloseAll.Text" xml:space="preserve">
+    <value>Mindet zárja</value>
+  </data>
+  <data name="menuCloseNone.Text" xml:space="preserve">
+    <value>Nincs zárás</value>
+  </data>
+  <data name="menuComX.Text" xml:space="preserve">
+    <value>Egyéb...</value>
+  </data>
+  <data name="menuComment.Text" xml:space="preserve">
+    <value>Megjegyzés</value>
+  </data>
+  <data name="menuConnect.Text" xml:space="preserve">
+    <value>Kapcsolódás</value>
+  </data>
+  <data name="menuCont.Text" xml:space="preserve">
+    <value>Folytatás itt</value>
+  </data>
+  <data name="menuCopy.Text" xml:space="preserve">
+    <value>Másolás</value>
+  </data>
+  <data name="menuD2M.Text" xml:space="preserve">
+    <value>-&gt; Térkép</value>
+  </data>
+  <data name="menuD2O.Text" xml:space="preserve">
+    <value>-&gt; Alaprajz</value>
+  </data>
+  <data name="menuD2S.Text" xml:space="preserve">
+    <value>-&gt; Hosszmetszet</value>
+  </data>
+  <data name="menuDelete.Text" xml:space="preserve">
+    <value>Sor törlése</value>
+  </data>
+  <data name="menuDisconn.Text" xml:space="preserve">
+    <value>Bontás</value>
+  </data>
+  <data name="menuDumpM.Text" xml:space="preserve">
+    <value>Képernyőkép...</value>
+  </data>
+  <data name="menuDumpP.Text" xml:space="preserve">
+    <value>Képernyőkép...</value>
+  </data>
+  <data name="menuDumpS.Text" xml:space="preserve">
+    <value>Képernyőkép...</value>
+  </data>
+  <data name="menuEnd.Text" xml:space="preserve">
+    <value>Kapcsolás ide</value>
+  </data>
+  <data name="menuExit.Text" xml:space="preserve">
+    <value>Kilépés</value>
+  </data>
+  <data name="menuExpDXF.Text" xml:space="preserve">
+    <value>Rajz...</value>
+  </data>
+  <data name="menuExpText.Text" xml:space="preserve">
+    <value>Szöveg...</value>
+  </data>
+  <data name="menuExport.Text" xml:space="preserve">
+    <value>Exportálás</value>
+  </data>
+  <data name="menuFeet.Text" xml:space="preserve">
+    <value>láb</value>
+  </data>
+  <data name="menuFile.Text" xml:space="preserve">
+    <value>Fájl</value>
+  </data>
+  <data name="menuFlip.Text" xml:space="preserve">
+    <value>Tükrözés</value>
+  </data>
+  <data name="menuFlipAll.Text" xml:space="preserve">
+    <value>Mindet tükrözi</value>
+  </data>
+  <data name="menuIds.Text" xml:space="preserve">
+    <value>Számok mutatása</value>
+  </data>
+  <data name="menuIdsP.Text" xml:space="preserve">
+    <value>Számok mutatása</value>
+  </data>
+  <data name="menuIdsS.Text" xml:space="preserve">
+    <value>Számok mutatása</value>
+  </data>
+  <data name="menuImport.Text" xml:space="preserve">
+    <value>Importálás</value>
+  </data>
+  <data name="menuInfo.Text" xml:space="preserve">
+    <value>Info...</value>
+  </data>
+  <data name="menuInsert.Text" xml:space="preserve">
+    <value>Új sor</value>
+  </data>
+  <data name="menuLoops.Text" xml:space="preserve">
+    <value>Hurkok</value>
+  </data>
+  <data name="menuM2D.Text" xml:space="preserve">
+    <value>-&gt; Adatok</value>
+  </data>
+  <data name="menuM2O.Text" xml:space="preserve">
+    <value>-&gt; Alaprajz</value>
+  </data>
+  <data name="menuM2S.Text" xml:space="preserve">
+    <value>-&gt; Hosszmetszet</value>
+  </data>
+  <data name="menuMenu.Text" xml:space="preserve">
+    <value>Menü</value>
+  </data>
+  <data name="menuNew.Text" xml:space="preserve">
+    <value>Új</value>
+  </data>
+  <data name="menuNewCave.Text" xml:space="preserve">
+    <value>Új barlang</value>
+  </data>
+  <data name="menuNone.Text" xml:space="preserve">
+    <value>Nincs</value>
+  </data>
+  <data name="menuO2D.Text" xml:space="preserve">
+    <value>-&gt; Adatok</value>
+  </data>
+  <data name="menuO2M.Text" xml:space="preserve">
+    <value>-&gt; Térkép</value>
+  </data>
+  <data name="menuO2S.Text" xml:space="preserve">
+    <value>-&gt; Hosszmetszet</value>
+  </data>
+  <data name="menuOpen.Text" xml:space="preserve">
+    <value>Megnyitás...</value>
+  </data>
+  <data name="menuOpt.Text" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="menuOptM.Text" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="menuOptP.Text" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="menuOptS.Text" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="menuPaste.Text" xml:space="preserve">
+    <value>Beillesztés</value>
+  </data>
+  <data name="menuR2M.Text" xml:space="preserve">
+    <value>-&gt; Térkép</value>
+  </data>
+  <data name="menuR2O.Text" xml:space="preserve">
+    <value>-&gt; Alaprajz</value>
+  </data>
+  <data name="menuR2S.Text" xml:space="preserve">
+    <value>-&gt; Hosszmetszet</value>
+  </data>
+  <data name="menuRComm.Text" xml:space="preserve">
+    <value>Megjegyzés</value>
+  </data>
+  <data name="menuRCopy.Text" xml:space="preserve">
+    <value>Másolás</value>
+  </data>
+  <data name="menuRDelete.Text" xml:space="preserve">
+    <value>Sor törlése</value>
+  </data>
+  <data name="menuRInsert.Text" xml:space="preserve">
+    <value>Új sor</value>
+  </data>
+  <data name="menuRPaste.Text" xml:space="preserve">
+    <value>Beillesztés</value>
+  </data>
+  <data name="menuRStart.Text" xml:space="preserve">
+    <value>Kezdés itt</value>
+  </data>
+  <data name="menuRaster.Text" xml:space="preserve">
+    <value>Rács mutatása</value>
+  </data>
+  <data name="menuRasterS.Text" xml:space="preserve">
+    <value>Rács mutatása</value>
+  </data>
+  <data name="menuRedo.Text" xml:space="preserve">
+    <value>Újra</value>
+  </data>
+  <data name="menuRenum.Text" xml:space="preserve">
+    <value>Újraszámozás</value>
+  </data>
+  <data name="menuReverse.Text" xml:space="preserve">
+    <value>Visszamérés</value>
+  </data>
+  <data name="menuS2D.Text" xml:space="preserve">
+    <value>-&gt; Adatok</value>
+  </data>
+  <data name="menuS2M.Text" xml:space="preserve">
+    <value>-&gt; Térkép</value>
+  </data>
+  <data name="menuS2O.Text" xml:space="preserve">
+    <value>-&gt; Alaprajz</value>
+  </data>
+  <data name="menuSTrip.Text" xml:space="preserve">
+    <value>Túra...</value>
+  </data>
+  <data name="menuSave.Text" xml:space="preserve">
+    <value>Mentés</value>
+  </data>
+  <data name="menuSaveAs.Text" xml:space="preserve">
+    <value>Mentés másként...</value>
+  </data>
+  <data name="menuSmart.Text" xml:space="preserve">
+    <value>Okos</value>
+  </data>
+  <data name="menuSplitTrip.Text" xml:space="preserve">
+    <value>Deklináció innen...</value>
+  </data>
+  <data name="menuStart.Text" xml:space="preserve">
+    <value>Kezdés itt</value>
+  </data>
+  <data name="menuThick.Text" xml:space="preserve">
+    <value>Vastag vonalak</value>
+  </data>
+  <data name="menuThickP.Text" xml:space="preserve">
+    <value>Vastag vonalak</value>
+  </data>
+  <data name="menuThickS.Text" xml:space="preserve">
+    <value>Vastag vonalak</value>
+  </data>
+  <data name="menuTitle.Text" xml:space="preserve">
+    <value>Címsor</value>
+  </data>
+  <data name="menuToBranch.Text" xml:space="preserve">
+    <value>Mérés -&gt;</value>
+  </data>
+  <data name="menuTrip.Text" xml:space="preserve">
+    <value>Aktuális túra...</value>
+  </data>
+  <data name="menuUndo.Text" xml:space="preserve">
+    <value>Visszavonás</value>
+  </data>
+  <data name="menuUnit.Text" xml:space="preserve">
+    <value>Mértékegységek</value>
+  </data>
+  <data name="menuXSect.Text" xml:space="preserve">
+    <value>Keresztmetszet |</value>
+  </data>
+  <data name="menuXSectH.Text" xml:space="preserve">
+    <value>Keresztmetszet –</value>
+  </data>
+  <data name="menuXSectV.Text" xml:space="preserve">
+    <value>Keresztmetszet |</value>
+  </data>
+  <data name="openFileDialog.Filter" xml:space="preserve">
+    <value>Topo fájl (.top)|*.top|Minden fájl|*.*</value>
+  </data>
+  <data name="saveChanges.Text" xml:space="preserve">
+    <value>Menti a változásokat?</value>
+  </data>
+  <data name="saveFileDialog.Filter" xml:space="preserve">
+    <value>Topo fájl (.top)|*.top</value>
+  </data>
+  <data name="txtFileDialog.Filter" xml:space="preserve">
+    <value>Szövegfájl (.txt)|*.txt</value>
+  </data>
+</root>

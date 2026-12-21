@@ -10,6 +10,8 @@ internal class Mapping
 
 	private static int delta = 8;
 
+	private static int pick = 12;
+
 	internal Control ctrl;
 
 	private int x0;
@@ -32,6 +34,12 @@ internal class Mapping
 
 	internal int Delta => delta * scaleFact;
 
+	/// <summary>Zasieg trafiania w linie (gumka, pinezka, wybor odcinka) [mm w terenie].</summary>
+	internal int PickReach => pick * scaleFact;
+
+	/// <summary>Najwieksza odleglosc trafienia w punkt, w punktach ekranu.</summary>
+	internal static int TapRadius => delta;
+
 	/// <summary>Czy przy tej skali [mm na punkt ekranu] widac punkty pomiarowe i ich numery.</summary>
 	internal static bool IsBigScale(double factor)
 	{
@@ -48,6 +56,7 @@ internal class Mapping
 	{
 		PixPerMm = 10;
 		delta = 16;
+		pick = 24;
 	}
 
 	/// <summary>Ekran dotykowy: 10 punktow na mm i wiekszy zasieg trafiania palcem.</summary>
@@ -55,6 +64,7 @@ internal class Mapping
 	{
 		PixPerMm = 10;
 		delta = 30;
+		pick = 40;
 	}
 
 	/// <summary>Plynna zmiana skali; punkt (sx, sy) ekranu zostaje w miejscu.</summary>
@@ -62,6 +72,23 @@ internal class Mapping
 	{
 		Screen2World(sx, sy, out var wx, out var wy);
 		scaleFact = Math.Max(1, Math.Min(50000 / PixPerMm, (int)Math.Round(factor)));
+		x0 = wx - (sx - mx) * scaleFact;
+		y0 = wy - (sy - my) * scaleFact;
+		ctrl.Invalidate();
+	}
+
+	/// <summary>Nastepna skala (wieksza albo mniejsza); punkt (sx, sy) ekranu zostaje w miejscu.</summary>
+	internal void ZoomAt(bool larger, int sx, int sy)
+	{
+		Screen2World(sx, sy, out var wx, out var wy);
+		if (larger)
+		{
+			Larger();
+		}
+		else
+		{
+			Smaller();
+		}
 		x0 = wx - (sx - mx) * scaleFact;
 		y0 = wy - (sy - my) * scaleFact;
 		ctrl.Invalidate();
@@ -84,6 +111,19 @@ internal class Mapping
 		y0 = 0;
 		scaleFact = 500 / PixPerMm;
 		Prepare();
+	}
+
+	/// <summary>Caly prostokat w terenie [mm] na srodku ekranu, z marginesem.</summary>
+	internal void Fit(Rectangle r)
+	{
+		Prepare();
+		double w = Math.Max(1000.0, r.Width);
+		double h = Math.Max(1000.0, r.Height);
+		double f = Math.Max(w / Math.Max(1.0, ctrl.Width * 0.85), h / Math.Max(1.0, ctrl.Height * 0.8));
+		scaleFact = Math.Max(1, Math.Min(50000 / PixPerMm, (int)Math.Ceiling(f)));
+		x0 = r.X + r.Width / 2;
+		y0 = r.Y + r.Height / 2;
+		ctrl.Invalidate();
 	}
 
 	internal void SetOrigin(int x, int y)

@@ -82,6 +82,11 @@ public partial class MainActivity : Activity
 	{
 		base.OnCreate(state);
 		actual = this;
+		if (Build.VERSION.SdkInt >= BuildVersionCodes.Tiramisu)
+		{
+			// Android 13+: "wstecz" przez dyspozytora (przewidywane cofanie), starsze - OnBackPressed.
+			OnBackInvokedDispatcher.RegisterOnBackInvokedCallback(0, new BackCallback(this));
+		}
 		bool first = main == null;
 		string crash = null;
 		if (first)
@@ -101,6 +106,7 @@ public partial class MainActivity : Activity
 			Directory.SetCurrentDirectory(FilesDir.AbsolutePath);
 			SerialPort.Connector = (string name) => new DistoLink(name);
 			SketchView.Delay = (Action action, int ms) => handler.PostDelayed(action, ms);
+			Config.ApplyLanguage();
 			main = new MainForm();
 			Cavway.DataReady += delegate
 			{
@@ -176,7 +182,46 @@ public partial class MainActivity : Activity
 #pragma warning disable CS0672, CS0618
 	public override void OnBackPressed()
 	{
-		MoveTaskToBack(true);
+		Back();
+	}
+
+	/// <summary>Czas ostatniego "wstecz" bez niczego do cofniecia: drugie takie nacisniecie chowa program.</summary>
+	private long lastBack;
+
+	/// <summary>Systemowy przycisk wstecz cofa ostatnia zmiane; gdy nie ma czego cofnac, dwa nacisniecia chowaja program.</summary>
+	private void Back()
+	{
+		Drawing list = ActualList;
+		bool can = (list != null) ? list.CanUndo() : main.survey.undo.CanUndo();
+		if (can)
+		{
+			UndoRedo(again: false);
+			lastBack = 0L;
+			return;
+		}
+		long now = Android.OS.SystemClock.UptimeMillis();
+		if (now - lastBack < 2500)
+		{
+			MoveTaskToBack(true);
+			return;
+		}
+		lastBack = now;
+		Toast.MakeText(this, L.T("Nie ma czego cofnąć. Naciśnij jeszcze raz, aby ukryć program.", "Nothing to undo. Press again to hide the app."), ToastLength.Short).Show();
+	}
+
+	private class BackCallback : Java.Lang.Object, Android.Window.IOnBackInvokedCallback
+	{
+		private readonly MainActivity activity;
+
+		internal BackCallback(MainActivity activity)
+		{
+			this.activity = activity;
+		}
+
+		public void OnBackInvoked()
+		{
+			activity.Back();
+		}
 	}
 #pragma warning restore CS0672, CS0618
 
@@ -249,6 +294,8 @@ public partial class MainActivity : Activity
 		AddTool(ToolButton.Kind.Pen, MainForm.green, L.T("Zielony", "Green"));
 		AddTool(ToolButton.Kind.Erase, null, L.T("Gumka", "Eraser"));
 		AddTool(ToolButton.Kind.Pin, null, L.T("Przypnij kreskę", "Pin a line"));
+		AddTool(ToolButton.Kind.Text, null, L.T("Napis", "Text"));
+		AddTool(ToolButton.Kind.Edit, null, L.T("Popraw kreskę", "Edit a line"));
 		root.AddView(tools);
 
 		dataTable = new TableAdapter(this, main.database, new TableColumn[]
@@ -302,9 +349,14 @@ public partial class MainActivity : Activity
 		sketchView.CurrentMap = () => (tab == Side) ? main.sideviewMap : main.outlineMap;
 		sketchView.Editing = () => main.sketchView.erase || main.sketchView.pinTool || main.sketchView.pen != null || XSection.actual != null;
 		sketchView.LongPressed = SketchMenu;
+		sketchView.PenTool = () => sketchView.Editing() || main.sketchView.textTool || main.sketchView.editTool;
+		sketchView.RotationSlot = () => (tab == Side) ? 1 : 0;
+		InitExtras();
 		content.AddView(sketchView);
 		modelView = new ModelView(this, main.view3D);
 		content.AddView(modelView);
+		modelView.AttachHeightBox(content);
+		modelView.LongPressed = Station3DMenu;
 		root.AddView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, 0, 1f));
 
 		LinearLayout bottom = new LinearLayout(this);
@@ -410,6 +462,18 @@ public partial class MainActivity : Activity
 			Toast.MakeText(this, L.T("Dotknij kreski, a potem odcinka ciągu", "Tap a line, then a survey leg"), ToastLength.Long).Show();
 		}
 		main.sketchView.pinTool = pin;
+		bool text = button.Tool == ToolButton.Kind.Text;
+		bool edit = button.Tool == ToolButton.Kind.Edit;
+		if (text && !main.sketchView.textTool)
+		{
+			Toast.MakeText(this, L.T("Dotknij miejsca na napis albo istniejącego napisu", "Tap where the text goes or an existing text"), ToastLength.Long).Show();
+		}
+		if (edit && !main.sketchView.editTool)
+		{
+			Toast.MakeText(this, L.T("Dotknij kreski, aby ją wybrać; przeciągnij ją, aby wygiąć; przytrzymaj - kolor, łączenie", "Tap a line to select it; drag it to bend; long-press - colour, join"), ToastLength.Long).Show();
+		}
+		main.sketchView.textTool = text;
+		main.sketchView.editTool = edit;
 		main.sketchView.ResetFocus();
 	}
 
@@ -423,6 +487,10 @@ public partial class MainActivity : Activity
 		mapView.Visibility = (num == Map) ? ViewStates.Visible : ViewStates.Gone;
 		sketchView.Visibility = tools.Visibility = sketch ? ViewStates.Visible : ViewStates.Gone;
 		modelView.Visibility = model ? ViewStates.Visible : ViewStates.Gone;
+		if (!model)
+		{
+			main.view3D.EndGridEdit();
+		}
 		for (int i = 0; i < tabs.Count; i++)
 		{
 			tabs[i].SetTextColor((i == num) ? Color.White : new Color(144, 164, 174));

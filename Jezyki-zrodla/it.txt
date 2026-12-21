@@ -1,0 +1,508 @@
+1	Testo dello schizzo
+2	Un testo vuoto lo cancella.
+3	Come il telefono
+4	Lingua
+5	Nessuna battuta discordante.
+6	Tutte
+7	Solo la stazione attuale
+8	Ultime
+9	Nascondi
+10	Radiali sullo schizzo
+11	Nero
+12	Grigio
+13	Marrone
+14	Blu
+15	Rosso
+16	Arancione
+17	Verde
+18	Testo
+19	Linea
+20	Colore…
+21	Colore
+22	Modifica testo…
+23	Semplifica (anelli e zigzag)
+24	La linea è già semplice.
+25	Sposta tutta la linea (trascina)
+26	Unisci a un'altra linea (toccala)
+27	Elimina
+28	Deseleziona
+29	foto
+30	Nessun segnaposto. Aggiungili dal menu di una stazione (pressione lunga su una stazione o su una riga della tabella) o dal menu di pianta e sezione («Segnaposto e foto qui»).
+31	Segnaposto e foto
+32	Stazione non trovata:
+33	Segnaposto e foto…
+34	Mostra nei dati
+35	Mostra sulla mappa
+36	Mostra in pianta
+37	Mostra in sezione
+38	Non ci sono battute su cui mettere un segnaposto.
+39	Segnaposto
+40	Modifica segnaposto e foto…
+41	Elimina segnaposto
+42	Eliminare il segnaposto? Le foto restano nella cartella Pictures.
+43	Descrizione
+44	Togliere la foto dall'elenco? (il file resta in Pictures)
+45	Togli
+46	Scatta una foto
+47	Foto dalla galleria
+48	Scegli una foto
+49	Stazione
+50	Annulla
+51	Salva prima il file: le foto vanno nella cartella Pictures accanto a esso.
+52	Fotocamera
+53	Impossibile avviare la fotocamera:
+54	Scatta la foto e torna a PocketTopo.
+55	Impossibile avviare la fotocamera. Scatta la foto con l'app fotocamera e aggiungila con «Foto dalla galleria».
+56	Impossibile salvare la foto.
+57	Nessuna foto nuova trovata. Puoi aggiungerla con «Foto dalla galleria».
+58	Impossibile copiare la foto.
+59	File non trovato:
+60	Impossibile leggere la foto.
+61	Chiudi
+62	Sistema di coordinate dei capisaldi
+63	L'esportazione KML richiede un caposaldo con coordinate.
+64	SVG: scala 1:
+65	_sezione.svg
+66	Attiva la posizione (GPS) del telefono.
+67	In attesa del GPS (meglio a cielo aperto)…
+68	Coordinate dal GPS
+69	Salva
+70	Precisione insufficiente:
+71	Letture:
+72	Ultima precisione:
+73	Latitudine:
+74	Longitudine:
+75	Quota:
+76	 m s.l.m.
+77	 m sull'ellissoide (correggere a mano)
+78	Attendi: il risultato viene mediato.
+79	Salvato in
+80	Distanza [cm]
+81	o % della lunghezza della battuta (se maggiore)
+82	Direzione [°]
+83	Es. a 2 m:
+84	 cm, a 50 m:
+85	Segna in rosso le battute discordanti
+86	Le battute ripetute o inverse di una stessa tratta che differiscono di più sono segnate in rosso. Gli stessi limiti decidono quali battute formano una tratta.
+87	Concordanza delle battute
+88	Latitudine [°, N positiva]
+89	Longitudine [°, E positiva]
+90	Azimut riferiti al nord del reticolo (sottrarre la convergenza)
+91	Modello IGRF-14 (1980–2029). Data:
+92	Inserisci la posizione della grotta (bastano pochi km).
+93	Il modello copre il 1980–2029.
+94	Declinazione:
+95	Convergenza (
+96	Da inserire:
+97	Calcola la declinazione
+98	Usa
+99	Impossibile caricare l'ultimo file:
+100	Impossibile accedere al file:
+101	L'ultima volta il programma si è bloccato. Fai uno screenshot:
+102	Niente da annullare. Premi di nuovo per nascondere l'app.
+103	Annulla
+104	Ripeti
+105	Sposta
+106	Gomma
+107	Aggancia una linea
+108	Modifica una linea
+109	Da
+110	A
+111	Dist.
+112	Azim.
+113	Incl.
+114	Decl.
+115	Data
+116	Stazione
+117	Est
+118	Nord
+119	Quota
+120	Aggiungi riga
+121	Aggiungi stazione
+122	Dati
+123	Capis.
+124	Mappa
+125	Pianta
+126	Sezione
+127	Tratte\n3D
+128	Radiali\n3D
+129	Tocca una linea, poi una tratta
+130	Tocca dove va il testo o un testo esistente
+131	Tocca una linea per sceglierla; trascina per curvarla; pressione lunga – colore, unisci
+132	(nuovo file)
+133	nessuno strumento
+134	ricerca del Cavway…
+135	connessione a
+136	Cavway non trovato
+137	disconnesso:
+138	connessione fallita:
+139	Cavway: Bluetooth spento
+140	accesso negato (associazione?)
+141	Cavway non connesso
+142	: non connesso
+143	Avanti
+144	Valore non valido
+145	Data (AAAA.MM.GG)
+146	Declinazione
+147	Commento
+148	Prossimo numero iniziale
+149	Scegli una data…
+150	Calcola la declinazione…
+151	Uscita attuale (nuove battute)
+152	Uscita da questa riga in giù
+153	Uscita di questa battuta
+154	Data non valida
+155	Numero non valido
+156	Salva con nome
+157	Apri
+158	Nuova cartella
+159	Impossibile aprire la cartella
+160	Su
+161	Nome non valido
+162	Il file esiste. Sostituirlo?
+163	Sostituisci
+164	Apri…
+165	Salva con nome…
+166	Nuovo file in questa cartella
+167	Nuova grotta
+168	Esporta…
+169	Importa da VisualTopo…
+170	Uscita attuale…
+171	Segnaposto e foto…
+172	Sistema di coordinate…
+173	Strumento…
+174	Opzioni…
+175	Informazioni
+176	Salvare le modifiche?
+177	Non salvare
+178	nuovo
+179	Il file non è stato salvato!
+180	Salvato
+181	Impossibile leggere il file:
+182	Esporta
+183	Testo (.txt)
+184	DXF: pianta e sezione
+185	DXF: modello 3D
+186	Disegno SVG: pianta e sezione
+187	Immagine di questa vista (.png)
+188	esportazione
+189	Salvato:
+190	Esportazione fallita:
+191	Includi la declinazione
+192	Nomi delle stazioni
+193	Reticolo
+194	Un livello per colore
+195	Anche altri file della cartella
+196	Scala 1:
+197	_sezione.dxf
+198	Per leggere e scrivere i file .top il programma ha bisogno dell'accesso ai file. Senza di esso si può usare solo la sua cartella.
+199	Consenti
+200	Cartella propria
+201	Senza il permesso di posizione il GPS non può essere letto.
+202	Senza il permesso Bluetooth («Dispositivi nelle vicinanze») lo strumento non può essere usato.
+203	Memoria del telefono
+204	Scheda SD
+205	Download
+206	Documenti
+207	Ultima
+208	Questa riga appartiene a un altro file (sola lettura)
+209	Distanza
+210	Azimut
+211	Inclinazione
+212	Est [m]
+213	Nord [m]
+214	Quota [m]
+215	Vale per tutta l'uscita. Per cambiarla solo da questa riga in giù, tieni premuta la riga.
+216	Commento…
+217	Inverti la direzione ( <- )
+218	Trasforma in tratta ( -> )
+219	Rinumera da qui
+220	Inizia qui:
+221	Continua qui:
+222	Termina qui:
+223	Uscita di questa battuta…
+224	Uscita da questa riga in giù…
+225	Inserisci riga sopra
+226	Elimina riga
+227	Copia:
+228	Incolla:
+229	Segnaposto e foto di
+230	Avviso successivo
+231	Inizia qui
+232	Coordinate dal GPS…
+233	Chiusura degli anelli…
+234	Nei dati non ci sono anelli chiusi.
+235	Chiusura degli anelli
+236	Ruota le tratte (lunghezze invariate)
+237	Scegli una tratta disturbata…
+238	Metodo originale (cambia le lunghezze)
+239	Ripristina
+240	Scegli un anello (il peggiore per primo)
+241	⚠ controlla i nomi!
+242	errore
+243	 su
+244	rotazione di
+245	 – spiega
+246	Tratta disturbata (la più sospetta per prima)
+247	Attenzione: alcuni anelli hanno un errore enorme. Controlla prima lì i nomi delle stazioni.
+248	Rotazione massima:
+249	 di
+250	Massima variazione di lunghezza:
+251	La sola rotazione non chiude tutti gli anelli; il resto sarà distribuito con il metodo originale:
+252	I valori della tabella non cambieranno.
+253	Chiudi gli anelli
+254	Sezione
+255	Segnaposto e foto qui…
+256	Radiali…
+257	Sezione verticale
+258	Sezione trasversale
+259	Sezione orizzontale
+260	Inverti la battuta
+261	Inverti da qui in poi
+262	Proiettata (sì/no)
+263	Riaggancia tutto lo schizzo
+264	Tocca dove deve stare la sezione
+265	Tre battute uguali formano una tratta
+266	Battute inverse (all'indietro)
+267	Nuova uscita in un nuovo giorno
+268	Mostra altri file in pianta
+269	Reticolo sugli schizzi
+270	Nomi delle stazioni sulla mappa
+271	Nomi delle stazioni sugli schizzi
+272	Linee spesse
+273	Gradi centesimali (400) invece di sessagesimali
+274	Piedi invece di metri
+275	Disegna solo la penna (il dito sposta)
+276	Zoom con due dita (altrimenti tasti + −)
+277	Opzioni
+278	Concordanza delle battute…
+279	Strumento
+280	Scegli lo strumento…
+281	Connetti
+282	Disconnetti
+283	Disattiva connessione automatica
+284	Attiva connessione automatica
+285	Accendi il laser
+286	Spegni il laser
+287	Misura
+288	DistoX-BLE (sperimentale)
+289	BRIC4 / BRIC5 (sperimentale)
+290	SAP5 / SAP6 (sperimentale)
+291	DistoX (prima associalo nelle impostazioni Bluetooth)…
+292	Nessuno
+293	Scegli lo strumento
+294	Basato su PocketTopo 1.372 di Beat Heeb.
+295	Rotazione con due dita attiva
+296	Rotazione disattivata, nord in alto
+297	Le battute ripetute o inverse di una stessa tratta concordano se differiscono al massimo di:
+298	distanza [cm]:
+299	o % della lunghezza (se maggiore):
+300	direzione [°]:
+301	, a 50 m:
+302	Gli stessi limiti decidono quali battute vengono unite in una tratta.
+303	Distanza: 0,5–100 cm, percentuale: 0–10 %, direzione: 0,2–20°.
+304	Sistema di coordinate
+305	Le coordinate della tabella dei capisaldi sono in:
+306	Latitudine [°, N positiva]:
+307	Longitudine [°, E positiva]:
+308	Data del rilievo:
+309	Azimut riferiti al nord del reticolo della carta (sottrarre la convergenza)
+310	Inserisci la posizione della grotta (basta una precisione di pochi km).
+311	Declinazione magnetica:
+312	Convergenza del reticolo (
+313	Modello IGRF-14; i disturbi locali non sono inclusi.
+314	Segnaposto della stazione
+315	Foto (nella cartella Pictures accanto al file):
+316	Aggiungi...
+317	Mostra
+318	Pictures
+319	Tipo
+320	Nessun segnaposto. Aggiungili dal menu di una stazione (clic destro sulla mappa o nella tabella) o dal menu di pianta e sezione («Segnaposto e foto qui»).
+321	Doppio clic: vai alla stazione nella tabella.
+322	Anelli (il peggiore per primo):
+323	Chiude a
+324	Tratte
+325	Lunghezza
+326	Errore
+327	Errore %
+328	Valutazione
+329	Ruota le tratte (soprattutto azimut, lunghezze quasi invariate)
+330	Tratta disturbata (quelle spuntate sotto assorbono la maggior parte dell'errore)
+331	Metodo originale di PocketTopo (cambia anche le lunghezze)
+332	Tratta
+333	Rotazione necessaria
+334	Spiega l'errore
+335	Anche altri file della cartella
+336	Chiudi la finestra
+337	controlla i nomi delle stazioni
+338	grande – qualcosa non va
+339	normale
+340	Tratte dell'anello scelto, la più sospetta per prima:
+341	sospetta
+342	Nessun azimut da solo spiega questo errore. Controlla anche lunghezze, inclinazioni e nomi delle stazioni.
+343	L'errore sarà distribuito in base alla lunghezza delle tratte.
+344	Spunta la tratta che è stata disturbata.
+345	Attenzione: alcuni anelli hanno un errore enorme. Controlla prima lì i nomi delle stazioni.
+346	Chiuso. I valori della tabella sono invariati.
+347	Chiusura rimossa.
+348	Aggancia una linea: toccala, poi tocca una tratta
+349	Errori e metodo...
+350	Testo (vuoto lo cancella):
+351	Disegno SVG (pianta e sezione)...
+352	Concordanza delle battute...
+353	Lingua del sistema
+354	La lingua cambierà al riavvio di PocketTopo.
+355	Sistema di coordinate...
+356	Segnaposto e foto...
+357	Segnaposto e foto della stazione...
+358	Segnaposto e foto qui...
+359	Radiali
+360	Stazione attuale
+361	Testo: tocca un punto o un testo esistente (tasto T)
+362	Modifica linea: tocca per scegliere, trascina per curvare; clic destro – colore, unisci (tasto E)
+363	Grigio
+364	Modifica testo...
+365	Sposta tutta la linea
+366	Unisci a un'altra linea
+367	Modifica segnaposto e foto...
+368	Eliminare il segnaposto
+369	? Le foto restano nella cartella Pictures.
+370	Scegli prima una stazione.
+371	Questa stazione appartiene a un altro file.
+372	L'esportazione KML richiede un caposaldo con coordinate (tabella dei capisaldi).
+373	Scala del disegno 1:
+374	Inserisci un numero, es. 500.
+375	Inesplorato
+376	Da verificare
+377	Informazione
+378	Nessun segnaposto
+379	foto:
+380	Tocca la seconda linea da unire
+381	trascina per spostare
+382	Trascina per spostare tutta la linea
+383	Capisaldi
+384	Tratte di altri file
+385	Schizzo della pianta
+386	Segnaposto
+387	Schizzo
+388	Stazioni
+389	Legenda
+390	sezione sviluppata
+391	pianta
+392	Calcola la declinazione...
+393	Quota del reticolo
+394	Altezza del reticolo dall'inizio
+395	Calibrazione
+396	Automatico
+397	Leggi
+398	File di testo (.txt)|*.txt
+399	Aggiorna
+400	File di calibrazione (.cal)|*.cal
+401	Avvia
+402	Ferma
+403	Extra
+404	Connessione fallita!
+405	Esporta...
+406	Apri...
+407	Salva...
+408	Iniziale
+409	Nuovo
+410	Aggiornamento in corso
+411	File di calibrazione (.cal)|*.cal|Tutti|*.*
+412	Menu
+413	Valuta
+414	Etichette
+415	Disegno
+416	P
+417	Includi:
+418	Scala:
+419	Usa reticolo
+420	S
+421	Sezioni
+422	Tutti i dati
+423	Disegno (.dxf)|*.dxf
+424	Scrivi sezione
+425	Battute
+426	Scrivi pianta
+427	Suffisso:
+428	Livelli separati:
+429	Tutti i colori
+430	Info
+431	Sezione |
+432	Sezione –
+433	Esci
+434	Uscita...
+435	Linee spesse
+436	Screenshot...
+437	Incolla
+438	Rinumera
+439	-> Dati
+440	-> Sezione
+441	Calibrazione...
+442	-> Pianta
+443	  Incl
+444	Battuta ->
+445	Quota
+446	File
+447	-> Mappa
+448	Copia
+449	Testo...
+450	  Da
+451	Mostra nomi
+452	Chiudi attuale
+453	  Azi
+454	Errore di lettura in
+455	    A
+456	Elimina riga
+457	Anelli
+458	Info...
+459	File Topo (.top)|*.top
+460	Smart
+461	Connetti qui
+462	Inizia qui
+463	Nuova riga
+464	Mostra reticolo
+465	Mostra tutto
+466	Salva con nome...
+467	Importa
+468	Altro...
+469	Salvare le modifiche?
+470	piedi
+471	Uscita attuale...
+472	Non chiudere
+473	  Dist
+474	Inverti tutto
+475	Continua qui
+476	Unità
+477	Barra del titolo
+478	File Topo (.top)|*.top|Tutti|*.*
+479	Chiudi tutti
+480	Inverti
+481	Nuova grotta
+482	Disegno...
+483	Inversa
+484	 Decl
+485	Declinazione da qui...
+486	  Data
+487	Nuova uscita in un nuovo giorno
+488	ricerca del Cavway...
+489	connessione a {0}...
+490	{0} disconnesso
+491	{0}: connessione fallita
+492	Bluetooth spento
+493	{0}: accesso negato (associazione?)
+494	Bluetooth LE richiede Windows 10
+495	Aggiungi a un file esistente
+496	Numero dell'uscita:
+497	Declinazione automatica
+498	Includi le linee di sezione
+499	Numero di codice:
+500	Declinazione manuale
+501	Uscita
+502	Data:
+503	Correzione decl.:
+504	Prossimo numero:
+505	Automatico
+506	Aggancia le nuove linee alla tratta
+507	Sblocca la tratta
+508	Nuove linee agganciate a

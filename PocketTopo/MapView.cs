@@ -71,7 +71,9 @@ internal class MapView : Control
 		}
 		int num2 = Height - (int)g.MeasureString(directoryName, MainForm.textFont).Height - 1;
 		g.DrawString(directoryName, MainForm.textFont, MainForm.grayBrush, Width >> 1, num2, format);
-		return survey.PaintOutline(map, g, clip, all: true, Config.showMapId, MainForm.shotRd, null, MainForm.black, null);
+		int result = survey.PaintOutline(map, g, clip, all: true, Config.showMapId, MainForm.shotRd, null, MainForm.black, null);
+		survey.notes.Paint(g, map, side: false);
+		return result;
 	}
 
 #if MOBILE
@@ -136,17 +138,48 @@ internal class MapView : Control
 	}
 #endif
 
+#if !MOBILE
+	private bool rightMoved;
+
+	/// <summary>Po przesunieciu widoku prawym przyciskiem menu sie nie pokazuje.</summary>
+	protected override void WndProc(ref Message m)
+	{
+		if (m.Msg == 0x007B && rightMoved && m.LParam.ToInt64() != -1)
+		{
+			return;
+		}
+		base.WndProc(ref m);
+	}
+#endif
+
 	protected override void OnMouseDown(MouseEventArgs a)
 	{
 		mX = a.X;
 		mY = a.Y;
 		moved = false;
+#if !MOBILE
+		if (a.Button == MouseButtons.Right)
+		{
+			rightMoved = false;
+		}
+#endif
 	}
 
 	protected override void OnMouseMove(MouseEventArgs a)
 	{
 		if (mX != int.MinValue)
 		{
+#if !MOBILE
+			if (a.Button == MouseButtons.Right)
+			{
+				// Drobne drgniecie przy kliknieciu nie zabiera menu.
+				if (!moved && System.Math.Abs(a.X - mX) + System.Math.Abs(a.Y - mY) < 4)
+				{
+					return;
+				}
+				rightMoved = true;
+			}
+#endif
 			map.MoveOrigin(mX - a.X, mY - a.Y);
 			mX = a.X;
 			mY = a.Y;
@@ -168,4 +201,23 @@ internal class MapView : Control
 	protected override void OnPaintBackground(PaintEventArgs a)
 	{
 	}
+
+	/// <summary>Podwojne klikniecie: wszystkie pliki na srodku ekranu.</summary>
+	internal void FitAll()
+	{
+		if (survey.Bounds(side: false, all: true, out var r))
+		{
+			map.Fit(r);
+		}
+	}
+
+#if !MOBILE
+	protected override void OnMouseDoubleClick(MouseEventArgs a)
+	{
+		if (a.Button == MouseButtons.Left)
+		{
+			FitAll();
+		}
+	}
+#endif
 }

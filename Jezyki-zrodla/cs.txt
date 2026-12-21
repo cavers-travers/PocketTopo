@@ -1,0 +1,508 @@
+1	Text v nákresu
+2	Prázdný text ho smaže.
+3	Podle telefonu
+4	Jazyk
+5	Žádná neshodná měření.
+6	Všechny
+7	Jen aktuální bod
+8	Poslední
+9	Skrýt
+10	Boční záměry v nákresu
+11	Černá
+12	Šedá
+13	Hnědá
+14	Modrá
+15	Červená
+16	Oranžová
+17	Zelená
+18	Text
+19	Čára
+20	Barva…
+21	Barva
+22	Změnit text…
+23	Zjednodušit (smyčky a kličky)
+24	Čára už je jednoduchá.
+25	Přesunout celou čáru (táhnout)
+26	Spojit s jinou čarou (klepnout na ni)
+27	Smazat
+28	Zrušit výběr
+29	fot.
+30	Žádné značky. Přidejte je z nabídky bodu (dlouhé podržení na bodu nebo na řádku tabulky) nebo z nabídky půdorysu a řezu („Značka a fotky zde“).
+31	Značky a fotky
+32	Bod nenalezen:
+33	Značka a fotky…
+34	Ukázat v datech
+35	Ukázat na mapě
+36	Ukázat v půdorysu
+37	Ukázat v řezu
+38	Nejsou žádné záměry, na které by šlo dát značku.
+39	Značka
+40	Upravit značku a fotky…
+41	Smazat značku
+42	Smazat značku? Fotky zůstanou ve složce Pictures.
+43	Popis
+44	Odebrat fotku ze seznamu? (soubor zůstane v Pictures)
+45	Odebrat
+46	Vyfotit
+47	Fotka z galerie
+48	Vybrat fotku
+49	Bod
+50	Zrušit
+51	Nejdřív uložte soubor – fotky se ukládají do složky Pictures vedle něj.
+52	Fotoaparát
+53	Fotoaparát nelze spustit:
+54	Vyfoťte a vraťte se do PocketTopo.
+55	Fotoaparát nelze spustit. Vyfoťte aplikací fotoaparátu a přidejte fotku přes „Fotka z galerie“.
+56	Fotku se nepodařilo uložit.
+57	Nebyla nalezena žádná nová fotka. Můžete ji přidat přes „Fotka z galerie“.
+58	Fotku se nepodařilo zkopírovat.
+59	Soubor nenalezen:
+60	Fotku nelze přečíst.
+61	Zavřít
+62	Souřadnicový systém pevných bodů
+63	Export do KML potřebuje pevný bod se souřadnicemi.
+64	SVG: měřítko 1:
+65	_rez.svg
+66	Zapněte polohu (GPS) v telefonu.
+67	Čekám na GPS (nejlépe pod otevřeným nebem)…
+68	Souřadnice z GPS
+69	Uložit
+70	Příliš nízká přesnost:
+71	Měření:
+72	Poslední přesnost:
+73	Zeměpisná šířka:
+74	Zeměpisná délka:
+75	Nadmořská výška:
+76	 m n. m.
+77	 m nad elipsoidem (opravit ručně)
+78	Chvíli počkejte – výsledek se průměruje.
+79	Uloženo do
+80	Délka [cm]
+81	nebo % délky měření (pokud je to víc)
+82	Směr [°]
+83	Např. při 2 m:
+84	 cm, při 50 m:
+85	Neshodná měření označit červeně
+86	Opakovaná nebo zpětná měření jedné záměry, která se liší víc, se označí červeně. Tytéž meze rozhodují, která měření tvoří záměru.
+87	Shoda měření
+88	Zeměpisná šířka [°, S kladná]
+89	Zeměpisná délka [°, V kladná]
+90	Azimuty k severu souřadnicové sítě (odečíst konvergenci)
+91	Model IGRF-14 (1980–2029). Datum:
+92	Zadejte polohu jeskyně (stačí na pár km).
+93	Model platí pro roky 1980–2029.
+94	Deklinace:
+95	Konvergence (
+96	Zadat:
+97	Vypočítat deklinaci
+98	Použít
+99	Poslední soubor nelze načíst:
+100	K souboru nelze přistoupit:
+101	Program minule spadl. Pořiďte prosím snímek obrazovky:
+102	Není co vrátit. Stiskněte znovu pro skrytí aplikace.
+103	Zpět
+104	Znovu
+105	Posun
+106	Guma
+107	Připnout čáru
+108	Upravit čáru
+109	Od
+110	Do
+111	Dél.
+112	Azim.
+113	Sklon
+114	Dekl.
+115	Datum
+116	Bod
+117	Východ
+118	Sever
+119	Výška
+120	Přidat řádek
+121	Přidat bod
+122	Data
+123	Pevné
+124	Mapa
+125	Půdorys
+126	Řez
+127	Záměry\n3D
+128	Boční\n3D
+129	Klepněte na čáru, potom na záměru
+130	Klepněte na místo textu nebo na existující text
+131	Klepnutím vyberte čáru; tažením ji ohnete; dlouhé podržení – barva, spojení
+132	(nový soubor)
+133	žádný přístroj
+134	hledám Cavway…
+135	připojuji k
+136	Cavway nenalezen
+137	odpojeno:
+138	připojení selhalo:
+139	Cavway: Bluetooth je vypnutý
+140	přístup odepřen (spárování?)
+141	Cavway není připojen
+142	: nepřipojeno
+143	Další
+144	Neplatná hodnota
+145	Datum (RRRR.MM.DD)
+146	Deklinace
+147	Komentář
+148	Další počáteční číslo
+149	Vybrat datum…
+150	Vypočítat deklinaci…
+151	Aktuální akce (nová měření)
+152	Akce od tohoto řádku dolů
+153	Akce tohoto měření
+154	Neplatné datum
+155	Neplatné číslo
+156	Uložit jako
+157	Otevřít
+158	Nová složka
+159	Složku nelze otevřít
+160	Nahoru
+161	Neplatný název
+162	Soubor existuje. Nahradit ho?
+163	Nahradit
+164	Otevřít…
+165	Uložit jako…
+166	Nový soubor v této složce
+167	Nová jeskyně
+168	Exportovat…
+169	Importovat z VisualTopo…
+170	Aktuální akce…
+171	Značky a fotky…
+172	Souřadnicový systém…
+173	Přístroj…
+174	Možnosti…
+175	O programu
+176	Uložit změny?
+177	Neukládat
+178	novy
+179	Soubor nebyl uložen!
+180	Uloženo
+181	Soubor nelze přečíst:
+182	Export
+183	Text (.txt)
+184	DXF: půdorys a řez
+185	DXF: 3D model
+186	Kresba SVG: půdorys a řez
+187	Obrázek tohoto pohledu (.png)
+188	export
+189	Uloženo:
+190	Export selhal:
+191	Zahrnout deklinaci
+192	Čísla bodů
+193	Mřížka
+194	Jedna vrstva pro každou barvu
+195	I ostatní soubory složky
+196	Měřítko 1:
+197	_rez.dxf
+198	Ke čtení a zápisu souborů .top potřebuje program přístup k souborům. Bez něj může používat jen vlastní složku.
+199	Povolit
+200	Vlastní složka
+201	Bez oprávnění k poloze nelze GPS číst.
+202	Bez oprávnění Bluetooth („Zařízení v okolí“) nelze přístroj použít.
+203	Paměť telefonu
+204	SD karta
+205	Stažené
+206	Dokumenty
+207	Poslední
+208	Tento řádek patří jinému souboru (jen pro čtení)
+209	Délka
+210	Azimut
+211	Sklon
+212	Východ [m]
+213	Sever [m]
+214	Výška [m]
+215	Platí pro celou akci. Chcete-li ji změnit jen od tohoto řádku dolů, podržte řádek déle.
+216	Komentář…
+217	Otočit směr ( <- )
+218	Udělat z toho záměru ( -> )
+219	Přečíslovat odsud
+220	Začít zde:
+221	Pokračovat zde:
+222	Skončit zde:
+223	Akce tohoto měření…
+224	Akce od tohoto řádku dolů…
+225	Vložit řádek nad
+226	Smazat řádek
+227	Kopírovat:
+228	Vložit:
+229	Značka a fotky bodu
+230	Další upozornění
+231	Začít zde
+232	Souřadnice z GPS…
+233	Uzavírání smyček…
+234	V datech nejsou žádné uzavřené smyčky.
+235	Uzavírání smyček
+236	Pootočit záměry (délky zůstanou)
+237	Vybrat narušenou záměru…
+238	Původní metoda (mění délky)
+239	Obnovit
+240	Vybrat smyčku (nejhorší první)
+241	⚠ zkontrolujte čísla!
+242	chyba
+243	 v
+244	pootočení o
+245	 – vysvětluje
+246	Narušená záměra (nejpodezřelejší první)
+247	Pozor: některé smyčky mají obrovskou chybu. Nejdřív tam zkontrolujte čísla bodů.
+248	Největší pootočení:
+249	 o
+250	Největší změna délky:
+251	Samotné pootočení neuzavře všechny smyčky; zbytek se rozdělí původní metodou:
+252	Hodnoty v tabulce se nezmění.
+253	Uzavřít smyčky
+254	Řez
+255	Značka a fotky zde…
+256	Boční záměry…
+257	Svislý příčný řez
+258	Příčný řez
+259	Vodorovný řez
+260	Převrátit měření
+261	Převrátit odsud
+262	Promítnutý (ano/ne)
+263	Znovu připnout celý nákres
+264	Klepněte na místo příčného řezu
+265	Tři stejná měření tvoří záměru
+266	Zpětná měření
+267	Nová akce v nový den
+268	Ukázat ostatní soubory v půdorysu
+269	Mřížka v nákresech
+270	Čísla bodů na mapě
+271	Čísla bodů v nákresech
+272	Silné čáry
+273	Grady (400) místo stupňů
+274	Stopy místo metrů
+275	Kreslí jen pero (prst posouvá)
+276	Zvětšování dvěma prsty (jinak tlačítka + −)
+277	Možnosti
+278	Shoda měření…
+279	Přístroj
+280	Vybrat přístroj…
+281	Připojit
+282	Odpojit
+283	Vypnout automatické připojování
+284	Zapnout automatické připojování
+285	Zapnout laser
+286	Vypnout laser
+287	Měřit
+288	DistoX-BLE (experimentálně)
+289	BRIC4 / BRIC5 (experimentálně)
+290	SAP5 / SAP6 (experimentálně)
+291	DistoX (nejdřív ho spárujte v nastavení Bluetooth)…
+292	Žádný
+293	Vybrat přístroj
+294	Na základě PocketTopo 1.372 od Beata Heeba.
+295	Otáčení dvěma prsty zapnuto
+296	Otáčení vypnuto, sever nahoře
+297	Opakovaná nebo zpětná měření jedné záměry se shodují, pokud se liší nejvýše o:
+298	délka [cm]:
+299	nebo % délky (pokud je to víc):
+300	směr [°]:
+301	, při 50 m:
+302	Tytéž meze rozhodují, která měření se spojí do záměry.
+303	Délka: 0,5–100 cm, procenta: 0–10 %, směr: 0,2–20°.
+304	Souřadnicový systém
+305	Souřadnice v tabulce pevných bodů jsou v:
+306	Zeměpisná šířka [°, S kladná]:
+307	Zeměpisná délka [°, V kladná]:
+308	Datum měření:
+309	Azimuty k severu souřadnicové sítě mapy (odečíst konvergenci)
+310	Zadejte polohu jeskyně (stačí přesnost na pár km).
+311	Magnetická deklinace:
+312	Meridiánová konvergence (
+313	Model IGRF-14; místní anomálie nejsou zahrnuty.
+314	Značka bodu
+315	Fotky (ve složce Pictures vedle souboru):
+316	Přidat...
+317	Ukázat
+318	Pictures
+319	Druh
+320	Žádné značky. Přidejte je z nabídky bodu (pravé tlačítko na mapě nebo v tabulce) nebo z nabídky půdorysu a řezu („Značka a fotky zde“).
+321	Dvojklik: přejít na bod v tabulce.
+322	Smyčky (nejhorší první):
+323	Uzavírá se v
+324	Záměry
+325	Délka
+326	Chyba
+327	Chyba %
+328	Hodnocení
+329	Pootočit záměry (hlavně azimuty, délky téměř beze změny)
+330	Narušená záměra (označené níže převezmou většinu chyby)
+331	Původní metoda PocketTopo (mění i délky)
+332	Záměra
+333	Potřebné pootočení
+334	Vysvětluje chybu
+335	I ostatní soubory složky
+336	Zavřít okno
+337	zkontrolujte čísla bodů
+338	velká – něco je špatně
+339	normální
+340	Záměry vybrané smyčky, nejpodezřelejší první:
+341	podezřelá
+342	Žádný samotný azimut nevysvětluje tuto chybu. Zkontrolujte i délky, sklony a čísla bodů.
+343	Chyba se rozdělí podle délky záměr.
+344	Označte záměru, která byla narušena.
+345	Pozor: některé smyčky mají obrovskou chybu. Nejdřív tam zkontrolujte čísla bodů.
+346	Uzavřeno. Hodnoty v tabulce se nezměnily.
+347	Uzávěr odstraněn.
+348	Připnout čáru: klepněte na ni, potom na záměru
+349	Chyby a metoda...
+350	Text (prázdný ho smaže):
+351	Kresba SVG (půdorys a řez)...
+352	Shoda měření...
+353	Jazyk systému
+354	Jazyk se změní po restartu PocketTopo.
+355	Souřadnicový systém...
+356	Značky a fotky...
+357	Značka a fotky bodu...
+358	Značka a fotky zde...
+359	Boční záměry
+360	Aktuální bod
+361	Text: klepněte na místo nebo existující text (klávesa T)
+362	Upravit čáru: klepnutím vybrat, tažením ohnout; pravé tlačítko – barva, spojení (klávesa E)
+363	Šedá
+364	Změnit text...
+365	Přesunout celou čáru
+366	Spojit s jinou čarou
+367	Upravit značku a fotky...
+368	Smazat značku
+369	? Fotky zůstanou ve složce Pictures.
+370	Nejdřív vyberte bod.
+371	Tento bod patří jinému souboru.
+372	Export do KML potřebuje pevný bod se souřadnicemi (tabulka pevných bodů).
+373	Měřítko kresby 1:
+374	Zadejte číslo, např. 500.
+375	Neprozkoumáno
+376	Ke kontrole
+377	Informace
+378	Bez značky
+379	fotky:
+380	Klepněte na druhou čáru ke spojení
+381	tažením přesunete
+382	Tažením přesunete celou čáru
+383	Pevné body
+384	Záměry jiných souborů
+385	Nákres půdorysu
+386	Značky
+387	Nákres
+388	Body
+389	Legenda
+390	rozvinutý řez
+391	půdorys
+392	Vypočítat deklinaci...
+393	Výška mřížky
+394	Výška mřížky od začátku
+395	Kalibrace
+396	Automaticky
+397	Číst
+398	Textový soubor (.txt)|*.txt
+399	Aktualizovat
+400	Kalibrační soubor (.cal)|*.cal
+401	Start
+402	Stop
+403	Extra
+404	Připojení selhalo!
+405	Exportovat...
+406	Otevřít...
+407	Uložit...
+408	Počáteční
+409	Nový
+410	Probíhá aktualizace
+411	Kalibrační soubor (.cal)|*.cal|Všechny|*.*
+412	Nabídka
+413	Vyhodnotit
+414	Popisky
+415	Kresba
+416	P
+417	Zahrnout:
+418	Měřítko:
+419	Použít mřížku
+420	Ř
+421	Příčné řezy
+422	Všechna data
+423	Kresba (.dxf)|*.dxf
+424	Zapsat řez
+425	Měření
+426	Zapsat půdorys
+427	Přípona:
+428	Samostatné vrstvy:
+429	Všechny barvy
+430	Info
+431	Příčný řez |
+432	Příčný řez –
+433	Konec
+434	Akce...
+435	Silné čáry
+436	Snímek obrazovky...
+437	Vložit
+438	Přečíslovat
+439	-> Data
+440	-> Řez
+441	Kalibrace...
+442	-> Půdorys
+443	  Sklon
+444	Měření ->
+445	Výška
+446	Soubor
+447	-> Mapa
+448	Kopírovat
+449	Text...
+450	  Od
+451	Ukázat čísla
+452	Uzavřít aktuální
+453	  Azi
+454	Chyba čtení v
+455	    Do
+456	Smazat řádek
+457	Smyčky
+458	Info...
+459	Soubor Topo (.top)|*.top
+460	Chytře
+461	Připojit zde
+462	Začít zde
+463	Nový řádek
+464	Ukázat mřížku
+465	Ukázat vše
+466	Uložit jako...
+467	Importovat
+468	Jiný...
+469	Uložit změny?
+470	stopy
+471	Aktuální akce...
+472	Neuzavírat
+473	  Dél
+474	Převrátit vše
+475	Pokračovat zde
+476	Jednotky
+477	Titulkový pruh
+478	Soubor Topo (.top)|*.top|Všechny|*.*
+479	Uzavřít všechny
+480	Převrátit
+481	Nová jeskyně
+482	Kresba...
+483	Zpětně
+484	 Dekl
+485	Deklinace odsud...
+486	  Datum
+487	Nová akce v nový den
+488	hledám Cavway...
+489	připojuji k {0}...
+490	{0} odpojeno
+491	{0}: připojení selhalo
+492	Bluetooth je vypnutý
+493	{0}: přístup odepřen (spárování?)
+494	Bluetooth LE potřebuje Windows 10
+495	Přidat do existujícího souboru
+496	Číslo akce:
+497	Automatická deklinace
+498	Zahrnout čáry příčných řezů
+499	Kódové číslo:
+500	Ruční deklinace
+501	Akce
+502	Datum:
+503	Oprava dekl.:
+504	Další číslo:
+505	Automaticky
+506	Připínat nové čáry k záměře
+507	Odemknout záměru
+508	Nové čáry připnuté k

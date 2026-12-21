@@ -1,11 +1,9 @@
 using System.Collections.Generic;
-using System.Drawing;
-using System.IO;
 
 namespace PocketTopo;
 
 /// <summary>Zmiana przypiecia jako krok na liscie szkicu, dzieki czemu mozna ja cofnac. Niczego nie rysuje.</summary>
-internal class Repin : Element
+internal class Repin : Step
 {
 	private readonly List<Element> targets = new List<Element>();
 
@@ -67,33 +65,4 @@ internal class Repin : Element
 		Swap();
 	}
 
-	internal override int Distance(int x, int y)
-	{
-		return int.MaxValue;
-	}
-
-	internal override int Paint(Graphics g, Rectangle clip)
-	{
-		return 0;
-	}
-
-	internal override void Offset(int dx, int dy)
-	{
-	}
-
-	internal override void Write(FileWriter w)
-	{
-	}
-
-	internal override void Read(FileReader r)
-	{
-	}
-
-	internal override void WriteDXF(DXFWriter w, int x0, int y0)
-	{
-	}
-
-	internal override void WriteTherion(TextWriter w, int x0, int y0, int opt)
-	{
-	}
 }

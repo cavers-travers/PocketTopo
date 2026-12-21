@@ -10,12 +10,17 @@ namespace PocketTopo;
 
 /// <summary>
 /// Widok mapy lub szkicu. Jeden palec rysuje albo przesuwa, dwa palce przesuwaja
-/// i zmieniaja skale, przytrzymanie otwiera menu stacji.
+/// i zmieniaja skale, przytrzymanie otwiera menu stacji. W ustawieniach: rysowanie tylko rysikiem
+/// (palec wtedy przesuwa) i wylaczenie zmiany skali palcami (zamiast niej przyciski + i -).
+/// Szkic mozna obracac dwoma palcami po wlaczeniu ikony kompasu w rogu.
 /// </summary>
 internal class DrawView : View
 {
 	/// <summary>Ruch mniejszy niz 0,6 mm to jeszcze dotkniecie.</summary>
 	private const int Slop = 6;
+
+	/// <summary>Wielkosc przyciskow w rogu [0,1 mm].</summary>
+	private const int Button = 90;
 
 	private readonly Control control;
 
@@ -24,6 +29,8 @@ internal class DrawView : View
 	private readonly AndroidGraphics graphics = new AndroidGraphics();
 
 	private readonly Handler handler = new Handler(Looper.MainLooper);
+
+	private readonly Paint overlay = new Paint(PaintFlags.AntiAlias);
 
 	private readonly float k;
 
@@ -39,13 +46,24 @@ internal class DrawView : View
 
 	private bool gesture;
 
+	/// <summary>Palec przy rysowaniu tylko rysikiem: przesuwa widok.</summary>
+	private bool panning;
+
+	/// <summary>Dotkniecie przycisku w rogu.</summary>
+	private bool button;
+
+	/// <summary>Palec, ktory teraz rysuje albo przesuwa.</summary>
+	private int activeId = -1;
+
 	private float startDist;
 
 	private double startScale;
 
-	private int lastX;
+	private double startAngle;
 
-	private int lastY;
+	private float lastSX;
+
+	private float lastSY;
 
 	private Action longPress;
 
@@ -54,7 +72,62 @@ internal class DrawView : View
 	/// <summary>Czy jeden palec teraz rysuje (wtedy przytrzymanie nie otwiera menu).</summary>
 	internal Func<bool> Editing = () => false;
 
+	/// <summary>Czy wybrane jest narzedzie rysujace (dla "tylko rysik").</summary>
+	internal Func<bool> PenTool = () => false;
+
+	/// <summary>Ktory obrot: -1 widok bez obracania, 0 plan, 1 przekroj.</summary>
+	internal Func<int> RotationSlot = () => -1;
+
+	private readonly bool[] rotating = new bool[2];
+
+	private readonly float[] angles = new float[2];
+
+	/// <summary>Powiekszenie obszaru rysowania przy obrocie (zeby nie bylo pustych rogow) i mapa, ktorej dotyczy.</summary>
+	private int offX;
+
+	private int offY;
+
+	private Mapping offMap;
+
 	internal Action<int, int> LongPressed;
+
+	/// <summary>Czas i miejsce poprzedniego dotkniecia (podwojne dotkniecie centruje widok).</summary>
+	private long lastTapTime;
+
+	private float lastTapX;
+
+	private float lastTapY;
+
+	/// <summary>Podwojne dotkniecie: caly ciag na srodku. True - obsluzone (to nie bylo zwykle dotkniecie).</summary>
+	private bool DoubleTap(MotionEvent e)
+	{
+		bool near = Math.Abs(e.GetX() - lastTapX) + Math.Abs(e.GetY() - lastTapY) < 60f * k;
+		bool quick = e.EventTime - lastTapTime < 350;
+		lastTapTime = e.EventTime;
+		lastTapX = e.GetX();
+		lastTapY = e.GetY();
+		if (!near || !quick)
+		{
+			return false;
+		}
+		lastTapTime = 0L;
+		bool done = false;
+		if (control is SketchView sketch)
+		{
+			done = sketch.FitAll();
+		}
+		else if (control is MapView map)
+		{
+			map.FitAll();
+			done = true;
+		}
+		if (done)
+		{
+			Apply();
+			Invalidate();
+		}
+		return done;
+	}
 
 	internal DrawView(Context context, Control control, Action<AndroidGraphics> paint)
 		: base(context)
@@ -69,32 +142,221 @@ internal class DrawView : View
 		};
 	}
 
+	private int ViewW => Math.Max(1, (int)(Width / k));
+
+	private int ViewH => Math.Max(1, (int)(Height / k));
+
+	private float Angle
+	{
+		get
+		{
+			int slot = RotationSlot();
+			return (slot >= 0 && rotating[slot]) ? angles[slot] : 0f;
+		}
+	}
+
+	/// <summary>Rozmiar sterownika i przesuniecie mapy zgodne z obrotem biezacego widoku.</summary>
+	private void Apply()
+	{
+		Mapping map = CurrentMap();
+		int slot = RotationSlot();
+		bool on = slot >= 0 && rotating[slot];
+		int w = ViewW;
+		int h = ViewH;
+		int d = (int)Math.Ceiling(Math.Sqrt((double)w * w + (double)h * h));
+		int ox = on ? ((d - w) / 2) : 0;
+		int oy = on ? ((d - h) / 2) : 0;
+		if (offMap != map || ox != offX || oy != offY)
+		{
+			if (offMap != null && (offX != 0 || offY != 0))
+			{
+				offMap.MoveOrigin(offX, offY);
+			}
+			offX = ox;
+			offY = oy;
+			offMap = map;
+			if (ox != 0 || oy != 0)
+			{
+				map.MoveOrigin(-ox, -oy);
+			}
+		}
+		control.Width = w + 2 * ox;
+		control.Height = h + 2 * oy;
+		if (control is SketchView sketch)
+		{
+			sketch.rotated = on;
+		}
+	}
+
 	protected override void OnSizeChanged(int w, int h, int oldw, int oldh)
 	{
 		base.OnSizeChanged(w, h, oldw, oldh);
 		control.Width = Math.Max(1, (int)(w / k));
 		control.Height = Math.Max(1, (int)(h / k));
+		if (offMap != null)
+		{
+			offMap.MoveOrigin(offX, offY);
+		}
+		offMap = null;
+		offX = (offY = 0);
 	}
 
 	protected override void OnDraw(Canvas canvas)
 	{
+		Apply();
+		float angle = Angle;
 		canvas.Save();
 		canvas.Scale(k, k);
+		canvas.Save();
+		if (angle != 0f)
+		{
+			canvas.Rotate(angle, ViewW / 2f, ViewH / 2f);
+			canvas.Translate(-offX, -offY);
+		}
 		graphics.canvas = canvas;
+		graphics.textAngle = angle;
 		paint(graphics);
 		canvas.Restore();
+		graphics.textAngle = 0f;
+		if (control is SketchView sketch && sketch.rotated && !sketch.plain)
+		{
+			System.Drawing.StringFormat format = new System.Drawing.StringFormat();
+			format.Alignment = System.Drawing.StringAlignment.Center;
+			float height = graphics.MeasureString(sketch.footer, MainForm.textFont).Height;
+			graphics.DrawString(sketch.footer, MainForm.textFont, MainForm.grayBrush, ViewW / 2f, ViewH - height - 1f, format);
+		}
+		PaintButtons(canvas);
+		canvas.Restore();
+	}
+
+	private System.Drawing.Rectangle CompassBox => new System.Drawing.Rectangle(ViewW - Button - 20, 20, Button, Button);
+
+	private System.Drawing.Rectangle PlusBox => new System.Drawing.Rectangle(ViewW - Button - 20, ViewH - 2 * Button - 120, Button, Button);
+
+	private System.Drawing.Rectangle MinusBox => new System.Drawing.Rectangle(ViewW - Button - 20, ViewH - Button - 100, Button, Button);
+
+	private bool PlainPicture => control is SketchView sketch && sketch.plain;
+
+	private bool exporting;
+
+	private void PaintButtons(Canvas canvas)
+	{
+		if (PlainPicture || exporting)
+		{
+			return;
+		}
+		overlay.StrokeWidth = 6f;
+		if (!Config.pinchZoom)
+		{
+			foreach (System.Drawing.Rectangle r in new System.Drawing.Rectangle[2] { PlusBox, MinusBox })
+			{
+				overlay.SetStyle(Paint.Style.Fill);
+				overlay.Color = new Color(236, 239, 241, 220);
+				canvas.DrawRoundRect(r.Left, r.Top, r.Right, r.Bottom, 12f, 12f, overlay);
+				overlay.SetStyle(Paint.Style.Stroke);
+				overlay.Color = new Color(38, 50, 56);
+				canvas.DrawLine(r.Left + 22, r.Top + r.Height / 2f, r.Right - 22, r.Top + r.Height / 2f, overlay);
+				if (r == PlusBox)
+				{
+					canvas.DrawLine(r.Left + r.Width / 2f, r.Top + 22, r.Left + r.Width / 2f, r.Bottom - 22, overlay);
+				}
+			}
+		}
+		int slot = RotationSlot();
+		if (slot < 0)
+		{
+			return;
+		}
+		// Kompas: strzalka pokazuje polnoc; szary - obracanie wylaczone.
+		System.Drawing.Rectangle c = CompassBox;
+		float cx = c.Left + c.Width / 2f;
+		float cy = c.Top + c.Height / 2f;
+		overlay.SetStyle(Paint.Style.Fill);
+		overlay.Color = new Color(236, 239, 241, 220);
+		canvas.DrawCircle(cx, cy, c.Width / 2f, overlay);
+		canvas.Save();
+		canvas.Rotate(Angle, cx, cy);
+		overlay.Color = rotating[slot] ? new Color(198, 40, 40) : new Color(144, 164, 174);
+		Path arrow = new Path();
+		arrow.MoveTo(cx, cy - c.Height * 0.4f);
+		arrow.LineTo(cx + c.Width * 0.15f, cy);
+		arrow.LineTo(cx - c.Width * 0.15f, cy);
+		arrow.Close();
+		canvas.DrawPath(arrow, overlay);
+		overlay.Color = new Color(144, 164, 174);
+		arrow.Reset();
+		arrow.MoveTo(cx, cy + c.Height * 0.4f);
+		arrow.LineTo(cx + c.Width * 0.15f, cy);
+		arrow.LineTo(cx - c.Width * 0.15f, cy);
+		arrow.Close();
+		canvas.DrawPath(arrow, overlay);
+		canvas.Restore();
+	}
+
+	/// <summary>Przyciski w rogu; true = dotkniecie obsluzone.</summary>
+	private bool ButtonAt(int x, int y)
+	{
+		Mapping map = CurrentMap();
+		if (!Config.pinchZoom && (PlusBox.Contains(x, y) || MinusBox.Contains(x, y)))
+		{
+			Apply();
+			map.SetScale(map.ScaleFactor() * (PlusBox.Contains(x, y) ? (2.0 / 3.0) : 1.5), control.Width / 2, control.Height / 2);
+			return true;
+		}
+		int slot = RotationSlot();
+		if (slot >= 0 && CompassBox.Contains(x, y))
+		{
+			rotating[slot] = !rotating[slot];
+			// Wylaczenie wraca do polnocy u gory.
+			angles[slot] = 0f;
+			Apply();
+			Invalidate();
+			Toast.MakeText(Context, rotating[slot] ? L.T("Obracanie dwoma palcami włączone", "Two-finger rotation on") : L.T("Obracanie wyłączone, północ u góry", "Rotation off, north up"), ToastLength.Short).Show();
+			return true;
+		}
+		return false;
 	}
 
 	internal Bitmap ToBitmap()
 	{
 		Bitmap bitmap = Bitmap.CreateBitmap(Width, Height, Bitmap.Config.Argb8888);
+		exporting = true;
 		OnDraw(new Canvas(bitmap));
+		exporting = false;
 		return bitmap;
 	}
 
 	private int Log(float v)
 	{
 		return (int)Math.Round(v / k);
+	}
+
+	/// <summary>Punkt ekranu [piksele] w ukladzie sterownika (z uwzglednieniem obrotu).</summary>
+	private void ToControl(float sx, float sy, out double x, out double y)
+	{
+		double px = sx / k;
+		double py = sy / k;
+		double a = (0f - Angle) * Math.PI / 180.0;
+		double cx = ViewW / 2.0;
+		double cy = ViewH / 2.0;
+		double dx = px - cx;
+		double dy = py - cy;
+		x = cx + dx * Math.Cos(a) - dy * Math.Sin(a) + offX;
+		y = cy + dx * Math.Sin(a) + dy * Math.Cos(a) + offY;
+	}
+
+	private void ToControl(MotionEvent e, int index, out int x, out int y)
+	{
+		ToControl(e.GetX(index), e.GetY(index), out var dx, out var dy);
+		x = (int)Math.Round(dx);
+		y = (int)Math.Round(dy);
+	}
+
+	private void Historical(MotionEvent e, int index, int h, out int x, out int y)
+	{
+		ToControl(e.GetHistoricalX(index, h), e.GetHistoricalY(index, h), out var dx, out var dy);
+		x = (int)Math.Round(dx);
+		y = (int)Math.Round(dy);
 	}
 
 	private void CancelLongPress2()
@@ -116,7 +378,19 @@ internal class DrawView : View
 		}
 	}
 
-	private void StartGesture(MotionEvent e)
+	private static bool IsStylus(MotionEvent e, int index)
+	{
+		MotionEventToolType type = e.GetToolType(index);
+		return type == MotionEventToolType.Stylus || type == MotionEventToolType.Eraser;
+	}
+
+	/// <summary>Czy ten wskaznik ma byc traktowany jak palec, ktory tylko przesuwa widok.</summary>
+	private bool FingerOnly(MotionEvent e, int index)
+	{
+		return Config.stylusOnly && PenTool() && !IsStylus(e, index);
+	}
+
+	private void StopDrawing(MotionEvent e)
 	{
 		CancelLongPress2();
 		if (started)
@@ -128,12 +402,19 @@ internal class DrawView : View
 			started = false;
 		}
 		pending = false;
+	}
+
+	private void StartGesture(MotionEvent e)
+	{
+		StopDrawing(e);
+		panning = false;
 		gesture = true;
-		Mapping map = CurrentMap();
-		startScale = map.ScaleFactor();
+		Apply();
+		startScale = CurrentMap().ScaleFactor();
 		startDist = Math.Max(1f, Spread(e));
-		lastX = Log((e.GetX(0) + e.GetX(1)) / 2f);
-		lastY = Log((e.GetY(0) + e.GetY(1)) / 2f);
+		startAngle = Twist(e);
+		lastSX = (e.GetX(0) + e.GetX(1)) / 2f;
+		lastSY = (e.GetY(0) + e.GetY(1)) / 2f;
 	}
 
 	private static float Spread(MotionEvent e)
@@ -143,80 +424,161 @@ internal class DrawView : View
 		return (float)Math.Sqrt(num * num + num2 * num2);
 	}
 
+	private static double Twist(MotionEvent e)
+	{
+		return Math.Atan2(e.GetY(1) - e.GetY(0), e.GetX(1) - e.GetX(0)) * 180.0 / Math.PI;
+	}
+
+	/// <summary>Poczatek rysowania (lub dotkniecia) wskaznikiem o numerze index.</summary>
+	private void StartPointer(MotionEvent e, int index)
+	{
+		activeId = e.GetPointerId(index);
+		ToControl(e, index, out downX, out downY);
+		startTime = e.EventTime;
+		pending = true;
+		started = false;
+		gesture = false;
+		panning = FingerOnly(e, index);
+		lastSX = e.GetX(index);
+		lastSY = e.GetY(index);
+		if (!Editing() || panning)
+		{
+			longPress = delegate
+			{
+				longPress = null;
+				if (pending)
+				{
+					pending = false;
+					PerformHapticFeedback(FeedbackConstants.LongPress);
+					LongPressed?.Invoke(downX, downY);
+				}
+			};
+			handler.PostDelayed(longPress, ViewConfiguration.LongPressTimeout + 100);
+		}
+	}
+
 	public override bool OnTouchEvent(MotionEvent e)
 	{
+		Apply();
 		switch (e.ActionMasked)
 		{
 		case MotionEventActions.Down:
+		{
 			Parent.RequestDisallowInterceptTouchEvent(true);
-			downX = Log(e.GetX());
-			downY = Log(e.GetY());
-			startTime = e.EventTime;
-			pending = true;
-			started = false;
-			gesture = false;
-			if (!Editing())
+			int bx = Log(e.GetX());
+			int by = Log(e.GetY());
+			button = ButtonAt(bx, by);
+			if (button)
 			{
-				longPress = delegate
-				{
-					longPress = null;
-					if (pending)
-					{
-						pending = false;
-						PerformHapticFeedback(FeedbackConstants.LongPress);
-						LongPressed?.Invoke(downX, downY);
-					}
-				};
-				handler.PostDelayed(longPress, ViewConfiguration.LongPressTimeout + 100);
+				pending = (started = (gesture = (panning = false)));
+				break;
 			}
+			StartPointer(e, 0);
 			break;
+		}
 		case MotionEventActions.PointerDown:
-			if (e.PointerCount == 2)
+		{
+			if (button)
+			{
+				break;
+			}
+			int index = e.ActionIndex;
+			if (Config.stylusOnly && PenTool() && IsStylus(e, index))
+			{
+				// Rysik po polozeniu dloni: dlon przestaje przesuwac, rysik zaczyna rysowac.
+				StopDrawing(e);
+				gesture = false;
+				StartPointer(e, index);
+			}
+			else if (activeId >= 0 && e.FindPointerIndex(activeId) >= 0 && IsStylus(e, e.FindPointerIndex(activeId)) && Config.stylusOnly && PenTool())
+			{
+				// Rysik juz rysuje: palce nic nie robia.
+			}
+			else if (e.PointerCount == 2)
 			{
 				StartGesture(e);
 			}
 			break;
+		}
 		case MotionEventActions.Move:
+		{
+			if (button)
+			{
+				break;
+			}
 			if (gesture)
 			{
 				if (e.PointerCount >= 2)
 				{
-					int x = Log((e.GetX(0) + e.GetX(1)) / 2f);
-					int y = Log((e.GetY(0) + e.GetY(1)) / 2f);
-					Mapping map = CurrentMap();
-					map.MoveOrigin(lastX - x, lastY - y);
-					map.SetScale(startScale * startDist / Math.Max(1f, Spread(e)), x, y);
-					lastX = x;
-					lastY = y;
+					MoveGesture(e);
 				}
 				break;
 			}
-			if (pending && Math.Abs(Log(e.GetX()) - downX) + Math.Abs(Log(e.GetY()) - downY) >= Slop)
+			int index = e.FindPointerIndex(activeId);
+			if (index < 0)
+			{
+				break;
+			}
+			ToControl(e, index, out var x, out var y);
+			if (pending && Math.Abs(x - downX) + Math.Abs(y - downY) >= Slop)
 			{
 				CancelLongPress2();
-				Begin();
+				if (panning)
+				{
+					pending = false;
+				}
+				else
+				{
+					Begin();
+				}
 			}
-			if (started)
+			if (panning && !pending)
+			{
+				Pan(e.GetX(index), e.GetY(index));
+			}
+			else if (started)
 			{
 				for (int i = 0; i < e.HistorySize; i++)
 				{
-					control.Move(Log(e.GetHistoricalX(i)), Log(e.GetHistoricalY(i)));
+					Historical(e, index, i, out var hx, out var hy);
+					control.Move(hx, hy);
 				}
-				control.Move(Log(e.GetX()), Log(e.GetY()));
+				control.Move(x, y);
+			}
+			break;
+		}
+		case MotionEventActions.PointerUp:
+			if (!gesture && e.GetPointerId(e.ActionIndex) == activeId)
+			{
+				// Rysik oderwany przy dloni na ekranie: koniec kreski.
+				Finish();
+				activeId = -1;
 			}
 			break;
 		case MotionEventActions.Up:
-			CancelLongPress2();
-			if (!gesture)
+			if (!button)
 			{
-				Begin();
-				if (started)
+				// Krotkie dotkniecie bez ruchu moze byc drugim z podwojnego.
+				bool tap = pending && !gesture && e.EventTime - startTime < 300;
+				if (tap && DoubleTap(e))
 				{
-					control.Up(downX, downY);
+					CancelLongPress2();
+					pending = false;
+				}
+				else
+				{
+					if (!tap)
+					{
+						lastTapTime = 0L;
+					}
+					Finish();
 				}
 			}
+			button = false;
 			started = false;
 			gesture = false;
+			panning = false;
+			activeId = -1;
 			break;
 		case MotionEventActions.Cancel:
 			CancelLongPress2();
@@ -227,9 +589,61 @@ internal class DrawView : View
 			pending = false;
 			started = false;
 			gesture = false;
+			panning = false;
+			button = false;
+			activeId = -1;
 			break;
 		}
 		return true;
+	}
+
+	private void Finish()
+	{
+		CancelLongPress2();
+		if (!gesture && !panning)
+		{
+			Begin();
+			if (started)
+			{
+				control.Up(downX, downY);
+			}
+		}
+		pending = false;
+		started = false;
+	}
+
+	/// <summary>Przesuniecie widoku palcem (sterownik sam nic nie rysuje).</summary>
+	private void Pan(float sx, float sy)
+	{
+		ToControl(lastSX, lastSY, out var x0, out var y0);
+		ToControl(sx, sy, out var x1, out var y1);
+		CurrentMap().MoveOrigin((int)Math.Round(x0 - x1), (int)Math.Round(y0 - y1));
+		lastSX = sx;
+		lastSY = sy;
+	}
+
+	private void MoveGesture(MotionEvent e)
+	{
+		float sx = (e.GetX(0) + e.GetX(1)) / 2f;
+		float sy = (e.GetY(0) + e.GetY(1)) / 2f;
+		Mapping map = CurrentMap();
+		ToControl(lastSX, lastSY, out var x0, out var y0);
+		int slot = RotationSlot();
+		if (slot >= 0 && rotating[slot])
+		{
+			double twist = Twist(e);
+			angles[slot] = (float)((angles[slot] + twist - startAngle + 540.0) % 360.0 - 180.0);
+			startAngle = twist;
+		}
+		ToControl(sx, sy, out var x1, out var y1);
+		map.MoveOrigin((int)Math.Round(x0 - x1), (int)Math.Round(y0 - y1));
+		if (Config.pinchZoom)
+		{
+			map.SetScale(startScale * startDist / Math.Max(1f, Spread(e)), (int)Math.Round(x1), (int)Math.Round(y1));
+		}
+		lastSX = sx;
+		lastSY = sy;
+		Invalidate();
 	}
 }
 
@@ -241,7 +655,9 @@ internal class ToolButton : View
 		Move,
 		Pen,
 		Erase,
-		Pin
+		Pin,
+		Text,
+		Edit
 	}
 
 	private readonly Kind kind;
@@ -278,6 +694,26 @@ internal class ToolButton : View
 			canvas.DrawCircle(cx, cy, r, paint);
 			break;
 		case Kind.Move:
+		{
+			// Dlon: przesuwanie widoku.
+			paint.SetStyle(Paint.Style.Fill);
+			paint.Color = new Color(38, 50, 56);
+			float x0 = cx - r * 0.75f;
+			float[] tops = { 0.7f, 1f, 0.95f, 0.75f };
+			for (int i = 0; i < 4; i++)
+			{
+				float fx = x0 + i * r * 0.42f;
+				canvas.DrawRoundRect(fx, cy - r * tops[i], fx + r * 0.36f, cy + r * 0.2f, r * 0.18f, r * 0.18f, paint);
+			}
+			canvas.DrawRoundRect(x0, cy - r * 0.1f, x0 + r * 1.62f, cy + r, r * 0.35f, r * 0.35f, paint);
+			canvas.Save();
+			canvas.Rotate(40, x0 + r * 0.15f, cy + r * 0.45f);
+			canvas.DrawRoundRect(x0 - r * 0.55f, cy + r * 0.27f, x0 + r * 0.3f, cy + r * 0.63f, r * 0.18f, r * 0.18f, paint);
+			canvas.Restore();
+			break;
+		}
+		case Kind.Edit:
+			// Strzalka w cztery strony: poprawianie i przesuwanie elementow.
 			paint.SetStyle(Paint.Style.Stroke);
 			paint.Color = new Color(38, 50, 56);
 			paint.StrokeWidth = r / 5f;
@@ -300,18 +736,36 @@ internal class ToolButton : View
 			canvas.DrawRect(cx - r * 0.65f, cy - r * 0.1f, cx + r * 0.65f, cy + r * 0.15f, paint);
 			canvas.DrawRect(cx - r * 0.07f, cy + r * 0.15f, cx + r * 0.07f, cy + r, paint);
 			break;
-		case Kind.Erase:
-			canvas.Save();
-			canvas.Rotate(-40f, cx, cy);
+		case Kind.Text:
+			// Mala litera "t".
 			paint.SetStyle(Paint.Style.Fill);
-			paint.Color = new Color(240, 150, 160);
-			canvas.DrawRect(cx - r, cy - r * 0.5f, cx, cy + r * 0.5f, paint);
+			paint.Color = new Color(38, 50, 56);
+			paint.TextAlign = Paint.Align.Center;
+			paint.TextSize = r * 2.6f;
+			paint.SetTypeface(Typeface.DefaultBold);
+			canvas.DrawText("t", cx, cy + r * 0.85f, paint);
+			paint.SetTypeface(Typeface.Default);
+			break;
+		case Kind.Erase:
+		{
+			// Kosz na smieci: pokrywa z uchwytem i kubel z trzema rowkami.
 			paint.SetStyle(Paint.Style.Stroke);
 			paint.Color = new Color(38, 50, 56);
 			paint.StrokeWidth = r / 6f;
-			canvas.DrawRect(cx - r, cy - r * 0.5f, cx + r, cy + r * 0.5f, paint);
-			canvas.Restore();
+			canvas.DrawLine(cx - r, cy - r * 0.6f, cx + r, cy - r * 0.6f, paint);
+			canvas.DrawRect(cx - r * 0.3f, cy - r, cx + r * 0.3f, cy - r * 0.6f, paint);
+			Path bin = new Path();
+			bin.MoveTo(cx - r * 0.75f, cy - r * 0.45f);
+			bin.LineTo(cx - r * 0.6f, cy + r);
+			bin.LineTo(cx + r * 0.6f, cy + r);
+			bin.LineTo(cx + r * 0.75f, cy - r * 0.45f);
+			canvas.DrawPath(bin, paint);
+			for (int i = -1; i <= 1; i++)
+			{
+				canvas.DrawLine(cx + i * r * 0.3f, cy - r * 0.2f, cx + i * r * 0.27f, cy + r * 0.75f, paint);
+			}
 			break;
+		}
 		}
 	}
 }
@@ -400,13 +854,25 @@ internal class TableAdapter : BaseAdapter
 		holder.Row = position;
 		Station station = (Station)data[position];
 		bool leg = shots && station.to != ID.UNDEF;
-		Color color = station.readOnly ? new Color(130, 130, 130) : Color.Black;
+		bool splay = shots && station.from != ID.UNDEF && station.to == ID.UNDEF;
+		// Domiary ciemnoszare, pomiary z innych plikow jasnoszare.
+		Color color = station.readOnly ? new Color(130, 130, 130) : (splay ? new Color(96, 96, 96) : Color.Black);
+		Checks.Wrong wrong = shots ? Checks.Get(data, position) : Checks.Wrong.None;
 		for (int i = 0; i < columns.Length; i++)
 		{
 			TextView cell = holder.Cells[i];
 			cell.Text = station.Get(columns[i].Col);
 			cell.SetTextColor(color);
 			cell.SetTypeface(null, leg ? TypefaceStyle.Bold : TypefaceStyle.Normal);
+			Checks.Wrong mine = columns[i].Col switch
+			{
+				2 => Checks.Wrong.Dist,
+				3 => Checks.Wrong.Azimuth,
+				4 => Checks.Wrong.Incl,
+				_ => Checks.Wrong.None,
+			};
+			// Komorka uzywana ponownie musi stracic dawne tlo.
+			cell.SetBackgroundColor(((wrong & mine) != 0) ? new Color(255, 180, 180) : Color.Transparent);
 		}
 		string comment = station.Get(CommentCol);
 		holder.Comment.Text = comment;

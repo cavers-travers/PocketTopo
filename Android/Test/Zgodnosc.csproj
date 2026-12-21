@@ -14,6 +14,7 @@
   <ItemGroup Condition="'$(TargetFramework)'=='net48'">
     <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.19041.1" />
     <Compile Include="..\..\PocketTopo\*.cs" Link="Wspolne\%(Filename).cs" />
+    <EmbeddedResource Include="..\..\PocketTopo\Jezyki\jezyk-*.txt" LogicalName="Jezyk.$([System.String]::Copy('%(Filename)').Substring(6)).txt" WithCulture="false" />
   </ItemGroup>
   <Import Project="..\Rdzen\Rdzen.props" Condition="'$(TargetFramework)'!='net48'" />
 </Project>

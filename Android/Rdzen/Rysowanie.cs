@@ -80,6 +80,8 @@ namespace System.Drawing
 
 		public abstract void DrawEllipse(Pen pen, int x, int y, int w, int h);
 
+		public abstract void FillPolygon(Brush brush, Point[] points);
+
 		public abstract void DrawString(string s, Font font, Brush brush, float x, float y, StringFormat format);
 
 		public abstract SizeF MeasureString(string s, Font font);

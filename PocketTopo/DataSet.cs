@@ -31,6 +31,12 @@ internal class DataSet
 	/// <summary>"PIN1" - znacznik przypiec szkicu za koncem danych, ktore czyta PocketTopo 1.372.</summary>
 	private const int PinMark = 0x314E4950;
 
+	/// <summary>
+	/// "EXT1" - dopisek z napisami na szkicu, znacznikami i zdjeciami. Stoi na samym koncu pliku,
+	/// otoczony znacznikiem i dlugoscia z obu stron, wiec znajduje sie go od konca pliku.
+	/// </summary>
+	private const int ExtraMark = 0x31545845;
+
 	internal static bool Dirty => dirty > 0;
 
 	internal DataSet(Survey survey, Mapping mapMap, Drawing outline, Drawing sideview)
@@ -121,9 +127,84 @@ internal class DataSet
 			outline.WritePins(w, survey.dataBoundary);
 			sideview.WritePins(w, survey.dataBoundary);
 		}
+		byte[] extra = WriteExtras();
+		if (extra != null)
+		{
+			binaryWriter.Write(ExtraMark);
+			binaryWriter.Write(extra.Length);
+			binaryWriter.Write(extra);
+			binaryWriter.Write(extra.Length);
+			binaryWriter.Write(ExtraMark);
+		}
 		binaryWriter.Flush();
 		using FileStream file = File.Open(name, FileMode.Create);
 		file.Write(output.GetBuffer(), 0, (int)output.Length);
+	}
+
+	/// <summary>Dopisek albo null, gdy nie ma czego zapisac (plik wyglada wtedy dokladnie jak dawniej).</summary>
+	private byte[] WriteExtras()
+	{
+		System.Collections.Generic.List<TextLabel> labels = outline.Labels();
+		System.Collections.Generic.List<TextLabel> labels2 = sideview.Labels();
+		if (labels.Count == 0 && labels2.Count == 0 && survey.notes.list.Count == 0)
+		{
+			return null;
+		}
+		using MemoryStream stream = new MemoryStream();
+		using BinaryWriter w = new BinaryWriter(stream);
+		w.Write(1);
+		foreach (System.Collections.Generic.List<TextLabel> list in new System.Collections.Generic.List<TextLabel>[2] { labels, labels2 })
+		{
+			w.Write(list.Count);
+			foreach (TextLabel label in list)
+			{
+				label.WriteExtra(w);
+			}
+		}
+		survey.notes.Write(w);
+		w.Flush();
+		return stream.ToArray();
+	}
+
+	private void ReadExtras(Stream stream)
+	{
+		try
+		{
+			if (stream.Length < 16)
+			{
+				return;
+			}
+			BinaryReader r = new BinaryReader(stream);
+			stream.Seek(-8, SeekOrigin.End);
+			int length = r.ReadInt32();
+			if (r.ReadInt32() != ExtraMark || length < 4 || length > stream.Length - 16)
+			{
+				return;
+			}
+			stream.Seek(-16 - length, SeekOrigin.End);
+			if (r.ReadInt32() != ExtraMark || r.ReadInt32() != length)
+			{
+				return;
+			}
+			r.ReadInt32();
+			Drawing[] lists = new Drawing[2] { outline, sideview };
+			foreach (Drawing list in lists)
+			{
+				int count = r.ReadInt32();
+				if (count < 0 || count > 100000)
+				{
+					return;
+				}
+				for (int i = 0; i < count; i++)
+				{
+					list.AddLoaded(TextLabel.ReadExtra(r));
+				}
+			}
+			survey.notes.Read(r, stream.Length - 8);
+		}
+		catch
+		{
+		}
 	}
 
 	/// <summary>Plik z innej wersji programu nie ma przypiec; szkic przypina sie wtedy sam do najblizszych odcinkow.</summary>
@@ -176,6 +257,7 @@ internal class DataSet
 				if (!template)
 				{
 					ReadPins(r);
+					ReadExtras(binaryReader.BaseStream);
 					// Zanim uzytkownik zmieni pomiary, trzeba zapamietac, jak lezal szkic.
 					outline.Sync();
 					sideview.Sync();

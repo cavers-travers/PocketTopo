@@ -49,7 +49,7 @@ public class MetricGrid : Grid
 		}
 		try
 		{
-			loc.e = (long)Math.Round(double.Parse(s) * 1000.0);
+			loc.e = (long)Math.Round(double.Parse(Station.Decimal(s)) * 1000.0);
 			return true;
 		}
 		catch
@@ -67,7 +67,7 @@ public class MetricGrid : Grid
 		}
 		try
 		{
-			loc.n = (long)Math.Round(double.Parse(s) * 1000.0);
+			loc.n = (long)Math.Round(double.Parse(Station.Decimal(s)) * 1000.0);
 			return true;
 		}
 		catch
@@ -85,7 +85,7 @@ public class MetricGrid : Grid
 		}
 		try
 		{
-			loc.alt = (int)Math.Round(double.Parse(s) * 1000.0);
+			loc.alt = (int)Math.Round(double.Parse(Station.Decimal(s)) * 1000.0);
 			return true;
 		}
 		catch

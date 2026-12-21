@@ -30,7 +30,7 @@ internal class LoopForm : Form
 
 	private static string L(string pl, string en)
 	{
-		return MainForm.Local(pl, en, en, en, en);
+		return Lang.T(pl, en);
 	}
 
 	internal LoopForm(Survey survey, Action changed)

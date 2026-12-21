@@ -11,7 +11,7 @@ using Android.Widget;
 namespace PocketTopo;
 
 /// <summary>Okna dialogowe: listy polecen, wybor pliku, komorka tabeli i tura.</summary>
-internal static class Dialogs
+internal static partial class Dialogs
 {
 	internal record Command(string Text, Action Action, bool Enabled = true);
 
@@ -175,6 +175,20 @@ internal static class Dialogs
 				}, day.Year, day.Month - 1, day.Day).Show();
 			};
 			layout.AddView(calendar);
+			Button compute = new Button(context);
+			compute.Text = L.T("Oblicz deklinację…", "Compute declination…");
+			compute.Click += delegate
+			{
+				if (!Trip.ParseDate(date.Text, out var day))
+				{
+					day = DateTime.Today;
+				}
+				Declination(context, main.survey, day, delegate(double value)
+				{
+					decl.Text = Trip.GetAng(new Angle(value, 360));
+				});
+			};
+			layout.AddView(compute);
 		}
 		ScrollView scroll = new ScrollView(context);
 		scroll.AddView(layout);
@@ -231,10 +245,22 @@ internal static class Dialogs
 	}
 
 	/// <summary>Wybor pliku do otwarcia albo miejsca i nazwy do zapisu (saveName != null).</summary>
+	/// <summary>Miejsca na pasku wyboru pliku (naped, Pobrane, ostatni folder...): nazwa i sciezka.</summary>
+	internal static Func<IList<(string Label, string Path)>> Places;
+
+	/// <summary>Wywolywane po wejsciu do folderu (zapamietanie ostatniego).</summary>
+	internal static Action<string> FolderOpened;
+
 	internal static void Files(Context context, string folder, string extension, string saveName, IList<string> roots, Action<string> chosen)
 	{
 		LinearLayout layout = new LinearLayout(context);
 		layout.Orientation = Orientation.Vertical;
+		HorizontalScrollView bar = new HorizontalScrollView(context);
+		LinearLayout row = new LinearLayout(context);
+		row.Orientation = Orientation.Horizontal;
+		row.SetPadding(Dp(context, 8), Dp(context, 4), Dp(context, 8), 0);
+		bar.AddView(row);
+		layout.AddView(bar);
 		TextView path = new TextView(context);
 		path.SetPadding(Dp(context, 16), Dp(context, 8), Dp(context, 16), Dp(context, 8));
 		layout.AddView(path);
@@ -273,25 +299,19 @@ internal static class Dialogs
 			}
 			folder = dir;
 			path.Text = dir;
+			FolderOpened?.Invoke(dir);
 			items.Clear();
-			if (roots.Contains(dir))
+			if (!roots.Contains(dir) && Path.GetDirectoryName(dir) != null)
 			{
-				foreach (string root in roots.Where(r => r != dir))
-				{
-					items.Add(("[ " + root + " ]", root, true));
-				}
-			}
-			else if (Path.GetDirectoryName(dir) != null)
-			{
-				items.Add(("[ .. ]", Path.GetDirectoryName(dir), true));
+				items.Add(("⬆  " + L.T("W górę", "Up") + " (" + Path.GetFileName(Path.GetDirectoryName(dir)) + ")", Path.GetDirectoryName(dir), true));
 			}
 			foreach (string d in dirs.Where(d => !Path.GetFileName(d).StartsWith(".")).OrderBy(d => d, StringComparer.CurrentCultureIgnoreCase))
 			{
-				items.Add(("[ " + Path.GetFileName(d) + " ]", d, true));
+				items.Add(("📁  " + Path.GetFileName(d), d, true));
 			}
 			foreach (string f in files.Where(f => f.EndsWith(extension, StringComparison.OrdinalIgnoreCase)).OrderBy(f => f, StringComparer.CurrentCultureIgnoreCase))
 			{
-				items.Add((Path.GetFileName(f), f, false));
+				items.Add(("📄  " + Path.GetFileName(f), f, false));
 			}
 			list.Adapter = new ArrayAdapter<string>(context, Android.Resource.Layout.SimpleListItem1, items.Select(i => i.Text).ToArray());
 			return true;
@@ -305,7 +325,7 @@ internal static class Dialogs
 			}
 			else if (saveName != null)
 			{
-				name.Text = item.Text;
+				name.Text = Path.GetFileName(item.Path);
 			}
 			else
 			{
@@ -313,6 +333,19 @@ internal static class Dialogs
 				chosen(item.Path);
 			}
 		};
+		IList<(string Label, string Path)> places = Places?.Invoke() ?? roots.Select(r => (r, r)).ToList();
+		foreach ((string Label, string Path) place in places)
+		{
+			Button button = new Button(context, null, Android.Resource.Attribute.ButtonStyleSmall);
+			button.Text = place.Label;
+			button.SetAllCaps(false);
+			string target = place.Path;
+			button.Click += delegate
+			{
+				Open(target);
+			};
+			row.AddView(button);
+		}
 		if (!Open(folder))
 		{
 			Open(roots[0]);

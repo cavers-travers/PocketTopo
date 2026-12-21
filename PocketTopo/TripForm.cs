@@ -47,8 +47,24 @@ internal class TripForm : Form
 	internal TripForm(Trip trip, Survey survey, bool writable)
 	{
 		InitializeComponent();
+		Dialogs.DecimalPoint(textDecl);
+		Dialogs.DecimalPoint(textNextId);
 		this.trip = trip;
 		this.survey = survey;
+		MenuItem compute = new MenuItem(Note.L("Oblicz deklinację...", "Compute declination..."));
+		compute.Enabled = writable;
+		compute.Click += delegate
+		{
+			double? value = Dialogs.Declination(this, survey, dateTimePicker.Value);
+			if (value.HasValue)
+			{
+				// Zwykla deklinacja wpisana recznie, a nie "automatyczna".
+				checkBoxAuto.Checked = false;
+				textDecl.ReadOnly = false;
+				textDecl.Text = Trip.GetAng(new Angle(value.Value, 360));
+			}
+		};
+		mainMenu.MenuItems.Add(compute);
 		dateTimePicker.Enabled = writable;
 		textDecl.ReadOnly = !writable;
 		textComment.ReadOnly = !writable;

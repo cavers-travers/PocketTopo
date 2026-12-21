@@ -1,0 +1,12 @@
+Zrodla tlumaczen PocketTopo 2.000
+
+en.txt      - lista tekstow angielskich z numerami (kod: L/L.T/Note.L/Local, potem okna .resx)
+xx.txt      - tlumaczenia: numer TAB tekst (de fr es pt it sk cs hu)
+teksty.json - wynik wyciagnij.py (teksty z kodu i z okien)
+generuj.py  - tworzy PocketTopo/Jezyki/jezyk-xx.txt oraz PocketTopo.*.xx.resx (okna PC)
+
+Poprawka tlumaczenia: zmienic wiersz w xx.txt i uruchomic
+    python -X utf8 generuj.py
+Nowe teksty w kodzie: python -X utf8 wyciagnij.py teksty.json, uzupelnic en.txt i xx.txt
+(numery musza sie zgadzac), potem generuj.py.
+Spacje i znak \n na poczatku i koncu tekstu sa brane z wersji angielskiej.

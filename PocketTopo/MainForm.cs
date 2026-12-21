@@ -8,7 +8,7 @@ using System.Windows.Forms;
 
 namespace PocketTopo;
 
-internal class MainForm : Form
+internal partial class MainForm : Form
 {
 	private const int H = 12;
 
@@ -694,11 +694,11 @@ internal class MainForm : Form
 		this.database = new System.Windows.Forms.BindingSource(this.components);
 		this.dataGrid = new System.Windows.Forms.DataGrid();
 		this.dataGridTableStyle1 = new System.Windows.Forms.DataGridTableStyle();
-		this.dataGridTextBoxColumn1 = new System.Windows.Forms.DataGridTextBoxColumn();
-		this.dataGridTextBoxColumn2 = new System.Windows.Forms.DataGridTextBoxColumn();
-		this.dataGridTextBoxColumn3 = new System.Windows.Forms.DataGridTextBoxColumn();
-		this.dataGridTextBoxColumn4 = new System.Windows.Forms.DataGridTextBoxColumn();
-		this.dataGridTextBoxColumn5 = new System.Windows.Forms.DataGridTextBoxColumn();
+		this.dataGridTextBoxColumn1 = new PocketTopo.ShotColumn();
+		this.dataGridTextBoxColumn2 = new PocketTopo.ShotColumn();
+		this.dataGridTextBoxColumn3 = new PocketTopo.ShotColumn();
+		this.dataGridTextBoxColumn4 = new PocketTopo.ShotColumn();
+		this.dataGridTextBoxColumn5 = new PocketTopo.ShotColumn();
 		this.dataGridTextBoxColumn6 = new System.Windows.Forms.DataGridTextBoxColumn();
 		this.dataGridTextBoxColumn7 = new PocketTopo.TripColumn();
 		this.dataGridTextBoxColumn8 = new PocketTopo.TripColumn();
@@ -1361,6 +1361,7 @@ internal class MainForm : Form
 		AddPinTool();
 		AddLoopMenu();
 		survey = new Survey(database, references, menu_Enable);
+		AddNewFeatures();
 		undo = survey.undo;
 		mapMap = new Mapping(mapView);
 		outlineMap = new Mapping(sketchView);
@@ -1525,7 +1526,7 @@ internal class MainForm : Form
 			"de" => de,
 			"fr" => fr,
 			"sl" => sl,
-			_ => en,
+			string code => Lang.Find(code, en),
 		};
 	}
 
@@ -1600,6 +1601,14 @@ internal class MainForm : Form
 		Type typeFromHandle = typeof(MouseEventArgs);
 		PropertyInfo property = typeFromHandle.GetProperty("Delta");
 		int inc = (int)property.GetValue(e, null);
+#if !POCKETPC
+		// Rolka w mapie i szkicu: skala zmienia sie wokol kursora (jak w programach CAD).
+		if ((sender == mapView || sender == sketchView) && inc != 0 && !panelData.Visible && !view3D.Visible)
+		{
+			actualMap.ZoomAt(inc > 0, e.X, e.Y);
+			return;
+		}
+#endif
 		PlusMinus(inc);
 	}
 
@@ -2064,6 +2073,18 @@ internal class MainForm : Form
 				symbol_Click(pictDelete, EventArgs.Empty);
 			}
 			break;
+		case Keys.T:
+			if (panelPaint.Visible)
+			{
+				symbol_Click(pictText, EventArgs.Empty);
+			}
+			break;
+		case Keys.E:
+			if (panelPaint.Visible)
+			{
+				symbol_Click(pictEdit, EventArgs.Empty);
+			}
+			break;
 		}
 	}
 
@@ -2400,8 +2421,12 @@ internal class MainForm : Form
 		pictSelDelete.Visible = false;
 		pictSelMove.Visible = false;
 		pictSelPin.Visible = false;
+		pictSelText.Visible = false;
+		pictSelEdit.Visible = false;
 		this.sketchView.erase = false;
 		this.sketchView.pinTool = false;
+		this.sketchView.textTool = false;
+		this.sketchView.editTool = false;
 		this.sketchView.offset = false;
 		this.sketchView.pen = null;
 		this.sketchView.cornerMove = true;
@@ -2457,9 +2482,26 @@ internal class MainForm : Form
 			this.sketchView.cornerMove = false;
 			pictSelPin.Visible = true;
 		}
+		else if (pictureBox == pictText)
+		{
+			this.sketchView.textTool = true;
+			this.sketchView.cornerMove = false;
+			pictSelText.Visible = true;
+		}
+		else if (pictureBox == pictEdit)
+		{
+			this.sketchView.editTool = true;
+			this.sketchView.cornerMove = false;
+			pictSelEdit.Visible = true;
+		}
 		else if (pictureBox == null)
 		{
 			this.sketchView.offset = true;
+		}
+		if (this.sketchView.pen != null)
+		{
+			// Nowe napisy maja kolor ostatnio wybranego olowka.
+			this.sketchView.textPen = this.sketchView.pen;
 		}
 		SketchView sketchView = this.sketchView;
 		ContextMenu contextMenu;

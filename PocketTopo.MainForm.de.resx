@@ -124,4 +124,49 @@
   <data name="menuSplitTrip.Text" xml:space="preserve"><value>Deklination ab hier...</value></data>
 <data name="dataGridTextBoxColumn8.HeaderText" xml:space="preserve"><value>  Datum</value></data>
 <data name="menuAutoDate.Text" xml:space="preserve"><value>Neue Tour an neuem Tag</value></data>
+  <data name="cavway.Connecting" xml:space="preserve">
+    <value>verbinde mit {0}...</value>
+  </data>
+  <data name="cavway.Denied" xml:space="preserve">
+    <value>{0}: Zugriff verweigert (Kopplung?)</value>
+  </data>
+  <data name="cavway.Failed" xml:space="preserve">
+    <value>{0}: Verbindung fehlgeschlagen</value>
+  </data>
+  <data name="cavway.Lost" xml:space="preserve">
+    <value>{0} getrennt</value>
+  </data>
+  <data name="cavway.NoBluetooth" xml:space="preserve">
+    <value>Bluetooth ist aus</value>
+  </data>
+  <data name="cavway.NotFound" xml:space="preserve">
+    <value>Cavway nicht gefunden</value>
+  </data>
+  <data name="cavway.Searching" xml:space="preserve">
+    <value>suche Cavway...</value>
+  </data>
+  <data name="cavway.Unsupported" xml:space="preserve">
+    <value>Bluetooth LE braucht Windows 10</value>
+  </data>
+  <data name="dataGridTextBoxColumn3.HeaderText" xml:space="preserve">
+    <value>  Dist</value>
+  </data>
+  <data name="dataGridTextBoxColumn4.HeaderText" xml:space="preserve">
+    <value>  Azi</value>
+  </data>
+  <data name="dataGridTextBoxColumn5.HeaderText" xml:space="preserve">
+    <value>  Neig.</value>
+  </data>
+  <data name="dataGridTextBoxColumn7.HeaderText" xml:space="preserve">
+    <value> Dekl.</value>
+  </data>
+  <data name="menuExpText.Text" xml:space="preserve">
+    <value>Text...</value>
+  </data>
+  <data name="menuInfo.Text" xml:space="preserve">
+    <value>Info...</value>
+  </data>
+  <data name="menuSmart.Text" xml:space="preserve">
+    <value>Smart</value>
+  </data>
 </root>

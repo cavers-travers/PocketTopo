@@ -12,6 +12,12 @@ internal abstract class Element
 
 	internal bool hidden;
 
+	/// <summary>Usuniety przez polaczenie z inna kreska (krok "Change"); nie rysuje sie i nie zapisuje.</summary>
+	internal bool gone;
+
+	/// <summary>Element zapisywany w dopisku do pliku (napis), a nie na liscie czytanej przez PocketTopo 1.372.</summary>
+	internal virtual bool Extra => false;
+
 	/// <summary>Przypiecie do ciagu; null, dopoki szkic nie zostal dopasowany do pomiarow.</summary>
 	internal SketchPin pin;
 
@@ -77,4 +83,8 @@ internal abstract class Element
 	internal abstract void WriteDXF(DXFWriter w, int x0, int y0);
 
 	internal abstract void WriteTherion(TextWriter w, int x0, int y0, int opt);
+
+	internal virtual void WriteSvg(SvgWriter w, int x0, int y0)
+	{
+	}
 }

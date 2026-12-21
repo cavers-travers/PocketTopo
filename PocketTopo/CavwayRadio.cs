@@ -17,11 +17,6 @@ namespace PocketTopo;
 /// </summary>
 internal static class CavwayRadio
 {
-	private static readonly Guid ServiceId = new Guid("6e400001-b5a3-f393-e0a9-e50e24dcca9e");
-
-	private static readonly Guid WriteId = new Guid("6e400002-b5a3-f393-e0a9-e50e24dcca9e");
-
-	private static readonly Guid ReadId = new Guid("6e400003-b5a3-f393-e0a9-e50e24dcca9e");
 
 	private static readonly object sync = new object();
 
@@ -31,7 +26,9 @@ internal static class CavwayRadio
 
 	private static GattDeviceService service;
 
-	private static GattCharacteristic reader;
+	private static System.Collections.Generic.List<GattCharacteristic> readers = new System.Collections.Generic.List<GattCharacteristic>();
+
+	private static System.Collections.Generic.List<GattDeviceService> services = new System.Collections.Generic.List<GattDeviceService>();
 
 	private static GattCharacteristic writer;
 
@@ -55,32 +52,35 @@ internal static class CavwayRadio
 	{
 		BluetoothLEAdvertisementWatcher w;
 		BluetoothLEDevice d;
-		GattDeviceService s;
-		GattCharacteristic r;
+		GattCharacteristic[] r;
+		GattDeviceService[] s;
 		lock (sync)
 		{
 			session++;
 			w = watcher;
 			d = device;
-			s = service;
-			r = reader;
+			r = readers.ToArray();
+			s = services.ToArray();
 			watcher = null;
 			device = null;
-			service = null;
-			reader = null;
+			readers.Clear();
+			services.Clear();
 			writer = null;
 			Cavway.sender = null;
 		}
 		StopWatcher(w);
-		if (r != null)
+		foreach (GattCharacteristic c in r)
 		{
-			r.ValueChanged -= Received;
+			c.ValueChanged -= Received;
 		}
 		if (d != null)
 		{
 			d.ConnectionStatusChanged -= ConnectionChanged;
 		}
-		s?.Dispose();
+		foreach (GattDeviceService one in s)
+		{
+			one.Dispose();
+		}
 		d?.Dispose();
 	}
 
@@ -117,7 +117,7 @@ internal static class CavwayRadio
 	private static void Found(BluetoothLEAdvertisementWatcher w, BluetoothLEAdvertisementReceivedEventArgs args)
 	{
 		string name = args.Advertisement.LocalName;
-		if (name == null || !name.StartsWith("Cavway", StringComparison.OrdinalIgnoreCase))
+		if (!Cavway.Matches(name))
 		{
 			return;
 		}
@@ -164,22 +164,12 @@ internal static class CavwayRadio
 		}
 	}
 
-	private static GattCharacteristic Characteristic(GattDeviceService s, Guid id)
-	{
-		GattCharacteristicsResult result = Wait(s.GetCharacteristicsForUuidAsync(id, BluetoothCacheMode.Uncached));
-		Check(result.Status);
-		if (result.Characteristics.Count == 0)
-		{
-			throw new InvalidOperationException();
-		}
-		return result.Characteristics[0];
-	}
-
 	private static void Connect(ulong address, int id)
 	{
 		BluetoothLEDevice d = null;
-		GattDeviceService s = null;
-		GattCharacteristic r = null;
+		System.Collections.Generic.List<GattDeviceService> found = new System.Collections.Generic.List<GattDeviceService>();
+		System.Collections.Generic.List<GattCharacteristic> notify = new System.Collections.Generic.List<GattCharacteristic>();
+		GattCharacteristic wr = null;
 		Cavway.State failure = Cavway.State.Failed;
 		try
 		{
@@ -188,15 +178,39 @@ internal static class CavwayRadio
 			{
 				throw new InvalidOperationException();
 			}
-			GattDeviceServicesResult services = Wait(d.GetGattServicesForUuidAsync(ServiceId, BluetoothCacheMode.Uncached));
-			Check(services.Status);
-			if (services.Services.Count == 0)
+			// Przyrzad moze miec kilka uslug (BRIC: pomiary i sterowanie; SAP5 lub SAP6).
+			foreach (string serviceId in Cavway.Services())
+			{
+				GattDeviceServicesResult result = Wait(d.GetGattServicesForUuidAsync(new Guid(serviceId), BluetoothCacheMode.Uncached));
+				Check(result.Status);
+				if (result.Services.Count == 0)
+				{
+					continue;
+				}
+				GattDeviceService s = result.Services[0];
+				found.Add(s);
+				GattCharacteristicsResult chars = Wait(s.GetCharacteristicsAsync(BluetoothCacheMode.Uncached));
+				Check(chars.Status);
+				foreach (GattCharacteristic c in chars.Characteristics)
+				{
+					if (wr == null && Cavway.IsWriter(c.Uuid.ToString()))
+					{
+						wr = c;
+					}
+					else if ((c.CharacteristicProperties & (GattCharacteristicProperties.Notify | GattCharacteristicProperties.Indicate)) != 0)
+					{
+						notify.Add(c);
+					}
+				}
+				if (Cavway.model == Cavway.Model.Sap && notify.Count > 0)
+				{
+					break;
+				}
+			}
+			if (notify.Count == 0 || (wr == null && Cavway.model != Cavway.Model.Bric))
 			{
 				throw new InvalidOperationException();
 			}
-			s = services.Services[0];
-			GattCharacteristic wr = Characteristic(s, WriteId);
-			r = Characteristic(s, ReadId);
 			lock (sync)
 			{
 				if (id != session)
@@ -204,15 +218,19 @@ internal static class CavwayRadio
 					throw new OperationCanceledException();
 				}
 				device = d;
-				service = s;
-				reader = r;
+				services.AddRange(found);
+				readers.AddRange(notify);
 				writer = wr;
 				Cavway.sender = Write;
 			}
 			// Najpierw odbiornik, potem zgoda na wysylanie: przyrzad od razu oddaje zalegle pomiary.
-			r.ValueChanged += Received;
 			d.ConnectionStatusChanged += ConnectionChanged;
-			Check(Wait(r.WriteClientCharacteristicConfigurationDescriptorAsync(GattClientCharacteristicConfigurationDescriptorValue.Notify)));
+			foreach (GattCharacteristic r in notify)
+			{
+				r.ValueChanged += Received;
+				bool indicate = (r.CharacteristicProperties & GattCharacteristicProperties.Notify) == 0;
+				Check(Wait(r.WriteClientCharacteristicConfigurationDescriptorAsync(indicate ? GattClientCharacteristicConfigurationDescriptorValue.Indicate : GattClientCharacteristicConfigurationDescriptorValue.Notify)));
+			}
 			lock (sync)
 			{
 				if (id == session)
@@ -243,7 +261,10 @@ internal static class CavwayRadio
 		}
 		else if (current || device != d)
 		{
-			s?.Dispose();
+			foreach (GattDeviceService s in found)
+			{
+				s.Dispose();
+			}
 			d?.Dispose();
 		}
 		if (current)
@@ -283,7 +304,7 @@ internal static class CavwayRadio
 	{
 		byte[] data = new byte[args.CharacteristicValue.Length];
 		DataReader.FromBuffer(args.CharacteristicValue).ReadBytes(data);
-		Cavway.Receive(data);
+		Cavway.Receive(data, c.Uuid.ToString());
 	}
 
 	private static void Write(byte[] data)

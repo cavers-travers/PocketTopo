@@ -1,13 +1,16 @@
 using System;
 using Android.Content;
 using Android.Graphics;
+using Android.Text;
 using Android.Views;
+using Android.Views.InputMethods;
+using Android.Widget;
 
 namespace PocketTopo;
 
 /// <summary>
 /// Podgląd 3D: jeden palec obraca, dwa palce przybliżają, oddalają i przesuwają,
-/// podwójne dotknięcie przywraca widok całości.
+/// dotknięcie punktu pokazuje jego opis, podwójne dotknięcie przywraca widok całości.
 /// </summary>
 internal class ModelView : View
 {
@@ -30,6 +33,38 @@ internal class ModelView : View
 	/// <summary>Byly dwa palce: reszta gestu jednym palcem juz nie obraca.</summary>
 	private bool gesture;
 
+	/// <summary>Palec chwycil uchwyt kraty.</summary>
+	private bool dragHandle;
+
+	/// <summary>Przytrzymanie palca na punkcie: menu punktu.</summary>
+	internal Action<Station> LongPressed;
+
+	private readonly Android.OS.Handler handler = new Android.OS.Handler(Android.OS.Looper.MainLooper);
+
+	private Java.Lang.Runnable longPress;
+
+	/// <summary>Menu juz pokazano: puszczenie palca nie jest dotknieciem.</summary>
+	private bool longDone;
+
+	private void CancelLongPress()
+	{
+		if (longPress != null)
+		{
+			handler.RemoveCallbacks(longPress);
+			longPress = null;
+		}
+	}
+
+	/// <summary>Okienko z wysokoscia kraty, nad widokiem.</summary>
+	private LinearLayout box;
+
+	private TextView boxLabel;
+
+	private EditText boxText;
+
+	/// <summary>Tekst zmienia program, nie uzytkownik.</summary>
+	private bool updating;
+
 	internal ModelView(Context context, View3D model)
 		: base(context)
 	{
@@ -40,6 +75,76 @@ internal class ModelView : View
 		{
 			Invalidate();
 		};
+	}
+
+	/// <summary>Tworzy okienko wysokosci kraty w tym samym FrameLayout co widok.</summary>
+	internal void AttachHeightBox(FrameLayout parent)
+	{
+		float dp = Context.Resources.DisplayMetrics.Density;
+		box = new LinearLayout(Context);
+		box.Orientation = Orientation.Vertical;
+		box.SetBackgroundColor(new Color(255, 255, 225));
+		box.SetPadding((int)(8 * dp), (int)(4 * dp), (int)(8 * dp), (int)(4 * dp));
+		box.Elevation = 4 * dp;
+		boxLabel = new TextView(Context);
+		boxLabel.SetTextColor(Color.Black);
+		boxLabel.SetTextSize(Android.Util.ComplexUnitType.Sp, 13f);
+		box.AddView(boxLabel);
+		boxText = new EditText(Context);
+		boxText.InputType = InputTypes.ClassNumber | InputTypes.NumberFlagDecimal | InputTypes.NumberFlagSigned;
+		boxText.KeyListener = Android.Text.Method.DigitsKeyListener.GetInstance("0123456789.,-");
+		boxText.SetSingleLine(true);
+		boxText.ImeOptions = ImeAction.Done;
+		boxText.SetMinWidth((int)(110 * dp));
+		boxText.SetTextColor(Color.Black);
+		boxText.TextChanged += delegate
+		{
+			if (!updating)
+			{
+				boxText.SetTextColor(model.SetGridHeight(boxText.Text) ? Color.Black : Color.Red);
+			}
+		};
+		boxText.EditorAction += delegate(object sender, TextView.EditorActionEventArgs e)
+		{
+			e.Handled = true;
+			model.EndGridEdit();
+		};
+		box.AddView(boxText);
+		box.Visibility = ViewStates.Gone;
+		parent.AddView(box, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WrapContent, ViewGroup.LayoutParams.WrapContent, GravityFlags.Top | GravityFlags.Left));
+		model.GridBox = ShowHeightBox;
+	}
+
+	private void ShowHeightBox(bool show)
+	{
+		if (!show)
+		{
+			if (box.Visibility != ViewStates.Gone)
+			{
+				if (boxText.HasFocus)
+				{
+					((InputMethodManager)Context.GetSystemService(Context.InputMethodService)).HideSoftInputFromWindow(boxText.WindowToken, HideSoftInputFlags.None);
+					boxText.ClearFocus();
+				}
+				box.Visibility = ViewStates.Gone;
+			}
+			return;
+		}
+		boxLabel.Text = model.GridHeightLabel;
+		if (!boxText.HasFocus)
+		{
+			updating = true;
+			boxText.Text = model.GridHeightText();
+			boxText.SetTextColor(Color.Black);
+			updating = false;
+		}
+		FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams)box.LayoutParameters;
+		int w = Math.Max(box.Width, 1);
+		int h = Math.Max(box.Height, 1);
+		lp.LeftMargin = Math.Max(0, Math.Min((int)(model.gridBoxX * k), Width - w));
+		lp.TopMargin = Math.Max(0, Math.Min((int)(model.gridBoxY * k), Height - h));
+		box.LayoutParameters = lp;
+		box.Visibility = ViewStates.Visible;
 	}
 
 	protected override void OnSizeChanged(int w, int h, int oldw, int oldh)
@@ -85,16 +190,48 @@ internal class ModelView : View
 			lastY = e.GetY() / k;
 			path = 0f;
 			gesture = false;
+			dragHandle = model.GrabGrid(lastX, lastY);
+			longDone = false;
+			CancelLongPress();
+			if (!dragHandle)
+			{
+				float px = lastX;
+				float py = lastY;
+				longPress = new Java.Lang.Runnable(delegate
+				{
+					longPress = null;
+					if (gesture || path > 20f)
+					{
+						return;
+					}
+					Station s = model.StationAt(px, py);
+					if (s != null)
+					{
+						longDone = true;
+						PerformHapticFeedback(FeedbackConstants.LongPress);
+						LongPressed?.Invoke(s);
+					}
+				});
+				handler.PostDelayed(longPress, ViewConfiguration.LongPressTimeout + 100);
+			}
 			break;
 		case MotionEventActions.PointerDown:
+			CancelLongPress();
 			if (e.PointerCount == 2)
 			{
+				dragHandle = false;
 				gesture = true;
 				GetFingers(e, out lastX, out lastY, out lastDist);
 			}
 			break;
 		case MotionEventActions.Move:
-			if (gesture)
+			if (dragHandle)
+			{
+				float y = e.GetY() / k;
+				model.DragGrid(y - lastY);
+				lastY = y;
+			}
+			else if (gesture)
 			{
 				if (e.PointerCount == 2)
 				{
@@ -132,7 +269,19 @@ internal class ModelView : View
 			break;
 		case MotionEventActions.Up:
 			// Ruch krotszy niz 2 mm to dotkniecie.
-			if (gesture || path > 20f)
+			CancelLongPress();
+			if (longDone)
+			{
+				longDone = false;
+				lastTap = 0L;
+			}
+			else if (dragHandle)
+			{
+				// Okienko wysokosci zostaje, az do dotkniecia gdzie indziej.
+				dragHandle = false;
+				lastTap = 0L;
+			}
+			else if (gesture || path > 20f)
 			{
 				lastTap = 0L;
 			}
@@ -144,9 +293,11 @@ internal class ModelView : View
 			else
 			{
 				lastTap = e.EventTime;
+				model.Tap(lastX, lastY);
 			}
 			break;
 		case MotionEventActions.Cancel:
+			CancelLongPress();
 			lastTap = 0L;
 			break;
 		}

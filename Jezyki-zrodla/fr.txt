@@ -1,0 +1,508 @@
+1	Texte du croquis
+2	Un texte vide le supprime.
+3	Comme le téléphone
+4	Langue
+5	Aucune visée discordante.
+6	Toutes
+7	Station actuelle seulement
+8	Dernières
+9	Masquer
+10	Visées rayonnantes sur le croquis
+11	Noir
+12	Gris
+13	Marron
+14	Bleu
+15	Rouge
+16	Orange
+17	Vert
+18	Texte
+19	Trait
+20	Couleur…
+21	Couleur
+22	Modifier le texte…
+23	Simplifier (boucles et zigzags)
+24	Le trait est déjà simple.
+25	Déplacer tout le trait (glisser)
+26	Joindre à un autre trait (le toucher)
+27	Supprimer
+28	Désélectionner
+29	ph.
+30	Aucun repère. Ajoutez-les depuis le menu d'une station (appui long sur une station ou une ligne du tableau) ou depuis le menu du plan et de la coupe (« Repère et photos ici »).
+31	Repères et photos
+32	Station introuvable :
+33	Repère et photos…
+34	Montrer dans les données
+35	Montrer dans l'aperçu
+36	Montrer sur le plan
+37	Montrer sur la coupe
+38	Il n'y a aucune visée où placer un repère.
+39	Repère
+40	Modifier le repère et les photos…
+41	Supprimer le repère
+42	Supprimer le repère ? Les photos restent dans le dossier Pictures.
+43	Description
+44	Retirer la photo de la liste ? (le fichier reste dans Pictures)
+45	Retirer
+46	Prendre une photo
+47	Photo de la galerie
+48	Choisir une photo
+49	Station
+50	Annuler
+51	Enregistrez d'abord le fichier – les photos vont dans le dossier Pictures à côté.
+52	Appareil photo
+53	Impossible de démarrer l'appareil photo :
+54	Prenez la photo et revenez à PocketTopo.
+55	Impossible de démarrer l'appareil photo. Prenez la photo avec l'application photo et ajoutez-la avec « Photo de la galerie ».
+56	Impossible d'enregistrer la photo.
+57	Aucune nouvelle photo trouvée. Vous pouvez l'ajouter avec « Photo de la galerie ».
+58	Impossible de copier la photo.
+59	Fichier introuvable :
+60	Impossible de lire la photo.
+61	Fermer
+62	Système de coordonnées des points fixes
+63	L'export KML nécessite un point fixe avec des coordonnées.
+64	SVG : échelle 1:
+65	_coupe.svg
+66	Activez la localisation (GPS) du téléphone.
+67	Attente du GPS (de préférence à ciel ouvert)…
+68	Coordonnées GPS
+69	Enregistrer
+70	Précision insuffisante :
+71	Mesures :
+72	Dernière précision :
+73	Latitude :
+74	Longitude :
+75	Altitude :
+76	 m d'altitude
+77	 m au-dessus de l'ellipsoïde (à corriger à la main)
+78	Patientez – le résultat est moyenné.
+79	Enregistré dans
+80	Distance [cm]
+81	ou % de la longueur de visée (si plus)
+82	Direction [°]
+83	Par ex. à 2 m :
+84	 cm, à 50 m :
+85	Marquer en rouge les visées discordantes
+86	Les visées répétées ou inverses d'une même visée qui diffèrent davantage sont marquées en rouge. Les mêmes limites décident quelles visées forment une visée topographique.
+87	Concordance des visées
+88	Latitude [°, N positif]
+89	Longitude [°, E positif]
+90	Azimuts par rapport au nord du quadrillage (soustraire la convergence)
+91	Modèle IGRF-14 (1980–2029). Date :
+92	Entrez la position de la cavité (à quelques km près suffit).
+93	Le modèle couvre 1980–2029.
+94	Déclinaison :
+95	Convergence (
+96	À saisir :
+97	Calculer la déclinaison
+98	Utiliser
+99	Impossible de charger le dernier fichier :
+100	Impossible d'accéder au fichier :
+101	Le programme s'est planté la dernière fois. Faites une capture d'écran :
+102	Rien à annuler. Appuyez encore pour masquer l'application.
+103	Annuler
+104	Rétablir
+105	Déplacer
+106	Gomme
+107	Épingler un trait
+108	Modifier un trait
+109	De
+110	Vers
+111	Dist.
+112	Azim.
+113	Incl.
+114	Décl.
+115	Date
+116	Station
+117	Est
+118	Nord
+119	Altitude
+120	Ajouter une ligne
+121	Ajouter une station
+122	Données
+123	Réf.
+124	Aperçu
+125	Plan
+126	Coupe
+127	Visées\n3D
+128	Rayonn.\n3D
+129	Touchez un trait, puis une visée
+130	Touchez l'endroit du texte ou un texte existant
+131	Touchez un trait pour le choisir ; glissez pour le courber ; appui long – couleur, joindre
+132	(nouveau fichier)
+133	aucun instrument
+134	recherche du Cavway…
+135	connexion à
+136	Cavway introuvable
+137	déconnecté :
+138	échec de connexion :
+139	Cavway : Bluetooth désactivé
+140	accès refusé (appairage ?)
+141	Cavway non connecté
+142	 : non connecté
+143	Suivant
+144	Valeur invalide
+145	Date (AAAA.MM.JJ)
+146	Déclinaison
+147	Commentaire
+148	Prochain numéro de départ
+149	Choisir une date…
+150	Calculer la déclinaison…
+151	Explo actuelle (nouvelles visées)
+152	Explo à partir de cette ligne
+153	Explo de cette visée
+154	Date invalide
+155	Nombre invalide
+156	Enregistrer sous
+157	Ouvrir
+158	Nouveau dossier
+159	Impossible d'ouvrir le dossier
+160	Remonter
+161	Nom invalide
+162	Le fichier existe. Le remplacer ?
+163	Remplacer
+164	Ouvrir…
+165	Enregistrer sous…
+166	Nouveau fichier dans ce dossier
+167	Nouvelle cavité
+168	Exporter…
+169	Importer de VisualTopo…
+170	Explo actuelle…
+171	Repères et photos…
+172	Système de coordonnées…
+173	Instrument…
+174	Options…
+175	À propos
+176	Enregistrer les modifications ?
+177	Ne pas enregistrer
+178	nouveau
+179	Le fichier n'a pas été enregistré !
+180	Enregistré
+181	Impossible de lire le fichier :
+182	Export
+183	Texte (.txt)
+184	DXF : plan et coupe
+185	DXF : modèle 3D
+186	Dessin SVG : plan et coupe
+187	Image de cette vue (.png)
+188	export
+189	Enregistré :
+190	Échec de l'export :
+191	Inclure la déclinaison
+192	Noms des stations
+193	Grille
+194	Un calque par couleur
+195	Aussi les autres fichiers du dossier
+196	Échelle 1:
+197	_coupe.dxf
+198	Pour lire et écrire vos fichiers .top, le programme a besoin d'accéder aux fichiers. Sans cela, seul son propre dossier est utilisable.
+199	Autoriser
+200	Dossier propre
+201	Sans l'autorisation de localisation, le GPS ne peut pas être lu.
+202	Sans l'autorisation Bluetooth (« Appareils à proximité »), l'instrument ne peut pas être utilisé.
+203	Mémoire du téléphone
+204	Carte SD
+205	Téléchargements
+206	Documents
+207	Dernier
+208	Cette ligne appartient à un autre fichier (lecture seule)
+209	Distance
+210	Azimut
+211	Inclinaison
+212	Est [m]
+213	Nord [m]
+214	Altitude [m]
+215	S'applique à toute l'explo. Pour la modifier à partir de cette ligne seulement, faites un appui long sur la ligne.
+216	Commentaire…
+217	Inverser la direction ( <- )
+218	Transformer en visée ( -> )
+219	Renuméroter à partir d'ici
+220	Démarrer ici :
+221	Continuer ici :
+222	Terminer ici :
+223	Explo de cette visée…
+224	Explo à partir de cette ligne…
+225	Insérer une ligne au-dessus
+226	Supprimer la ligne
+227	Copier :
+228	Coller :
+229	Repère et photos de
+230	Avertissement suivant
+231	Démarrer ici
+232	Coordonnées GPS…
+233	Fermeture de boucles…
+234	Les données ne contiennent aucune boucle fermée.
+235	Fermeture de boucles
+236	Pivoter les visées (longueurs conservées)
+237	Choisir une visée perturbée…
+238	Méthode d'origine (modifie les longueurs)
+239	Réinitialiser
+240	Choisir une boucle (la pire d'abord)
+241	⚠ vérifier les noms !
+242	erreur
+243	 sur
+244	rotation de
+245	 – explique
+246	Visée perturbée (la plus suspecte d'abord)
+247	Attention : certaines boucles ont une erreur énorme. Vérifiez d'abord les noms des stations.
+248	Plus grande rotation :
+249	 de
+250	Plus grand changement de longueur :
+251	La rotation seule ne ferme pas toutes les boucles ; le reste sera réparti selon la méthode d'origine :
+252	Les valeurs du tableau ne changeront pas.
+253	Fermer les boucles
+254	Coupe
+255	Repère et photos ici…
+256	Visées rayonnantes…
+257	Section verticale
+258	Section
+259	Section horizontale
+260	Inverser la visée
+261	Inverser à partir d'ici
+262	Projetée (oui/non)
+263	Réépingler tout le croquis
+264	Touchez l'endroit de la section
+265	Trois visées égales forment une visée topo
+266	Visées inverses (vers l'arrière)
+267	Nouvelle explo chaque jour
+268	Montrer les autres fichiers sur le plan
+269	Grille sur les croquis
+270	Noms des stations dans l'aperçu
+271	Noms des stations sur les croquis
+272	Lignes épaisses
+273	Grades (400) au lieu de degrés
+274	Pieds au lieu de mètres
+275	Seul le stylet dessine (le doigt déplace)
+276	Zoom à deux doigts (sinon boutons + −)
+277	Options
+278	Concordance des visées…
+279	Instrument
+280	Choisir l'instrument…
+281	Connecter
+282	Déconnecter
+283	Désactiver la connexion automatique
+284	Activer la connexion automatique
+285	Allumer le laser
+286	Éteindre le laser
+287	Mesurer
+288	DistoX-BLE (expérimental)
+289	BRIC4 / BRIC5 (expérimental)
+290	SAP5 / SAP6 (expérimental)
+291	DistoX (l'appairer d'abord dans les réglages Bluetooth)…
+292	Aucun
+293	Choisir l'instrument
+294	Basé sur PocketTopo 1.372 de Beat Heeb.
+295	Rotation à deux doigts activée
+296	Rotation désactivée, nord en haut
+297	Les visées répétées ou inverses d'une même visée concordent si elles diffèrent au plus de :
+298	distance [cm] :
+299	ou % de la longueur (si plus) :
+300	direction [°] :
+301	, à 50 m :
+302	Les mêmes limites décident quelles visées sont regroupées en une visée topo.
+303	Distance : 0,5–100 cm, pourcentage : 0–10 %, direction : 0,2–20°.
+304	Système de coordonnées
+305	Les coordonnées du tableau des points fixes sont en :
+306	Latitude [°, N positif] :
+307	Longitude [°, E positif] :
+308	Date du levé :
+309	Azimuts par rapport au nord du quadrillage de la carte (soustraire la convergence)
+310	Entrez la position de la cavité (une précision de quelques km suffit).
+311	Déclinaison magnétique :
+312	Convergence du quadrillage (
+313	Modèle IGRF-14 ; les perturbations locales ne sont pas prises en compte.
+314	Repère de la station
+315	Photos (dans le dossier Pictures à côté du fichier) :
+316	Ajouter...
+317	Montrer
+318	Pictures
+319	Type
+320	Aucun repère. Ajoutez-les depuis le menu d'une station (clic droit dans l'aperçu ou dans le tableau) ou depuis le menu du plan et de la coupe (« Repère et photos ici »).
+321	Double clic : aller à la station dans le tableau.
+322	Boucles (la pire d'abord) :
+323	Ferme à
+324	Visées
+325	Longueur
+326	Erreur
+327	Erreur %
+328	Appréciation
+329	Pivoter les visées (surtout les azimuts, longueurs presque inchangées)
+330	Visée perturbée (celles cochées ci-dessous absorbent l'essentiel de l'erreur)
+331	Méthode d'origine de PocketTopo (modifie aussi les longueurs)
+332	Visée
+333	Rotation nécessaire
+334	Explique l'erreur
+335	Aussi les autres fichiers du dossier
+336	Fermer la fenêtre
+337	vérifier les noms des stations
+338	grande – quelque chose ne va pas
+339	normale
+340	Visées de la boucle choisie, la plus suspecte d'abord :
+341	suspecte
+342	Aucun azimut seul n'explique cette erreur. Vérifiez aussi les longueurs, les inclinaisons et les noms des stations.
+343	L'erreur sera répartie selon la longueur des visées.
+344	Cochez la visée qui a été perturbée.
+345	Attention : certaines boucles ont une erreur énorme. Vérifiez d'abord les noms des stations.
+346	Fermé. Les valeurs du tableau sont inchangées.
+347	Fermeture supprimée.
+348	Épingler un trait : toucher le trait, puis la visée
+349	Erreurs et méthode...
+350	Texte (vide pour le supprimer) :
+351	Dessin SVG (plan et coupe)...
+352	Concordance des visées...
+353	Langue du système
+354	La langue changera au prochain démarrage de PocketTopo.
+355	Système de coordonnées...
+356	Repères et photos...
+357	Repère et photos de la station...
+358	Repère et photos ici...
+359	Visées rayonnantes
+360	Station actuelle
+361	Texte : touchez un endroit ou un texte existant (touche T)
+362	Modifier un trait : toucher pour choisir, glisser pour courber ; clic droit – couleur, joindre (touche E)
+363	Gris
+364	Modifier le texte...
+365	Déplacer tout le trait
+366	Joindre à un autre trait
+367	Modifier le repère et les photos...
+368	Supprimer le repère
+369	 ? Les photos restent dans le dossier Pictures.
+370	Choisissez d'abord une station.
+371	Cette station appartient à un autre fichier.
+372	L'export KML nécessite un point fixe avec des coordonnées (tableau des points fixes).
+373	Échelle du dessin 1:
+374	Entrez un nombre, par ex. 500.
+375	Non exploré
+376	À vérifier
+377	Information
+378	Aucun repère
+379	photos :
+380	Touchez le second trait à joindre
+381	glisser pour déplacer
+382	Glissez pour déplacer tout le trait
+383	Points fixes
+384	Visées des autres fichiers
+385	Croquis du plan
+386	Repères
+387	Croquis
+388	Stations
+389	Légende
+390	coupe développée
+391	plan
+392	Calculer la déclinaison...
+393	Altitude de la grille
+394	Hauteur de la grille depuis le départ
+395	Etalonnage
+396	Automatique
+397	Lire
+398	Fichier Texte (.txt)|*.txt
+399	Mettre à jour
+400	Fichier d'étalonnage (.cal)|*.cal
+401	Démarrer
+402	Arrêter
+403	Extra
+404	Échec de connexion !
+405	Exporter...
+406	Ouvrir...
+407	Enregistrer...
+408	Initial
+409	Nouveau
+410	Mise à jour en cours
+411	Fichier d'étalonnage (.cal)|*.cal|Tous|*.*
+412	Menu
+413	Évaluer
+414	Étiquettes
+415	Dessin
+416	P
+417	Inclure :
+418	Échelle :
+419	Avec coordonnées
+420	C
+421	Sections
+422	Toutes les données
+423	Dessin (.dxf)|*.dxf
+424	Fait Coupe
+425	Visées
+426	Fait Plan
+427	Suffixe :
+428	Calques séparés :
+429	Toutes les couleurs
+430	Info
+431	Section |
+432	Section –
+433	Quitter
+434	Explo...
+435	Lignes épaisses
+436	Capture d'écran...
+437	Coller
+438	Renuméroter
+439	-> Données
+440	-> Coupe
+441	Etalonnage...
+442	-> Plan
+443	  Incl
+444	Visée ->
+445	Alti
+446	Fichier
+447	-> Aperçu
+448	Copier
+449	Texte...
+450	Depuis
+451	Montrer les ID
+452	Fermer actuel
+453	  Azi
+454	Erreur de lecture dans
+455	  Vers
+456	Supprimer la ligne
+457	Boucles
+458	Info...
+459	Fichier Topo (.top)|*.top
+460	Smart
+461	Connecter ici
+462	Démarrer ici
+463	Nouvelle ligne
+464	Montrer la Grille
+465	Tout montrer
+466	Enregistrer sous...
+467	Importer
+468	Autre...
+469	Enregistrer les Changements?
+470	pied
+471	Explo actuelle...
+472	Fermer aucune
+473	  Dist
+474	Tout Inverser
+475	Continuer ici
+476	Unités
+477	Barre de Menu
+478	Fichier Topo (.top)|*.top|Tous|*.*
+479	Fermer tous
+480	Inverser
+481	Nouvelle cavité
+482	Dessin...
+483	Inverse
+484	 Décl
+485	Déclinaison à partir d'ici...
+486	  Date
+487	Nouvelle sortie chaque jour
+488	recherche du Cavway...
+489	connexion à {0}...
+490	{0} déconnecté
+491	{0} : échec de connexion
+492	Bluetooth désactivé
+493	{0} : accès refusé (appairage ?)
+494	Bluetooth LE nécessite Windows 10
+495	Ajouter au fichier existant
+496	Numéro d'explo :
+497	Déclinaison automatique
+498	Inclure les lignes de section
+499	Numéro de code :
+500	Déclinaison manuelle
+501	Explo
+502	Date :
+503	Correction de décl. :
+504	Numéro suivant :
+505	Automatique
+506	Épingler les nouveaux traits à la visée
+507	Déverrouiller la visée
+508	Nouveaux traits épinglés à

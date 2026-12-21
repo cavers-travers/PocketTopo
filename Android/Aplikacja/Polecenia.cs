@@ -116,7 +116,9 @@ public partial class MainActivity
 			new Command(L.T("Wklej: ", "Paste: ") + main.clipboard, () => main.Change(main.database, row, col, main.clipboard), writable && main.clipboard != null),
 			new Command(L.T("Pokaż na mapie", "Show on map"), () => GoTo(shot, Map)),
 			new Command(L.T("Pokaż na planie", "Show on plan"), () => GoTo(shot, Plan), Config.paintAll || !shot.readOnly),
-			new Command(L.T("Pokaż na przekroju", "Show on side view"), () => GoTo(shot, Side), !shot.readOnly));
+			new Command(L.T("Pokaż na przekroju", "Show on side view"), () => GoTo(shot, Side), !shot.readOnly),
+			new Command(L.T("Znacznik i zdjęcia punktu ", "Marker and photos of ") + id + "…", () => EditNote(main.survey.SearchById(new ID(id))), id != "" && writable),
+			new Command(L.T("Następne ostrzeżenie", "Next warning"), () => NextWarning(row)));
 	}
 
 	private void RefsMenu(int row, int col)
@@ -140,7 +142,8 @@ public partial class MainActivity
 			new Command(L.T("Usuń wiersz", "Delete row"), () => main.survey.Delete(main.references, row), writable),
 			new Command(L.T("Pokaż na mapie", "Show on map"), () => GoTo(reference, Map), named),
 			new Command(L.T("Pokaż na planie", "Show on plan"), () => GoTo(reference, Plan), named),
-			new Command(L.T("Pokaż na przekroju", "Show on side view"), () => GoTo(reference, Side), named));
+			new Command(L.T("Pokaż na przekroju", "Show on side view"), () => GoTo(reference, Side), named),
+			new Command(L.T("Współrzędne z GPS…", "Coordinates from GPS…"), () => GpsReference(row), writable));
 	}
 
 	private void GoTo(Station station, int num)
@@ -181,6 +184,7 @@ public partial class MainActivity
 			new Command(L.T("Pokaż w danych", "Show in data"), () => GoToTable(s), s != null && s.idx >= 0),
 			new Command(L.T("Pokaż na planie", "Show on plan"), () => GoTo(s, Plan), s != null && (Config.paintAll || !s.readOnly)),
 			new Command(L.T("Pokaż na przekroju", "Show on side view"), () => GoTo(s, Side), s != null && !s.readOnly),
+			new Command(L.T("Znacznik i zdjęcia punktu…", "Marker and photos…"), () => EditNote(s), s != null && !s.readOnly),
 			new Command(L.T("Zamykanie pętli…", "Loop closure…"), LoopMenu),
 			new Command(L.T("Opcje…", "Options…"), Options));
 	}
@@ -272,7 +276,22 @@ public partial class MainActivity
 		Station s = side ? survey.DefiningStation(survey.NearestSide(wx, wy, map.Delta, null, main.sketchView.tapped)) : survey.Nearest(wx, wy, map.Delta, Config.paintAll, null, main.sketchView.tapped);
 		bool own = s != null && !s.readOnly;
 		bool shot = side && s != null && !(s is Reference);
+		if (main.sketchView.editTool && main.sketchView.ChosenNote != null)
+		{
+			NoteMenu(main.sketchView.ChosenNote);
+			return;
+		}
+		if (main.sketchView.editTool && main.sketchView.Chosen != null)
+		{
+			EditLineMenu();
+			return;
+		}
+		bool lockShown = main.sketchView.LockChoice(x, y, out Station lockLeg, out string lockText);
 		Menu(this, (s != null) ? s.num.ToString() : (side ? L.T("Przekrój", "Side view") : L.T("Plan", "Plan")),
+			new Command(L.T("Znacznik i zdjęcia punktu…", "Marker and photos…"), () => EditNote(s), own),
+			new Command(L.T("Znacznik i zdjęcia tutaj…", "Marker and photos here…"), () => EditPlacedNote(null, survey.notes.NewAt(map, side, x, y))),
+			new Command(lockText, () => main.sketchView.Lock(lockLeg), lockShown),
+			new Command(L.T("Domiary…", "Splays…"), SplayMenu),
 			new Command(side ? L.T("Przekrój poprzeczny pionowy", "Vertical cross section") : L.T("Przekrój poprzeczny", "Cross section"), () => Section(s, hor: false), own),
 			new Command(L.T("Przekrój poziomy", "Horizontal cross section"), () => Section(s, hor: true), own && side),
 			new Command(L.T("Odbij ciąg", "Flip shot"), delegate
@@ -321,12 +340,20 @@ public partial class MainActivity
 			(L.T("Numery punktów na szkicach", "Station IDs on sketches"), () => Config.showSketchId, v => Config.showSketchId = v),
 			(L.T("Grube linie", "Thick lines"), () => Config.thickLines, v => Config.thickLines = v),
 			(L.T("Grady (400) zamiast stopni", "Grads (400) instead of degrees"), () => Config.fullCircle == 400, v => Config.fullCircle = v ? 400 : 360),
-			(L.T("Stopy zamiast metrów", "Feet instead of meters"), () => !Config.metricUnits, v => Config.metricUnits = !v)
+			(L.T("Stopy zamiast metrów", "Feet instead of meters"), () => !Config.metricUnits, v => Config.metricUnits = !v),
+			(L.T("Szkic rysuje tylko rysik (palec przesuwa)", "Only the stylus draws (finger moves)"), () => Config.stylusOnly, v => Config.stylusOnly = v),
+			(L.T("Skala dwoma palcami (inaczej przyciski + −)", "Pinch to zoom (otherwise + − buttons)"), () => Config.pinchZoom, v => Config.pinchZoom = v)
 		};
 		new AlertDialog.Builder(this).SetTitle(L.T("Opcje", "Options")).SetMultiChoiceItems(list.Select(o => o.Text).ToArray(), list.Select(o => o.Get()).ToArray(), (object s, DialogMultiChoiceClickEventArgs e) =>
 		{
 			list[e.Which].Set(e.IsChecked);
 			RefreshAll();
+		}).SetNeutralButton(L.T("Zgodność pomiarów…", "Shot agreement…"), delegate
+		{
+			Tolerance();
+		}).SetNegativeButton(L.T("Język", "Language"), delegate
+		{
+			ChooseLanguage();
 		}).SetPositiveButton(L.T("Zamknij", "Close"), (EventHandler<DialogClickEventArgs>)null).Show();
 	}
 
@@ -353,6 +380,9 @@ public partial class MainActivity
 	{
 		List<Command> list = new List<Command>();
 		list.Add(new Command("Cavway X1", () => UseDevice(Cavway.PortName)));
+		list.Add(new Command(L.T("DistoX-BLE (eksperymentalnie)", "DistoX-BLE (experimental)"), () => UseDevice(Cavway.PortNames[1])));
+		list.Add(new Command(L.T("BRIC4 / BRIC5 (eksperymentalnie)", "BRIC4 / BRIC5 (experimental)"), () => UseDevice(Cavway.PortNames[2])));
+		list.Add(new Command(L.T("SAP5 / SAP6 (eksperymentalnie)", "SAP5 / SAP6 (experimental)"), () => UseDevice(Cavway.PortNames[3])));
 		List<string> paired = DistoLink.Paired();
 		foreach (string name in paired)
 		{
@@ -377,6 +407,6 @@ public partial class MainActivity
 
 	private void About()
 	{
-		Message(this, "PocketTopo\nAndroid " + PackageManager.GetPackageInfo(PackageName, (PackageInfoFlags)0).VersionName + "\n\n" + L.T("Na podstawie PocketTopo 1.372, autor: Beat Heeb.", "Based on PocketTopo 1.372 by Beat Heeb."));
+		Message(this, "PocketTopo " + PackageManager.GetPackageInfo(PackageName, (PackageInfoFlags)0).VersionName + "\nAndroid" + "\n\n" + L.T("Na podstawie PocketTopo 1.372, autor: Beat Heeb.", "Based on PocketTopo 1.372 by Beat Heeb."));
 	}
 }

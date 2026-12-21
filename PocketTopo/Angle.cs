@@ -143,9 +143,9 @@ public struct Angle
 		return (int)a1 + ((short)((int)a2 - (int)a1) >> 1);
 	}
 
-	private static bool NearTo(int diff, Angle az1, Angle az2, Angle incl1, Angle incl2)
+	private static bool NearTo(int dist, int diff, Angle az1, Angle az2, Angle incl1, Angle incl2)
 	{
-		if (Math.Abs(diff) > 50)
+		if (Math.Abs(diff) > Config.DistLimit(dist))
 		{
 			return false;
 		}
@@ -156,17 +156,17 @@ public struct Angle
 		x2 -= x4;
 		y2 -= y3;
 		x -= x3;
-		return x2 * x2 + y2 * y2 + x * x <= 900;
+		return x2 * x2 + y2 * y2 + x * x <= Config.AngleChord * Config.AngleChord;
 	}
 
 	internal static bool NearTo(Station a, Station b)
 	{
-		return NearTo(a.dist - b.dist, a.azimuth, b.azimuth, a.incl, b.incl);
+		return NearTo(Math.Max(a.dist, b.dist), a.dist - b.dist, a.azimuth, b.azimuth, a.incl, b.incl);
 	}
 
 	internal static bool RevNearTo(Station a, Station b)
 	{
-		return NearTo(a.dist - b.dist, a.azimuth, b.azimuth + 32768, a.incl, -b.incl);
+		return NearTo(Math.Max(a.dist, b.dist), a.dist - b.dist, a.azimuth, b.azimuth + 32768, a.incl, -b.incl);
 	}
 
 	public override string ToString()

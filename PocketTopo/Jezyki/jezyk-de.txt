@@ -1,0 +1,490 @@
+# PocketTopo: angielski tekst<TAB>tlumaczenie (de). Plik tworzony skryptem.
+Sketch text	Text in der Skizze
+Empty text removes it.	Leerer Text löscht ihn.
+Phone default	Wie im Telefon
+Language	Sprache
+No disagreeing shots.	Keine abweichenden Messungen.
+All	Alle
+Current station only	Nur aktueller Messpunkt
+Last 	Letzte 
+Hide	Ausblenden
+Splays on the sketch	Seitenschüsse in der Skizze
+Black	Schwarz
+Gray	Grau
+Brown	Braun
+Blue	Blau
+Red	Rot
+Green	Grün
+Line	Linie
+Colour…	Farbe…
+Colour	Farbe
+Change text…	Text ändern…
+Simplify (loops and wiggles)	Vereinfachen (Schleifen und Zacken)
+The line is already simple.	Die Linie ist schon einfach.
+Move the whole line (drag)	Ganze Linie verschieben (ziehen)
+Join with another line (tap it)	Mit anderer Linie verbinden (antippen)
+Delete	Löschen
+Deselect	Auswahl aufheben
+ph.	Fot.
+No markers. Add them from the station menu (long-press a station or a table row) or from the plan and side view menu ("Marker and photos here").	Keine Markierungen. Sie werden im Menü eines Messpunkts (lange auf Punkt oder Tabellenzeile drücken) oder im Menü von Grundriss und Seitenriss („Markierung und Fotos hier“) hinzugefügt.
+Markers and photos	Markierungen und Fotos
+Station not found: 	Messpunkt nicht gefunden: 
+Marker and photos…	Markierung und Fotos…
+Show in data	In den Daten zeigen
+Show on map	In der Übersicht zeigen
+Show on plan	Im Grundriss zeigen
+Show on side view	Im Seitenriss zeigen
+There are no survey legs to put a marker on.	Es gibt keine Messstrecken für eine Markierung.
+Marker 	Markierung 
+Edit marker and photos…	Markierung und Fotos bearbeiten…
+Delete marker	Markierung löschen
+Delete the marker? Photos stay in the Pictures folder.	Markierung löschen? Die Fotos bleiben im Ordner Pictures.
+Description	Beschreibung
+Remove the photo from the list? (the file stays in Pictures)	Foto aus der Liste entfernen? (die Datei bleibt in Pictures)
+Remove	Entfernen
+Take a photo	Foto aufnehmen
+Photo from gallery	Foto aus der Galerie
+Choose a photo	Foto wählen
+Station 	Messpunkt 
+Cancel	Abbrechen
+Save the file first - photos go to the Pictures folder next to it.	Zuerst die Datei speichern – die Fotos kommen in den Ordner Pictures daneben.
+Camera	Kamera
+Cannot start the camera:\n	Kamera kann nicht gestartet werden:\n
+Take the photo and return to PocketTopo.	Foto aufnehmen und zu PocketTopo zurückkehren.
+Cannot start the camera. Take the photo with the camera app and add it with "Photo from gallery".\n	Kamera kann nicht gestartet werden. Foto mit der Kamera-App aufnehmen und mit „Foto aus der Galerie“ hinzufügen.\n
+Could not save the photo.	Foto konnte nicht gespeichert werden.
+No new photo found. You can add it with "Photo from gallery".	Kein neues Foto gefunden. Es kann mit „Foto aus der Galerie“ hinzugefügt werden.
+Could not copy the photo.	Foto konnte nicht kopiert werden.
+File not found: 	Datei nicht gefunden: 
+Cannot read the photo.	Foto kann nicht gelesen werden.
+Close	Schliessen
+Coordinate system of fixed points	Koordinatensystem der Festpunkte
+KML export needs a fixed point with coordinates.	Für den KML-Export ist ein Festpunkt mit Koordinaten nötig.
+SVG: scale 1:	SVG: Massstab 1:
+_side.svg	_seitenriss.svg
+Turn on location (GPS) in the phone.	Standort (GPS) im Telefon einschalten.
+Waiting for GPS (best under open sky)…	Warte auf GPS (am besten unter freiem Himmel)…
+Coordinates from GPS	Koordinaten vom GPS
+Save	Speichern
+Accuracy too low: 	Genauigkeit zu gering: 
+Fixes: 	Messungen: 
+Last accuracy: 	Letzte Genauigkeit: 
+Latitude: 	Breite: 
+Longitude: 	Länge: 
+Altitude: 	Höhe: 
+ m a.s.l.	 m ü. M.
+ m above ellipsoid (correct by hand)	 m über Ellipsoid (von Hand korrigieren)
+Wait a while - the result is averaged.	Bitte warten – das Ergebnis wird gemittelt.
+Saved in 	Gespeichert in 
+Distance [cm]	Distanz [cm]
+or % of shot length (if more)	oder % der Messlänge (falls grösser)
+Direction [°]	Richtung [°]
+E.g. at 2 m: 	Z. B. bei 2 m: 
+ cm, at 50 m: 	 cm, bei 50 m: 
+Mark disagreeing shots red	Abweichende Messungen rot markieren
+Repeated or backsight shots of one leg that differ more are marked red. The same limits decide which shots form a leg.	Wiederholte oder Rückmessungen einer Messstrecke, die stärker abweichen, werden rot markiert. Dieselben Grenzen bestimmen, welche Messungen eine Messstrecke bilden.
+Shot agreement	Übereinstimmung der Messungen
+Latitude [°, N positive]	Breite [°, Nord positiv]
+Longitude [°, E positive]	Länge [°, Ost positiv]
+Azimuths to grid north (subtract convergence)	Azimute auf Gitter-Nord (Meridiankonvergenz abziehen)
+IGRF-14 model (1980–2029). Date: 	Modell IGRF-14 (1980–2029). Datum: 
+Enter the cave location (a few km is enough).	Lage der Höhle eingeben (auf einige km genau genügt).
+The model covers 1980–2029.	Das Modell gilt für 1980–2029.
+Declination: 	Deklination: 
+Convergence (	Meridiankonvergenz (
+To enter: 	Einzutragen: 
+Compute declination	Deklination berechnen
+Use	Übernehmen
+Cannot load the last file: 	Letzte Datei kann nicht geladen werden: 
+Cannot access the file: 	Kein Zugriff auf die Datei: 
+The program crashed last time. Please take a screenshot:\n\n	Das Programm ist beim letzten Mal abgestürzt. Bitte einen Screenshot machen:\n\n
+Nothing to undo. Press again to hide the app.	Nichts rückgängig zu machen. Nochmals drücken, um die App auszublenden.
+Undo	Rückgängig
+Redo	Wiederholen
+Move	Verschieben
+Eraser	Radierer
+Pin a line	Linie anheften
+Edit a line	Linie bearbeiten
+From	Von
+To	Nach
+Dist	Dist.
+Incl.	Neig.
+Decl.	Dekl.
+Date	Datum
+Station	Messpunkt
+East	Ost
+North	Nord
+Altitude	Höhe
+Add row	Zeile hinzufügen
+Add station	Messpunkt hinzufügen
+Data	Daten
+Refs	Festp.
+Map	Übersicht
+Plan	Grundriss
+Side	Seitenriss
+Legs\n3D	Messstr.\n3D
+Splays\n3D	Seitensch.\n3D
+Tap a line, then a survey leg	Linie antippen, dann eine Messstrecke
+Tap where the text goes or an existing text	Ort für den Text oder einen vorhandenen Text antippen
+Tap a line to select it; drag it to bend; long-press - colour, join	Linie antippen zum Auswählen; ziehen zum Biegen; lange drücken – Farbe, verbinden
+(new file)	(neue Datei)
+no instrument	kein Messgerät
+searching for Cavway…	suche Cavway…
+connecting to 	verbinde mit 
+Cavway not found	Cavway nicht gefunden
+disconnected: 	getrennt: 
+connection failed: 	Verbindung fehlgeschlagen: 
+Cavway: Bluetooth is off	Cavway: Bluetooth ist aus
+access denied (pairing?)	Zugriff verweigert (Kopplung?)
+Cavway not connected	Cavway nicht verbunden
+: not connected	: nicht verbunden
+Next	Weiter
+Invalid value	Ungültiger Wert
+Date (YYYY.MM.DD)	Datum (JJJJ.MM.TT)
+Declination	Deklination
+Comment	Kommentar
+Next start ID	Nächste Startnummer
+Pick a date…	Datum wählen…
+Compute declination…	Deklination berechnen…
+Current trip (new shots)	Aktuelle Tour (neue Messungen)
+Trip from this row down	Tour ab dieser Zeile abwärts
+Trip of this shot	Tour dieser Messung
+Invalid date	Ungültiges Datum
+Invalid number	Ungültige Zahl
+Save as	Speichern unter
+Open	Öffnen
+New folder	Neuer Ordner
+Cannot open the folder	Ordner kann nicht geöffnet werden
+Up	Nach oben
+Invalid name	Ungültiger Name
+The file exists. Replace it?	Die Datei existiert. Ersetzen?
+Replace	Ersetzen
+Open…	Öffnen…
+Save as…	Speichern unter…
+New file in this folder	Neue Datei in diesem Ordner
+New cave	Neue Höhle
+Export…	Exportieren…
+Import from VisualTopo…	Aus VisualTopo importieren…
+Current trip…	Aktuelle Tour…
+Markers and photos…	Markierungen und Fotos…
+Coordinate system…	Koordinatensystem…
+Instrument…	Messgerät…
+Options…	Optionen…
+About	Über
+Save changes?	Änderungen speichern?
+Don't save	Nicht speichern
+new	neu
+The file was not saved!\n	Die Datei wurde nicht gespeichert!\n
+Saved	Gespeichert
+Cannot read the file:\n	Datei kann nicht gelesen werden:\n
+DXF: plan and side view	DXF: Grundriss und Seitenriss
+DXF: 3D model	DXF: 3D-Modell
+SVG drawing: plan and side view	SVG-Zeichnung: Grundriss und Seitenriss
+Image of this view (.png)	Bild dieser Ansicht (.png)
+export	Export
+Saved: 	Gespeichert: 
+Export failed:\n	Export fehlgeschlagen:\n
+Include declination	Deklination berücksichtigen
+Station labels	Messpunktnummern
+Grid	Raster
+One layer per color	Eine Ebene pro Farbe
+Also other files of the folder	Auch andere Dateien des Ordners
+Scale 1:	Massstab 1:
+_side.dxf	_seitenriss.dxf
+To read and write your .top files the program needs access to files. Without it only its own folder can be used.	Zum Lesen und Schreiben der .top-Dateien braucht das Programm Zugriff auf Dateien. Ohne ihn kann nur sein eigener Ordner verwendet werden.
+Allow	Erlauben
+Own folder	Eigener Ordner
+Without the location permission the GPS cannot be read.	Ohne Standortberechtigung kann das GPS nicht gelesen werden.
+Without the Bluetooth ("Nearby devices") permission the instrument cannot be used.	Ohne die Bluetooth-Berechtigung („Geräte in der Nähe“) kann das Messgerät nicht verwendet werden.
+Phone storage	Telefonspeicher
+SD card	SD-Karte
+Documents	Dokumente
+Last	Zuletzt
+This row belongs to another file (read only)	Diese Zeile gehört zu einer anderen Datei (nur lesen)
+Distance	Distanz
+Azimuth	Azimut
+Inclination	Neigung
+East [m]	Ost [m]
+North [m]	Nord [m]
+Altitude [m]	Höhe [m]
+Applies to the whole trip. To change it only from this row down, long-press the row.	Gilt für die ganze Tour. Um sie nur ab dieser Zeile zu ändern, lange auf die Zeile drücken.
+Comment…	Kommentar…
+Turn direction ( <- )	Richtung umkehren ( <- )
+Turn to leg ( -> )	Zur Messstrecke machen ( -> )
+Renumber from here	Ab hier umnummerieren
+Start here: 	Hier beginnen: 
+Continue here: 	Hier fortsetzen: 
+End here: 	Hier beenden: 
+Trip of this shot…	Tour dieser Messung…
+Trip from this row down…	Tour ab dieser Zeile abwärts…
+Insert row above	Zeile darüber einfügen
+Delete row	Zeile löschen
+Copy: 	Kopieren: 
+Paste: 	Einfügen: 
+Marker and photos of 	Markierung und Fotos von 
+Next warning	Nächste Warnung
+Start here	Hier beginnen
+Coordinates from GPS…	Koordinaten vom GPS…
+Loop closure…	Schleifenschluss…
+There are no closed loops in the data.	Die Daten enthalten keine geschlossenen Schleifen.
+Loop closure	Schleifenschluss
+Twist the legs (keep lengths)	Messstrecken drehen (Längen bleiben)
+Choose a disturbed leg…	Gestörte Messstrecke wählen…
+Original method (changes lengths)	Ursprüngliche Methode (ändert Längen)
+Reset	Zurücksetzen
+Choose a loop (worst first)	Schleife wählen (schlechteste zuerst)
+⚠ check IDs! 	⚠ Nummern prüfen! 
+error 	Fehler 
+twist by 	Drehung um 
+ – explains 	 – erklärt 
+Disturbed leg (most suspicious first)	Gestörte Messstrecke (verdächtigste zuerst)
+Warning: some loops have a huge error. Check the station IDs there first.\n\n	Achtung: Einige Schleifen haben einen sehr grossen Fehler. Dort zuerst die Messpunktnummern prüfen.\n\n
+Largest twist: 	Grösste Drehung: 
+ by 	 um 
+Largest length change: 	Grösste Längenänderung: 
+Twisting alone does not close all loops; the rest will be distributed the original way: 	Drehen allein schliesst nicht alle Schleifen; der Rest wird nach der ursprünglichen Methode verteilt: 
+The table values will not change.	Die Werte in der Tabelle ändern sich nicht.
+Close loops	Schleifen schliessen
+Side view	Seitenriss
+Marker and photos here…	Markierung und Fotos hier…
+Splays…	Seitenschüsse…
+Vertical cross section	Vertikaler Querschnitt
+Cross section	Querschnitt
+Horizontal cross section	Horizontaler Querschnitt
+Flip shot	Messung spiegeln
+Flip from here on	Ab hier spiegeln
+Projected (on/off)	Projiziert (ein/aus)
+Re-pin the whole sketch	Ganze Skizze neu anheften
+Tap where the cross section should be	Ort des Querschnitts antippen
+Three equal shots make a leg	Drei gleiche Messungen ergeben eine Messstrecke
+Reverse (backward) shots	Rückwärtsmessungen
+New trip on a new day	Neue Tour an neuem Tag
+Show other files on the plan	Andere Dateien im Grundriss zeigen
+Grid on sketches	Raster in Skizzen
+Station IDs on the map	Messpunktnummern in der Übersicht
+Station IDs on sketches	Messpunktnummern in Skizzen
+Thick lines	Dicke Linien
+Grads (400) instead of degrees	Gon (400) statt Grad
+Feet instead of meters	Fuss statt Meter
+Only the stylus draws (finger moves)	Nur der Stift zeichnet (Finger verschiebt)
+Pinch to zoom (otherwise + − buttons)	Zoomen mit zwei Fingern (sonst Tasten + −)
+Options	Optionen
+Shot agreement…	Übereinstimmung der Messungen…
+Instrument	Messgerät
+Choose instrument…	Messgerät wählen…
+Connect	Verbinden
+Disconnect	Trennen
+Turn auto-connect off	Automatisch verbinden aus
+Turn auto-connect on	Automatisch verbinden ein
+Laser on	Laser ein
+Laser off	Laser aus
+Measure	Messen
+DistoX-BLE (experimental)	DistoX-BLE (experimentell)
+BRIC4 / BRIC5 (experimental)	BRIC4 / BRIC5 (experimentell)
+SAP5 / SAP6 (experimental)	SAP5 / SAP6 (experimentell)
+DistoX (pair it in Bluetooth settings first)…	DistoX (zuerst in den Bluetooth-Einstellungen koppeln)…
+None	Kein
+Choose instrument	Messgerät wählen
+Based on PocketTopo 1.372 by Beat Heeb.	Auf Basis von PocketTopo 1.372 von Beat Heeb.
+Two-finger rotation on	Drehen mit zwei Fingern ein
+Rotation off, north up	Drehen aus, Norden oben
+Repeated or backsight shots of one leg agree when they differ by at most:	Wiederholte oder Rückmessungen einer Messstrecke stimmen überein, wenn sie höchstens so abweichen:
+distance [cm]:	Distanz [cm]:
+or % of length (if more):	oder % der Länge (falls grösser):
+direction [°]:	Richtung [°]:
+, at 50 m: 	, bei 50 m: 
+The same limits decide which shots are joined into a leg.	Dieselben Grenzen bestimmen, welche Messungen zu einer Messstrecke zusammengefasst werden.
+Distance: 0.5–100 cm, percent: 0–10%, direction: 0.2–20°.	Distanz: 0,5–100 cm, Prozent: 0–10 %, Richtung: 0,2–20°.
+Coordinate system	Koordinatensystem
+Coordinates in the fixed point table are in:	Die Koordinaten in der Festpunkttabelle sind in:
+Latitude [°, N positive]:	Breite [°, Nord positiv]:
+Longitude [°, E positive]:	Länge [°, Ost positiv]:
+Survey date:	Datum der Vermessung:
+Azimuths to map grid north (subtract convergence)	Azimute auf Gitter-Nord der Karte (Meridiankonvergenz abziehen)
+Enter the cave location (a few km accuracy is enough).	Lage der Höhle eingeben (auf einige km genau genügt).
+Magnetic declination: 	Magnetische Deklination: 
+Grid convergence (	Meridiankonvergenz (
+IGRF-14 model; local disturbances are not included.	Modell IGRF-14; lokale Störungen sind nicht berücksichtigt.
+Marker of station 	Markierung des Messpunkts 
+Photos (in the Pictures folder next to the file):	Fotos (im Ordner Pictures neben der Datei):
+Add...	Hinzufügen...
+Show	Zeigen
+Kind	Art
+No markers. Add them from the station menu (right click on the map or in the table) or from the plan and side view menu ("Marker and photos here").	Keine Markierungen. Sie werden im Menü eines Messpunkts (Rechtsklick in der Übersicht oder in der Tabelle) oder im Menü von Grundriss und Seitenriss („Markierung und Fotos hier“) hinzugefügt.
+Double click: go to the station in the table.	Doppelklick: zum Messpunkt in der Tabelle.
+Loops (worst first):	Schleifen (schlechteste zuerst):
+Closes at	Schliesst bei
+Legs	Messstrecken
+Length	Länge
+Error	Fehler
+Error %	Fehler %
+Rating	Bewertung
+Twist the legs (mostly azimuths, hardly any length change)	Messstrecken drehen (meist Azimute, kaum Längenänderung)
+Disturbed leg (those ticked below take most of the error)	Gestörte Messstrecke (die unten angekreuzten nehmen den grössten Teil des Fehlers auf)
+Original PocketTopo method (changes lengths too)	Ursprüngliche PocketTopo-Methode (ändert auch Längen)
+Leg	Messstrecke
+Twist needed	Nötige Drehung
+Explains the error	Erklärt den Fehler
+Other files of the folder, too	Auch andere Dateien des Ordners
+Close window	Fenster schliessen
+check the station IDs	Messpunktnummern prüfen
+large - something is wrong	gross – etwas stimmt nicht
+Legs of the selected loop, most suspicious first:	Messstrecken der gewählten Schleife, verdächtigste zuerst:
+suspect	verdächtig
+No single azimuth explains this error. Check lengths, inclinations and station IDs, too.	Kein einzelner Azimut erklärt diesen Fehler. Auch Längen, Neigungen und Messpunktnummern prüfen.
+The error will be distributed by leg length.	Der Fehler wird nach der Länge der Messstrecken verteilt.
+Tick the leg that was disturbed.	Die gestörte Messstrecke ankreuzen.
+Warning: some loops have a huge error. Check the station IDs there first.\n	Achtung: Einige Schleifen haben einen sehr grossen Fehler. Dort zuerst die Messpunktnummern prüfen.\n
+Closed. The table values are unchanged.	Geschlossen. Die Werte in der Tabelle sind unverändert.
+Closure removed.	Schleifenschluss entfernt.
+Pin a line: tap it, then tap a survey leg	Linie anheften: Linie antippen, dann die Messstrecke
+Errors and Method...	Fehler und Methode...
+Text (empty removes it):	Text (leer löscht ihn):
+SVG drawing (plan and section)...	SVG-Zeichnung (Grundriss und Seitenriss)...
+Shot agreement...	Übereinstimmung der Messungen...
+System default	Systemsprache
+The language will change after restarting PocketTopo.	Die Sprache ändert sich nach einem Neustart von PocketTopo.
+Coordinate system...	Koordinatensystem...
+Markers and photos...	Markierungen und Fotos...
+Station marker and photos...	Markierung und Fotos des Messpunkts...
+Marker and photos here...	Markierung und Fotos hier...
+Splays	Seitenschüsse
+Current station	Aktueller Messpunkt
+Text: tap a place or an existing text (key T)	Text: Ort oder vorhandenen Text antippen (Taste T)
+Edit line: tap to select, drag to bend; right click - colour, join (key E)	Linie bearbeiten: antippen zum Auswählen, ziehen zum Biegen; Rechtsklick – Farbe, verbinden (Taste E)
+Grey	Grau
+Change text...	Text ändern...
+Move the whole line	Ganze Linie verschieben
+Join with another line	Mit anderer Linie verbinden
+Edit marker and photos...	Markierung und Fotos bearbeiten...
+Delete marker 	Markierung löschen 
+? Photos stay in the Pictures folder.	? Die Fotos bleiben im Ordner Pictures.
+Select a station first.	Zuerst einen Messpunkt wählen.
+This station belongs to another file.	Dieser Messpunkt gehört zu einer anderen Datei.
+KML export needs a fixed point with coordinates (fixed point table).	Für den KML-Export ist ein Festpunkt mit Koordinaten nötig (Festpunkttabelle).
+Drawing scale 1:	Zeichnungsmassstab 1:
+Enter a number, e.g. 500.	Eine Zahl eingeben, z. B. 500.
+Unexplored	Unerforscht
+To check	Zu prüfen
+No marker	Keine Markierung
+photos: 	Fotos: 
+Tap the second line to join	Zweite Linie zum Verbinden antippen
+drag to move	ziehen zum Verschieben
+Drag to move the whole line	Ziehen, um die ganze Linie zu verschieben
+Fixed points	Festpunkte
+Legs of other files	Messstrecken anderer Dateien
+Plan sketch	Grundriss-Skizze
+Markers	Markierungen
+Sketch	Skizze
+Stations	Messpunkte
+Legend	Legende
+extended section	Seitenriss (abgewickelt)
+plan	Grundriss
+Compute declination...	Deklination berechnen...
+Grid altitude	Höhe des Rasters
+Grid height from start	Höhe des Rasters ab Startpunkt
+Calibration	Eichen
+Auto	Automatisch
+Read	Lesen
+Text File (.txt)|*.txt	Text (.txt)|*.txt
+Update	Aktualisieren
+Calib File (.cal)|*.cal	Eichdatei (.cal)|*.cal
+Stop	Stopp
+Connection Failed!	Verbindung fehlgeschlagen!
+Export...	Exportieren...
+Open...	Öffnen...
+Save...	Speichern...
+Initial	Anfangswerte
+New	Neu
+Update in Progress	Aktualisierung läuft
+Calib File (.cal)|*.cal|All Files|*.*	Eichdatei (.cal)|*.cal|Alle|*.*
+Menu	Menü
+Evaluate	Auswerten
+Labels	Beschriftung
+Graphics	Grafik
+P	G
+Include:	Inklusive:
+Scale:	Massstab:
+Use Grid	Mit Koordinaten
+Xsections	Querschnitte
+All Data	Alle Daten
+Drawing File (.dxf)|*.dxf	Grafik (.dxf)|*.dxf
+Write Side	Seitenriss
+Shots	Messstrecken
+Write Plan	Grundriss
+Suffix:	Endung:
+Separate Layers:	Separate Ebenen:
+All Colors	Alle Farben
+XSection |	Querschnitt |
+XSection –	Querschnitt –
+Exit	Verlassen
+Trip...	Tour...
+Thick Lines	Dicke Linien
+Screenshot...	Bildschirmkopie...
+Paste	Einfügen
+Renumber	Umnummerieren
+-> Data	-> Daten
+-> Side View	-> Seitenriss
+Calibration...	Eichen...
+-> Outline	-> Grundriss
+  Incl	  Neig.
+Shot ->	Messstrecke ->
+Alt	Höhe
+File	Datei
+-> Map	-> Plan
+Copy	Kopieren
+  From	  Von
+Show IDs	IDs Zeigen
+Close Actual	Aktuelle Schl.
+File Read Error in 	Lesefehler in 
+    To	    Nach
+Delete Row	Zeile Löschen
+Loops	Schleifen
+Topo File (.top)|*.top	Topo (.top)|*.top
+Connect Here	Hier Verbinden
+Start Here	Hier Starten
+New Row	Neue Zeile
+Show Grid	Raster Ein
+Show All	Alles Zeigen
+Save As...	Speichern Unter...
+Import	Importieren
+Other...	Anderer...
+Save Changes?	Änderungen Speichern?
+feet	Fuss
+Actual Trip...	Akt. Tour...
+Close None	Nicht Schliessen
+Flip All	Alle Spiegeln
+Continue Here	Hier Fortsetzen
+Units	Einheiten
+Title Bar	Titelbalken
+Topo File (.top)|*.top|All Files|*.*	Topo (.top)|*.top|Alle|*.*
+Close All	Alle Schliessen
+Flip	Spiegeln
+New Cave	Neue Höhle
+Graphics...	Grafik...
+Reverse	Rückwärts
+ Decl	 Dekl.
+Declination from here...	Deklination ab hier...
+  Date	  Datum
+New trip on new day	Neue Tour an neuem Tag
+searching for Cavway...	suche Cavway...
+connecting to {0}...	verbinde mit {0}...
+{0} disconnected	{0} getrennt
+{0}: connection failed	{0}: Verbindung fehlgeschlagen
+Bluetooth is off	Bluetooth ist aus
+{0}: access denied (pairing?)	{0}: Zugriff verweigert (Kopplung?)
+Bluetooth LE needs Windows 10	Bluetooth LE braucht Windows 10
+Add to Existing File	Zu bestehender Datei hinzufügen
+Trip Number:	Tour-Nummer:
+Auto Declination	Automatische Deklination
+Include Xsection Lines	Querschnittslinien einschliessen
+Code Number:	Code-Nummer:
+Manual Declination	Manuelle Deklination
+Trip	Tour
+Date:	Datum:
+Decl Correction:	Dekl. Korrektur:
+Next ID:	Nächste Nummer:
+Automatic	Automatisch
+Pin new lines to leg 	Neue Linien an Messstrecke anheften 
+Unlock leg 	Messstrecke entsperren 
+New lines pinned to 	Neue Linien angeheftet an 

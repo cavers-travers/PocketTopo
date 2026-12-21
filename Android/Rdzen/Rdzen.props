@@ -9,8 +9,10 @@
     <NoWarn>$(NoWarn);SYSLIB0006;CA1416;CS0649;CS0169;CS0414;CS0067;CS8632</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <Wspolne Include="Angle;Cavway;Config;DataSet;Delete;Drawing;DXFWriter;Element;Exporter;Extension;FileReader;FileWriter;Grid;ID;Importer;Link;Location;Loop;LoopSolver;Mapping;MapView;Matrix;MetricGrid;MetricLocation;NoDeclination;Polygon;Power;Projection;Reference;Repin;SketchFrame;SketchView;Station;Survey;Therion;ThreeD;Trip;Undo;Undoable;Vector;View3D;VisualTopoExp;VisualTopoImp;XSection" />
+    <Wspolne Include="Angle;Cavway;Change;Checks;Config;Crs;DataSet;Delete;Drawing;DXFWriter;Element;Exporter;Extension;FileReader;FileWriter;Geomag;Grid;ID;Importer;Lang;Link;Location;Loop;LoopSolver;Mapping;MapView;Matrix;MetricGrid;MetricLocation;NoDeclination;Notes;Polygon;Power;Projection;Reference;Repin;SketchFrame;SketchView;Station;Step;Strokes;Survey;SurveyExport;SvgWriter;TextLabel;Therion;ThreeD;Trip;Undo;Undoable;Vector;View3D;VisualTopoExp;VisualTopoImp;XSection" />
     <Compile Include="@(Wspolne->'$(MSBuildThisFileDirectory)..\..\PocketTopo\%(Identity).cs')" Link="Wspolne\%(Identity).cs" />
     <Compile Include="$(MSBuildThisFileDirectory)*.cs" Link="Rdzen\%(Filename).cs" />
+    <!-- Slowniki jezykow (PocketTopo/Lang.cs). -->
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\..\PocketTopo\Jezyki\jezyk-*.txt" LogicalName="Jezyk.$([System.String]::Copy('%(Filename)').Substring(6)).txt" WithCulture="false" Link="Jezyki\%(Filename).txt" />
   </ItemGroup>
 </Project>

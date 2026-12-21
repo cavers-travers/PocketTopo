@@ -292,6 +292,11 @@ internal class Trip
 		w.WriteLine();
 	}
 
+	/// <summary>Numery tur aktualnego pliku (bez tur z innych plikow folderu).</summary>
+	internal static int First => boundary;
+
+	internal static int Count => list.Count;
+
 	internal static int AddTrip(Trip t)
 	{
 		return list.Add(t);

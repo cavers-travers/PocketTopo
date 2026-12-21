@@ -1,0 +1,508 @@
+1	Text in der Skizze
+2	Leerer Text löscht ihn.
+3	Wie im Telefon
+4	Sprache
+5	Keine abweichenden Messungen.
+6	Alle
+7	Nur aktueller Messpunkt
+8	Letzte
+9	Ausblenden
+10	Seitenschüsse in der Skizze
+11	Schwarz
+12	Grau
+13	Braun
+14	Blau
+15	Rot
+16	Orange
+17	Grün
+18	Text
+19	Linie
+20	Farbe…
+21	Farbe
+22	Text ändern…
+23	Vereinfachen (Schleifen und Zacken)
+24	Die Linie ist schon einfach.
+25	Ganze Linie verschieben (ziehen)
+26	Mit anderer Linie verbinden (antippen)
+27	Löschen
+28	Auswahl aufheben
+29	Fot.
+30	Keine Markierungen. Sie werden im Menü eines Messpunkts (lange auf Punkt oder Tabellenzeile drücken) oder im Menü von Grundriss und Seitenriss („Markierung und Fotos hier“) hinzugefügt.
+31	Markierungen und Fotos
+32	Messpunkt nicht gefunden:
+33	Markierung und Fotos…
+34	In den Daten zeigen
+35	In der Übersicht zeigen
+36	Im Grundriss zeigen
+37	Im Seitenriss zeigen
+38	Es gibt keine Messstrecken für eine Markierung.
+39	Markierung
+40	Markierung und Fotos bearbeiten…
+41	Markierung löschen
+42	Markierung löschen? Die Fotos bleiben im Ordner Pictures.
+43	Beschreibung
+44	Foto aus der Liste entfernen? (die Datei bleibt in Pictures)
+45	Entfernen
+46	Foto aufnehmen
+47	Foto aus der Galerie
+48	Foto wählen
+49	Messpunkt
+50	Abbrechen
+51	Zuerst die Datei speichern – die Fotos kommen in den Ordner Pictures daneben.
+52	Kamera
+53	Kamera kann nicht gestartet werden:
+54	Foto aufnehmen und zu PocketTopo zurückkehren.
+55	Kamera kann nicht gestartet werden. Foto mit der Kamera-App aufnehmen und mit „Foto aus der Galerie“ hinzufügen.
+56	Foto konnte nicht gespeichert werden.
+57	Kein neues Foto gefunden. Es kann mit „Foto aus der Galerie“ hinzugefügt werden.
+58	Foto konnte nicht kopiert werden.
+59	Datei nicht gefunden:
+60	Foto kann nicht gelesen werden.
+61	Schliessen
+62	Koordinatensystem der Festpunkte
+63	Für den KML-Export ist ein Festpunkt mit Koordinaten nötig.
+64	SVG: Massstab 1:
+65	_seitenriss.svg
+66	Standort (GPS) im Telefon einschalten.
+67	Warte auf GPS (am besten unter freiem Himmel)…
+68	Koordinaten vom GPS
+69	Speichern
+70	Genauigkeit zu gering:
+71	Messungen:
+72	Letzte Genauigkeit:
+73	Breite:
+74	Länge:
+75	Höhe:
+76	 m ü. M.
+77	 m über Ellipsoid (von Hand korrigieren)
+78	Bitte warten – das Ergebnis wird gemittelt.
+79	Gespeichert in
+80	Distanz [cm]
+81	oder % der Messlänge (falls grösser)
+82	Richtung [°]
+83	Z. B. bei 2 m:
+84	 cm, bei 50 m:
+85	Abweichende Messungen rot markieren
+86	Wiederholte oder Rückmessungen einer Messstrecke, die stärker abweichen, werden rot markiert. Dieselben Grenzen bestimmen, welche Messungen eine Messstrecke bilden.
+87	Übereinstimmung der Messungen
+88	Breite [°, Nord positiv]
+89	Länge [°, Ost positiv]
+90	Azimute auf Gitter-Nord (Meridiankonvergenz abziehen)
+91	Modell IGRF-14 (1980–2029). Datum:
+92	Lage der Höhle eingeben (auf einige km genau genügt).
+93	Das Modell gilt für 1980–2029.
+94	Deklination:
+95	Meridiankonvergenz (
+96	Einzutragen:
+97	Deklination berechnen
+98	Übernehmen
+99	Letzte Datei kann nicht geladen werden:
+100	Kein Zugriff auf die Datei:
+101	Das Programm ist beim letzten Mal abgestürzt. Bitte einen Screenshot machen:
+102	Nichts rückgängig zu machen. Nochmals drücken, um die App auszublenden.
+103	Rückgängig
+104	Wiederholen
+105	Verschieben
+106	Radierer
+107	Linie anheften
+108	Linie bearbeiten
+109	Von
+110	Nach
+111	Dist.
+112	Azim.
+113	Neig.
+114	Dekl.
+115	Datum
+116	Messpunkt
+117	Ost
+118	Nord
+119	Höhe
+120	Zeile hinzufügen
+121	Messpunkt hinzufügen
+122	Daten
+123	Festp.
+124	Übersicht
+125	Grundriss
+126	Seitenriss
+127	Messstr.\n3D
+128	Seitensch.\n3D
+129	Linie antippen, dann eine Messstrecke
+130	Ort für den Text oder einen vorhandenen Text antippen
+131	Linie antippen zum Auswählen; ziehen zum Biegen; lange drücken – Farbe, verbinden
+132	(neue Datei)
+133	kein Messgerät
+134	suche Cavway…
+135	verbinde mit
+136	Cavway nicht gefunden
+137	getrennt:
+138	Verbindung fehlgeschlagen:
+139	Cavway: Bluetooth ist aus
+140	Zugriff verweigert (Kopplung?)
+141	Cavway nicht verbunden
+142	: nicht verbunden
+143	Weiter
+144	Ungültiger Wert
+145	Datum (JJJJ.MM.TT)
+146	Deklination
+147	Kommentar
+148	Nächste Startnummer
+149	Datum wählen…
+150	Deklination berechnen…
+151	Aktuelle Tour (neue Messungen)
+152	Tour ab dieser Zeile abwärts
+153	Tour dieser Messung
+154	Ungültiges Datum
+155	Ungültige Zahl
+156	Speichern unter
+157	Öffnen
+158	Neuer Ordner
+159	Ordner kann nicht geöffnet werden
+160	Nach oben
+161	Ungültiger Name
+162	Die Datei existiert. Ersetzen?
+163	Ersetzen
+164	Öffnen…
+165	Speichern unter…
+166	Neue Datei in diesem Ordner
+167	Neue Höhle
+168	Exportieren…
+169	Aus VisualTopo importieren…
+170	Aktuelle Tour…
+171	Markierungen und Fotos…
+172	Koordinatensystem…
+173	Messgerät…
+174	Optionen…
+175	Über
+176	Änderungen speichern?
+177	Nicht speichern
+178	neu
+179	Die Datei wurde nicht gespeichert!
+180	Gespeichert
+181	Datei kann nicht gelesen werden:
+182	Export
+183	Text (.txt)
+184	DXF: Grundriss und Seitenriss
+185	DXF: 3D-Modell
+186	SVG-Zeichnung: Grundriss und Seitenriss
+187	Bild dieser Ansicht (.png)
+188	Export
+189	Gespeichert:
+190	Export fehlgeschlagen:
+191	Deklination berücksichtigen
+192	Messpunktnummern
+193	Raster
+194	Eine Ebene pro Farbe
+195	Auch andere Dateien des Ordners
+196	Massstab 1:
+197	_seitenriss.dxf
+198	Zum Lesen und Schreiben der .top-Dateien braucht das Programm Zugriff auf Dateien. Ohne ihn kann nur sein eigener Ordner verwendet werden.
+199	Erlauben
+200	Eigener Ordner
+201	Ohne Standortberechtigung kann das GPS nicht gelesen werden.
+202	Ohne die Bluetooth-Berechtigung („Geräte in der Nähe“) kann das Messgerät nicht verwendet werden.
+203	Telefonspeicher
+204	SD-Karte
+205	Downloads
+206	Dokumente
+207	Zuletzt
+208	Diese Zeile gehört zu einer anderen Datei (nur lesen)
+209	Distanz
+210	Azimut
+211	Neigung
+212	Ost [m]
+213	Nord [m]
+214	Höhe [m]
+215	Gilt für die ganze Tour. Um sie nur ab dieser Zeile zu ändern, lange auf die Zeile drücken.
+216	Kommentar…
+217	Richtung umkehren ( <- )
+218	Zur Messstrecke machen ( -> )
+219	Ab hier umnummerieren
+220	Hier beginnen:
+221	Hier fortsetzen:
+222	Hier beenden:
+223	Tour dieser Messung…
+224	Tour ab dieser Zeile abwärts…
+225	Zeile darüber einfügen
+226	Zeile löschen
+227	Kopieren:
+228	Einfügen:
+229	Markierung und Fotos von
+230	Nächste Warnung
+231	Hier beginnen
+232	Koordinaten vom GPS…
+233	Schleifenschluss…
+234	Die Daten enthalten keine geschlossenen Schleifen.
+235	Schleifenschluss
+236	Messstrecken drehen (Längen bleiben)
+237	Gestörte Messstrecke wählen…
+238	Ursprüngliche Methode (ändert Längen)
+239	Zurücksetzen
+240	Schleife wählen (schlechteste zuerst)
+241	⚠ Nummern prüfen!
+242	Fehler
+243	 in
+244	Drehung um
+245	 – erklärt
+246	Gestörte Messstrecke (verdächtigste zuerst)
+247	Achtung: Einige Schleifen haben einen sehr grossen Fehler. Dort zuerst die Messpunktnummern prüfen.
+248	Grösste Drehung:
+249	 um
+250	Grösste Längenänderung:
+251	Drehen allein schliesst nicht alle Schleifen; der Rest wird nach der ursprünglichen Methode verteilt:
+252	Die Werte in der Tabelle ändern sich nicht.
+253	Schleifen schliessen
+254	Seitenriss
+255	Markierung und Fotos hier…
+256	Seitenschüsse…
+257	Vertikaler Querschnitt
+258	Querschnitt
+259	Horizontaler Querschnitt
+260	Messung spiegeln
+261	Ab hier spiegeln
+262	Projiziert (ein/aus)
+263	Ganze Skizze neu anheften
+264	Ort des Querschnitts antippen
+265	Drei gleiche Messungen ergeben eine Messstrecke
+266	Rückwärtsmessungen
+267	Neue Tour an neuem Tag
+268	Andere Dateien im Grundriss zeigen
+269	Raster in Skizzen
+270	Messpunktnummern in der Übersicht
+271	Messpunktnummern in Skizzen
+272	Dicke Linien
+273	Gon (400) statt Grad
+274	Fuss statt Meter
+275	Nur der Stift zeichnet (Finger verschiebt)
+276	Zoomen mit zwei Fingern (sonst Tasten + −)
+277	Optionen
+278	Übereinstimmung der Messungen…
+279	Messgerät
+280	Messgerät wählen…
+281	Verbinden
+282	Trennen
+283	Automatisch verbinden aus
+284	Automatisch verbinden ein
+285	Laser ein
+286	Laser aus
+287	Messen
+288	DistoX-BLE (experimentell)
+289	BRIC4 / BRIC5 (experimentell)
+290	SAP5 / SAP6 (experimentell)
+291	DistoX (zuerst in den Bluetooth-Einstellungen koppeln)…
+292	Kein
+293	Messgerät wählen
+294	Auf Basis von PocketTopo 1.372 von Beat Heeb.
+295	Drehen mit zwei Fingern ein
+296	Drehen aus, Norden oben
+297	Wiederholte oder Rückmessungen einer Messstrecke stimmen überein, wenn sie höchstens so abweichen:
+298	Distanz [cm]:
+299	oder % der Länge (falls grösser):
+300	Richtung [°]:
+301	, bei 50 m:
+302	Dieselben Grenzen bestimmen, welche Messungen zu einer Messstrecke zusammengefasst werden.
+303	Distanz: 0,5–100 cm, Prozent: 0–10 %, Richtung: 0,2–20°.
+304	Koordinatensystem
+305	Die Koordinaten in der Festpunkttabelle sind in:
+306	Breite [°, Nord positiv]:
+307	Länge [°, Ost positiv]:
+308	Datum der Vermessung:
+309	Azimute auf Gitter-Nord der Karte (Meridiankonvergenz abziehen)
+310	Lage der Höhle eingeben (auf einige km genau genügt).
+311	Magnetische Deklination:
+312	Meridiankonvergenz (
+313	Modell IGRF-14; lokale Störungen sind nicht berücksichtigt.
+314	Markierung des Messpunkts
+315	Fotos (im Ordner Pictures neben der Datei):
+316	Hinzufügen...
+317	Zeigen
+318	Pictures
+319	Art
+320	Keine Markierungen. Sie werden im Menü eines Messpunkts (Rechtsklick in der Übersicht oder in der Tabelle) oder im Menü von Grundriss und Seitenriss („Markierung und Fotos hier“) hinzugefügt.
+321	Doppelklick: zum Messpunkt in der Tabelle.
+322	Schleifen (schlechteste zuerst):
+323	Schliesst bei
+324	Messstrecken
+325	Länge
+326	Fehler
+327	Fehler %
+328	Bewertung
+329	Messstrecken drehen (meist Azimute, kaum Längenänderung)
+330	Gestörte Messstrecke (die unten angekreuzten nehmen den grössten Teil des Fehlers auf)
+331	Ursprüngliche PocketTopo-Methode (ändert auch Längen)
+332	Messstrecke
+333	Nötige Drehung
+334	Erklärt den Fehler
+335	Auch andere Dateien des Ordners
+336	Fenster schliessen
+337	Messpunktnummern prüfen
+338	gross – etwas stimmt nicht
+339	normal
+340	Messstrecken der gewählten Schleife, verdächtigste zuerst:
+341	verdächtig
+342	Kein einzelner Azimut erklärt diesen Fehler. Auch Längen, Neigungen und Messpunktnummern prüfen.
+343	Der Fehler wird nach der Länge der Messstrecken verteilt.
+344	Die gestörte Messstrecke ankreuzen.
+345	Achtung: Einige Schleifen haben einen sehr grossen Fehler. Dort zuerst die Messpunktnummern prüfen.
+346	Geschlossen. Die Werte in der Tabelle sind unverändert.
+347	Schleifenschluss entfernt.
+348	Linie anheften: Linie antippen, dann die Messstrecke
+349	Fehler und Methode...
+350	Text (leer löscht ihn):
+351	SVG-Zeichnung (Grundriss und Seitenriss)...
+352	Übereinstimmung der Messungen...
+353	Systemsprache
+354	Die Sprache ändert sich nach einem Neustart von PocketTopo.
+355	Koordinatensystem...
+356	Markierungen und Fotos...
+357	Markierung und Fotos des Messpunkts...
+358	Markierung und Fotos hier...
+359	Seitenschüsse
+360	Aktueller Messpunkt
+361	Text: Ort oder vorhandenen Text antippen (Taste T)
+362	Linie bearbeiten: antippen zum Auswählen, ziehen zum Biegen; Rechtsklick – Farbe, verbinden (Taste E)
+363	Grau
+364	Text ändern...
+365	Ganze Linie verschieben
+366	Mit anderer Linie verbinden
+367	Markierung und Fotos bearbeiten...
+368	Markierung löschen
+369	? Die Fotos bleiben im Ordner Pictures.
+370	Zuerst einen Messpunkt wählen.
+371	Dieser Messpunkt gehört zu einer anderen Datei.
+372	Für den KML-Export ist ein Festpunkt mit Koordinaten nötig (Festpunkttabelle).
+373	Zeichnungsmassstab 1:
+374	Eine Zahl eingeben, z. B. 500.
+375	Unerforscht
+376	Zu prüfen
+377	Information
+378	Keine Markierung
+379	Fotos:
+380	Zweite Linie zum Verbinden antippen
+381	ziehen zum Verschieben
+382	Ziehen, um die ganze Linie zu verschieben
+383	Festpunkte
+384	Messstrecken anderer Dateien
+385	Grundriss-Skizze
+386	Markierungen
+387	Skizze
+388	Messpunkte
+389	Legende
+390	Seitenriss (abgewickelt)
+391	Grundriss
+392	Deklination berechnen...
+393	Höhe des Rasters
+394	Höhe des Rasters ab Startpunkt
+395	Eichen
+396	Automatisch
+397	Lesen
+398	Text (.txt)|*.txt
+399	Aktualisieren
+400	Eichdatei (.cal)|*.cal
+401	Start
+402	Stopp
+403	Extra
+404	Verbindung fehlgeschlagen!
+405	Exportieren...
+406	Öffnen...
+407	Speichern...
+408	Anfangswerte
+409	Neu
+410	Aktualisierung läuft
+411	Eichdatei (.cal)|*.cal|Alle|*.*
+412	Menü
+413	Auswerten
+414	Beschriftung
+415	Grafik
+416	G
+417	Inklusive:
+418	Massstab:
+419	Mit Koordinaten
+420	S
+421	Querschnitte
+422	Alle Daten
+423	Grafik (.dxf)|*.dxf
+424	Seitenriss
+425	Messstrecken
+426	Grundriss
+427	Endung:
+428	Separate Ebenen:
+429	Alle Farben
+430	Info
+431	Querschnitt |
+432	Querschnitt –
+433	Verlassen
+434	Tour...
+435	Dicke Linien
+436	Bildschirmkopie...
+437	Einfügen
+438	Umnummerieren
+439	-> Daten
+440	-> Seitenriss
+441	Eichen...
+442	-> Grundriss
+443	  Neig.
+444	Messstrecke ->
+445	Höhe
+446	Datei
+447	-> Plan
+448	Kopieren
+449	Text...
+450	  Von
+451	IDs Zeigen
+452	Aktuelle Schl.
+453	  Azi
+454	Lesefehler in
+455	   Nach
+456	Zeile Löschen
+457	Schleifen
+458	Info...
+459	Topo (.top)|*.top
+460	Smart
+461	Hier Verbinden
+462	Hier Starten
+463	Neue Zeile
+464	Raster Ein
+465	Alles Zeigen
+466	Speichern Unter...
+467	Importieren
+468	Anderer...
+469	Änderungen Speichern?
+470	Fuss
+471	Akt. Tour...
+472	Nicht Schliessen
+473	  Dist
+474	Alle Spiegeln
+475	Hier Fortsetzen
+476	Einheiten
+477	Titelbalken
+478	Topo (.top)|*.top|Alle|*.*
+479	Alle Schliessen
+480	Spiegeln
+481	Neue Höhle
+482	Grafik...
+483	Rückwärts
+484	 Dekl.
+485	Deklination ab hier...
+486	  Datum
+487	Neue Tour an neuem Tag
+488	suche Cavway...
+489	verbinde mit {0}...
+490	{0} getrennt
+491	{0}: Verbindung fehlgeschlagen
+492	Bluetooth ist aus
+493	{0}: Zugriff verweigert (Kopplung?)
+494	Bluetooth LE braucht Windows 10
+495	Zu bestehender Datei hinzufügen
+496	Tour-Nummer:
+497	Automatische Deklination
+498	Querschnittslinien einschliessen
+499	Code-Nummer:
+500	Manuelle Deklination
+501	Tour
+502	Datum:
+503	Dekl. Korrektur:
+504	Nächste Nummer:
+505	Automatisch
+506	Neue Linien an Messstrecke anheften
+507	Messstrecke entsperren
+508	Neue Linien angeheftet an

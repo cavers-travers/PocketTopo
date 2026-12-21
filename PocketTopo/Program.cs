@@ -8,6 +8,7 @@ public static class Program
 	[STAThread]
 	public static void Main()
 	{
+		Config.ApplyLanguage();
 		Form mainForm = new MainForm();
 		while (true)
 		{

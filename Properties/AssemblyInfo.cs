@@ -13,4 +13,4 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyTitle("PocketTopo")]
-[assembly: AssemblyVersion("1.3.7.0")]
+[assembly: AssemblyVersion("2.0.0.0")]

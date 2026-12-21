@@ -1,0 +1,492 @@
+# PocketTopo: angielski tekst<TAB>tlumaczenie (it). Plik tworzony skryptem.
+Sketch text	Testo dello schizzo
+Empty text removes it.	Un testo vuoto lo cancella.
+Phone default	Come il telefono
+Language	Lingua
+No disagreeing shots.	Nessuna battuta discordante.
+All	Tutte
+Current station only	Solo la stazione attuale
+Last 	Ultime 
+Hide	Nascondi
+Splays on the sketch	Radiali sullo schizzo
+Black	Nero
+Gray	Grigio
+Brown	Marrone
+Blue	Blu
+Red	Rosso
+Orange	Arancione
+Green	Verde
+Text	Testo
+Line	Linea
+Colour…	Colore…
+Colour	Colore
+Change text…	Modifica testo…
+Simplify (loops and wiggles)	Semplifica (anelli e zigzag)
+The line is already simple.	La linea è già semplice.
+Move the whole line (drag)	Sposta tutta la linea (trascina)
+Join with another line (tap it)	Unisci a un'altra linea (toccala)
+Delete	Elimina
+Deselect	Deseleziona
+ph.	foto
+No markers. Add them from the station menu (long-press a station or a table row) or from the plan and side view menu ("Marker and photos here").	Nessun segnaposto. Aggiungili dal menu di una stazione (pressione lunga su una stazione o su una riga della tabella) o dal menu di pianta e sezione («Segnaposto e foto qui»).
+Markers and photos	Segnaposto e foto
+Station not found: 	Stazione non trovata: 
+Marker and photos…	Segnaposto e foto…
+Show in data	Mostra nei dati
+Show on map	Mostra sulla mappa
+Show on plan	Mostra in pianta
+Show on side view	Mostra in sezione
+There are no survey legs to put a marker on.	Non ci sono battute su cui mettere un segnaposto.
+Marker 	Segnaposto 
+Edit marker and photos…	Modifica segnaposto e foto…
+Delete marker	Elimina segnaposto
+Delete the marker? Photos stay in the Pictures folder.	Eliminare il segnaposto? Le foto restano nella cartella Pictures.
+Description	Descrizione
+Remove the photo from the list? (the file stays in Pictures)	Togliere la foto dall'elenco? (il file resta in Pictures)
+Remove	Togli
+Take a photo	Scatta una foto
+Photo from gallery	Foto dalla galleria
+Choose a photo	Scegli una foto
+Station 	Stazione 
+Cancel	Annulla
+Save the file first - photos go to the Pictures folder next to it.	Salva prima il file: le foto vanno nella cartella Pictures accanto a esso.
+Camera	Fotocamera
+Cannot start the camera:\n	Impossibile avviare la fotocamera:\n
+Take the photo and return to PocketTopo.	Scatta la foto e torna a PocketTopo.
+Cannot start the camera. Take the photo with the camera app and add it with "Photo from gallery".\n	Impossibile avviare la fotocamera. Scatta la foto con l'app fotocamera e aggiungila con «Foto dalla galleria».\n
+Could not save the photo.	Impossibile salvare la foto.
+No new photo found. You can add it with "Photo from gallery".	Nessuna foto nuova trovata. Puoi aggiungerla con «Foto dalla galleria».
+Could not copy the photo.	Impossibile copiare la foto.
+File not found: 	File non trovato: 
+Cannot read the photo.	Impossibile leggere la foto.
+Close	Chiudi
+Coordinate system of fixed points	Sistema di coordinate dei capisaldi
+KML export needs a fixed point with coordinates.	L'esportazione KML richiede un caposaldo con coordinate.
+SVG: scale 1:	SVG: scala 1:
+_side.svg	_sezione.svg
+Turn on location (GPS) in the phone.	Attiva la posizione (GPS) del telefono.
+Waiting for GPS (best under open sky)…	In attesa del GPS (meglio a cielo aperto)…
+Coordinates from GPS	Coordinate dal GPS
+Save	Salva
+Accuracy too low: 	Precisione insufficiente: 
+Fixes: 	Letture: 
+Last accuracy: 	Ultima precisione: 
+Latitude: 	Latitudine: 
+Longitude: 	Longitudine: 
+Altitude: 	Quota: 
+ m a.s.l.	 m s.l.m.
+ m above ellipsoid (correct by hand)	 m sull'ellissoide (correggere a mano)
+Wait a while - the result is averaged.	Attendi: il risultato viene mediato.
+Saved in 	Salvato in 
+Distance [cm]	Distanza [cm]
+or % of shot length (if more)	o % della lunghezza della battuta (se maggiore)
+Direction [°]	Direzione [°]
+E.g. at 2 m: 	Es. a 2 m: 
+ cm, at 50 m: 	 cm, a 50 m: 
+Mark disagreeing shots red	Segna in rosso le battute discordanti
+Repeated or backsight shots of one leg that differ more are marked red. The same limits decide which shots form a leg.	Le battute ripetute o inverse di una stessa tratta che differiscono di più sono segnate in rosso. Gli stessi limiti decidono quali battute formano una tratta.
+Shot agreement	Concordanza delle battute
+Latitude [°, N positive]	Latitudine [°, N positiva]
+Longitude [°, E positive]	Longitudine [°, E positiva]
+Azimuths to grid north (subtract convergence)	Azimut riferiti al nord del reticolo (sottrarre la convergenza)
+IGRF-14 model (1980–2029). Date: 	Modello IGRF-14 (1980–2029). Data: 
+Enter the cave location (a few km is enough).	Inserisci la posizione della grotta (bastano pochi km).
+The model covers 1980–2029.	Il modello copre il 1980–2029.
+Declination: 	Declinazione: 
+Convergence (	Convergenza (
+To enter: 	Da inserire: 
+Compute declination	Calcola la declinazione
+Use	Usa
+Cannot load the last file: 	Impossibile caricare l'ultimo file: 
+Cannot access the file: 	Impossibile accedere al file: 
+The program crashed last time. Please take a screenshot:\n\n	L'ultima volta il programma si è bloccato. Fai uno screenshot:\n\n
+Nothing to undo. Press again to hide the app.	Niente da annullare. Premi di nuovo per nascondere l'app.
+Undo	Annulla
+Redo	Ripeti
+Move	Sposta
+Eraser	Gomma
+Pin a line	Aggancia una linea
+Edit a line	Modifica una linea
+From	Da
+To	A
+Dist	Dist.
+Date	Data
+Station	Stazione
+East	Est
+North	Nord
+Altitude	Quota
+Add row	Aggiungi riga
+Add station	Aggiungi stazione
+Data	Dati
+Refs	Capis.
+Map	Mappa
+Plan	Pianta
+Side	Sezione
+Legs\n3D	Tratte\n3D
+Splays\n3D	Radiali\n3D
+Tap a line, then a survey leg	Tocca una linea, poi una tratta
+Tap where the text goes or an existing text	Tocca dove va il testo o un testo esistente
+Tap a line to select it; drag it to bend; long-press - colour, join	Tocca una linea per sceglierla; trascina per curvarla; pressione lunga – colore, unisci
+(new file)	(nuovo file)
+no instrument	nessuno strumento
+searching for Cavway…	ricerca del Cavway…
+connecting to 	connessione a 
+Cavway not found	Cavway non trovato
+disconnected: 	disconnesso: 
+connection failed: 	connessione fallita: 
+Cavway: Bluetooth is off	Cavway: Bluetooth spento
+access denied (pairing?)	accesso negato (associazione?)
+Cavway not connected	Cavway non connesso
+: not connected	: non connesso
+Next	Avanti
+Invalid value	Valore non valido
+Date (YYYY.MM.DD)	Data (AAAA.MM.GG)
+Declination	Declinazione
+Comment	Commento
+Next start ID	Prossimo numero iniziale
+Pick a date…	Scegli una data…
+Compute declination…	Calcola la declinazione…
+Current trip (new shots)	Uscita attuale (nuove battute)
+Trip from this row down	Uscita da questa riga in giù
+Trip of this shot	Uscita di questa battuta
+Invalid date	Data non valida
+Invalid number	Numero non valido
+Save as	Salva con nome
+Open	Apri
+New folder	Nuova cartella
+Cannot open the folder	Impossibile aprire la cartella
+Up	Su
+Invalid name	Nome non valido
+The file exists. Replace it?	Il file esiste. Sostituirlo?
+Replace	Sostituisci
+Open…	Apri…
+Save as…	Salva con nome…
+New file in this folder	Nuovo file in questa cartella
+New cave	Nuova grotta
+Export…	Esporta…
+Import from VisualTopo…	Importa da VisualTopo…
+Current trip…	Uscita attuale…
+Markers and photos…	Segnaposto e foto…
+Coordinate system…	Sistema di coordinate…
+Instrument…	Strumento…
+Options…	Opzioni…
+About	Informazioni
+Save changes?	Salvare le modifiche?
+Don't save	Non salvare
+new	nuovo
+The file was not saved!\n	Il file non è stato salvato!\n
+Saved	Salvato
+Cannot read the file:\n	Impossibile leggere il file:\n
+Export	Esporta
+Text (.txt)	Testo (.txt)
+DXF: plan and side view	DXF: pianta e sezione
+DXF: 3D model	DXF: modello 3D
+SVG drawing: plan and side view	Disegno SVG: pianta e sezione
+Image of this view (.png)	Immagine di questa vista (.png)
+export	esportazione
+Saved: 	Salvato: 
+Export failed:\n	Esportazione fallita:\n
+Include declination	Includi la declinazione
+Station labels	Nomi delle stazioni
+Grid	Reticolo
+One layer per color	Un livello per colore
+Also other files of the folder	Anche altri file della cartella
+Scale 1:	Scala 1:
+_side.dxf	_sezione.dxf
+To read and write your .top files the program needs access to files. Without it only its own folder can be used.	Per leggere e scrivere i file .top il programma ha bisogno dell'accesso ai file. Senza di esso si può usare solo la sua cartella.
+Allow	Consenti
+Own folder	Cartella propria
+Without the location permission the GPS cannot be read.	Senza il permesso di posizione il GPS non può essere letto.
+Without the Bluetooth ("Nearby devices") permission the instrument cannot be used.	Senza il permesso Bluetooth («Dispositivi nelle vicinanze») lo strumento non può essere usato.
+Phone storage	Memoria del telefono
+SD card	Scheda SD
+Downloads	Download
+Documents	Documenti
+Last	Ultima
+This row belongs to another file (read only)	Questa riga appartiene a un altro file (sola lettura)
+Distance	Distanza
+Azimuth	Azimut
+Inclination	Inclinazione
+East [m]	Est [m]
+North [m]	Nord [m]
+Altitude [m]	Quota [m]
+Applies to the whole trip. To change it only from this row down, long-press the row.	Vale per tutta l'uscita. Per cambiarla solo da questa riga in giù, tieni premuta la riga.
+Comment…	Commento…
+Turn direction ( <- )	Inverti la direzione ( <- )
+Turn to leg ( -> )	Trasforma in tratta ( -> )
+Renumber from here	Rinumera da qui
+Start here: 	Inizia qui: 
+Continue here: 	Continua qui: 
+End here: 	Termina qui: 
+Trip of this shot…	Uscita di questa battuta…
+Trip from this row down…	Uscita da questa riga in giù…
+Insert row above	Inserisci riga sopra
+Delete row	Elimina riga
+Copy: 	Copia: 
+Paste: 	Incolla: 
+Marker and photos of 	Segnaposto e foto di 
+Next warning	Avviso successivo
+Start here	Inizia qui
+Coordinates from GPS…	Coordinate dal GPS…
+Loop closure…	Chiusura degli anelli…
+There are no closed loops in the data.	Nei dati non ci sono anelli chiusi.
+Loop closure	Chiusura degli anelli
+Twist the legs (keep lengths)	Ruota le tratte (lunghezze invariate)
+Choose a disturbed leg…	Scegli una tratta disturbata…
+Original method (changes lengths)	Metodo originale (cambia le lunghezze)
+Reset	Ripristina
+Choose a loop (worst first)	Scegli un anello (il peggiore per primo)
+⚠ check IDs! 	⚠ controlla i nomi! 
+error 	errore 
+ in 	 su 
+twist by 	rotazione di 
+ – explains 	 – spiega 
+Disturbed leg (most suspicious first)	Tratta disturbata (la più sospetta per prima)
+Warning: some loops have a huge error. Check the station IDs there first.\n\n	Attenzione: alcuni anelli hanno un errore enorme. Controlla prima lì i nomi delle stazioni.\n\n
+Largest twist: 	Rotazione massima: 
+ by 	 di 
+Largest length change: 	Massima variazione di lunghezza: 
+Twisting alone does not close all loops; the rest will be distributed the original way: 	La sola rotazione non chiude tutti gli anelli; il resto sarà distribuito con il metodo originale: 
+The table values will not change.	I valori della tabella non cambieranno.
+Close loops	Chiudi gli anelli
+Side view	Sezione
+Marker and photos here…	Segnaposto e foto qui…
+Splays…	Radiali…
+Vertical cross section	Sezione verticale
+Cross section	Sezione trasversale
+Horizontal cross section	Sezione orizzontale
+Flip shot	Inverti la battuta
+Flip from here on	Inverti da qui in poi
+Projected (on/off)	Proiettata (sì/no)
+Re-pin the whole sketch	Riaggancia tutto lo schizzo
+Tap where the cross section should be	Tocca dove deve stare la sezione
+Three equal shots make a leg	Tre battute uguali formano una tratta
+Reverse (backward) shots	Battute inverse (all'indietro)
+New trip on a new day	Nuova uscita in un nuovo giorno
+Show other files on the plan	Mostra altri file in pianta
+Grid on sketches	Reticolo sugli schizzi
+Station IDs on the map	Nomi delle stazioni sulla mappa
+Station IDs on sketches	Nomi delle stazioni sugli schizzi
+Thick lines	Linee spesse
+Grads (400) instead of degrees	Gradi centesimali (400) invece di sessagesimali
+Feet instead of meters	Piedi invece di metri
+Only the stylus draws (finger moves)	Disegna solo la penna (il dito sposta)
+Pinch to zoom (otherwise + − buttons)	Zoom con due dita (altrimenti tasti + −)
+Options	Opzioni
+Shot agreement…	Concordanza delle battute…
+Instrument	Strumento
+Choose instrument…	Scegli lo strumento…
+Connect	Connetti
+Disconnect	Disconnetti
+Turn auto-connect off	Disattiva connessione automatica
+Turn auto-connect on	Attiva connessione automatica
+Laser on	Accendi il laser
+Laser off	Spegni il laser
+Measure	Misura
+DistoX-BLE (experimental)	DistoX-BLE (sperimentale)
+BRIC4 / BRIC5 (experimental)	BRIC4 / BRIC5 (sperimentale)
+SAP5 / SAP6 (experimental)	SAP5 / SAP6 (sperimentale)
+DistoX (pair it in Bluetooth settings first)…	DistoX (prima associalo nelle impostazioni Bluetooth)…
+None	Nessuno
+Choose instrument	Scegli lo strumento
+Based on PocketTopo 1.372 by Beat Heeb.	Basato su PocketTopo 1.372 di Beat Heeb.
+Two-finger rotation on	Rotazione con due dita attiva
+Rotation off, north up	Rotazione disattivata, nord in alto
+Repeated or backsight shots of one leg agree when they differ by at most:	Le battute ripetute o inverse di una stessa tratta concordano se differiscono al massimo di:
+distance [cm]:	distanza [cm]:
+or % of length (if more):	o % della lunghezza (se maggiore):
+direction [°]:	direzione [°]:
+, at 50 m: 	, a 50 m: 
+The same limits decide which shots are joined into a leg.	Gli stessi limiti decidono quali battute vengono unite in una tratta.
+Distance: 0.5–100 cm, percent: 0–10%, direction: 0.2–20°.	Distanza: 0,5–100 cm, percentuale: 0–10 %, direzione: 0,2–20°.
+Coordinate system	Sistema di coordinate
+Coordinates in the fixed point table are in:	Le coordinate della tabella dei capisaldi sono in:
+Latitude [°, N positive]:	Latitudine [°, N positiva]:
+Longitude [°, E positive]:	Longitudine [°, E positiva]:
+Survey date:	Data del rilievo:
+Azimuths to map grid north (subtract convergence)	Azimut riferiti al nord del reticolo della carta (sottrarre la convergenza)
+Enter the cave location (a few km accuracy is enough).	Inserisci la posizione della grotta (basta una precisione di pochi km).
+Magnetic declination: 	Declinazione magnetica: 
+Grid convergence (	Convergenza del reticolo (
+IGRF-14 model; local disturbances are not included.	Modello IGRF-14; i disturbi locali non sono inclusi.
+Marker of station 	Segnaposto della stazione 
+Photos (in the Pictures folder next to the file):	Foto (nella cartella Pictures accanto al file):
+Add...	Aggiungi...
+Show	Mostra
+Kind	Tipo
+No markers. Add them from the station menu (right click on the map or in the table) or from the plan and side view menu ("Marker and photos here").	Nessun segnaposto. Aggiungili dal menu di una stazione (clic destro sulla mappa o nella tabella) o dal menu di pianta e sezione («Segnaposto e foto qui»).
+Double click: go to the station in the table.	Doppio clic: vai alla stazione nella tabella.
+Loops (worst first):	Anelli (il peggiore per primo):
+Closes at	Chiude a
+Legs	Tratte
+Length	Lunghezza
+Error	Errore
+Error %	Errore %
+Rating	Valutazione
+Twist the legs (mostly azimuths, hardly any length change)	Ruota le tratte (soprattutto azimut, lunghezze quasi invariate)
+Disturbed leg (those ticked below take most of the error)	Tratta disturbata (quelle spuntate sotto assorbono la maggior parte dell'errore)
+Original PocketTopo method (changes lengths too)	Metodo originale di PocketTopo (cambia anche le lunghezze)
+Leg	Tratta
+Twist needed	Rotazione necessaria
+Explains the error	Spiega l'errore
+Other files of the folder, too	Anche altri file della cartella
+Close window	Chiudi la finestra
+check the station IDs	controlla i nomi delle stazioni
+large - something is wrong	grande – qualcosa non va
+normal	normale
+Legs of the selected loop, most suspicious first:	Tratte dell'anello scelto, la più sospetta per prima:
+suspect	sospetta
+No single azimuth explains this error. Check lengths, inclinations and station IDs, too.	Nessun azimut da solo spiega questo errore. Controlla anche lunghezze, inclinazioni e nomi delle stazioni.
+The error will be distributed by leg length.	L'errore sarà distribuito in base alla lunghezza delle tratte.
+Tick the leg that was disturbed.	Spunta la tratta che è stata disturbata.
+Warning: some loops have a huge error. Check the station IDs there first.\n	Attenzione: alcuni anelli hanno un errore enorme. Controlla prima lì i nomi delle stazioni.\n
+Closed. The table values are unchanged.	Chiuso. I valori della tabella sono invariati.
+Closure removed.	Chiusura rimossa.
+Pin a line: tap it, then tap a survey leg	Aggancia una linea: toccala, poi tocca una tratta
+Errors and Method...	Errori e metodo...
+Text (empty removes it):	Testo (vuoto lo cancella):
+SVG drawing (plan and section)...	Disegno SVG (pianta e sezione)...
+Shot agreement...	Concordanza delle battute...
+System default	Lingua del sistema
+The language will change after restarting PocketTopo.	La lingua cambierà al riavvio di PocketTopo.
+Coordinate system...	Sistema di coordinate...
+Markers and photos...	Segnaposto e foto...
+Station marker and photos...	Segnaposto e foto della stazione...
+Marker and photos here...	Segnaposto e foto qui...
+Splays	Radiali
+Current station	Stazione attuale
+Text: tap a place or an existing text (key T)	Testo: tocca un punto o un testo esistente (tasto T)
+Edit line: tap to select, drag to bend; right click - colour, join (key E)	Modifica linea: tocca per scegliere, trascina per curvare; clic destro – colore, unisci (tasto E)
+Grey	Grigio
+Change text...	Modifica testo...
+Move the whole line	Sposta tutta la linea
+Join with another line	Unisci a un'altra linea
+Edit marker and photos...	Modifica segnaposto e foto...
+Delete marker 	Eliminare il segnaposto 
+? Photos stay in the Pictures folder.	? Le foto restano nella cartella Pictures.
+Select a station first.	Scegli prima una stazione.
+This station belongs to another file.	Questa stazione appartiene a un altro file.
+KML export needs a fixed point with coordinates (fixed point table).	L'esportazione KML richiede un caposaldo con coordinate (tabella dei capisaldi).
+Drawing scale 1:	Scala del disegno 1:
+Enter a number, e.g. 500.	Inserisci un numero, es. 500.
+Unexplored	Inesplorato
+To check	Da verificare
+Information	Informazione
+No marker	Nessun segnaposto
+photos: 	foto: 
+Tap the second line to join	Tocca la seconda linea da unire
+drag to move	trascina per spostare
+Drag to move the whole line	Trascina per spostare tutta la linea
+Fixed points	Capisaldi
+Legs of other files	Tratte di altri file
+Plan sketch	Schizzo della pianta
+Markers	Segnaposto
+Sketch	Schizzo
+Stations	Stazioni
+Legend	Legenda
+extended section	sezione sviluppata
+plan	pianta
+Compute declination...	Calcola la declinazione...
+Grid altitude	Quota del reticolo
+Grid height from start	Altezza del reticolo dall'inizio
+Calibration	Calibrazione
+Auto	Automatico
+Read	Leggi
+Text File (.txt)|*.txt	File di testo (.txt)|*.txt
+Update	Aggiorna
+Calib File (.cal)|*.cal	File di calibrazione (.cal)|*.cal
+Start	Avvia
+Stop	Ferma
+Connection Failed!	Connessione fallita!
+Export...	Esporta...
+Open...	Apri...
+Save...	Salva...
+Initial	Iniziale
+New	Nuovo
+Update in Progress	Aggiornamento in corso
+Calib File (.cal)|*.cal|All Files|*.*	File di calibrazione (.cal)|*.cal|Tutti|*.*
+Evaluate	Valuta
+Labels	Etichette
+Graphics	Disegno
+Include:	Includi:
+Scale:	Scala:
+Use Grid	Usa reticolo
+Xsections	Sezioni
+All Data	Tutti i dati
+Drawing File (.dxf)|*.dxf	Disegno (.dxf)|*.dxf
+Write Side	Scrivi sezione
+Shots	Battute
+Write Plan	Scrivi pianta
+Suffix:	Suffisso:
+Separate Layers:	Livelli separati:
+All Colors	Tutti i colori
+XSection |	Sezione |
+XSection –	Sezione –
+Exit	Esci
+Trip...	Uscita...
+Thick Lines	Linee spesse
+Paste	Incolla
+Renumber	Rinumera
+-> Data	-> Dati
+-> Side View	-> Sezione
+Calibration...	Calibrazione...
+-> Outline	-> Pianta
+Shot ->	Battuta ->
+Alt	Quota
+-> Map	-> Mappa
+Copy	Copia
+Text...	Testo...
+  From	  Da
+Show IDs	Mostra nomi
+Close Actual	Chiudi attuale
+File Read Error in 	Errore di lettura in 
+    To	    A
+Delete Row	Elimina riga
+Loops	Anelli
+Topo File (.top)|*.top	File Topo (.top)|*.top
+Connect Here	Connetti qui
+Start Here	Inizia qui
+New Row	Nuova riga
+Show Grid	Mostra reticolo
+Show All	Mostra tutto
+Save As...	Salva con nome...
+Import	Importa
+Other...	Altro...
+Save Changes?	Salvare le modifiche?
+feet	piedi
+Actual Trip...	Uscita attuale...
+Close None	Non chiudere
+Flip All	Inverti tutto
+Continue Here	Continua qui
+Units	Unità
+Title Bar	Barra del titolo
+Topo File (.top)|*.top|All Files|*.*	File Topo (.top)|*.top|Tutti|*.*
+Close All	Chiudi tutti
+Flip	Inverti
+New Cave	Nuova grotta
+Graphics...	Disegno...
+Reverse	Inversa
+Declination from here...	Declinazione da qui...
+  Date	  Data
+New trip on new day	Nuova uscita in un nuovo giorno
+searching for Cavway...	ricerca del Cavway...
+connecting to {0}...	connessione a {0}...
+{0} disconnected	{0} disconnesso
+{0}: connection failed	{0}: connessione fallita
+Bluetooth is off	Bluetooth spento
+{0}: access denied (pairing?)	{0}: accesso negato (associazione?)
+Bluetooth LE needs Windows 10	Bluetooth LE richiede Windows 10
+Add to Existing File	Aggiungi a un file esistente
+Trip Number:	Numero dell'uscita:
+Auto Declination	Declinazione automatica
+Include Xsection Lines	Includi le linee di sezione
+Code Number:	Numero di codice:
+Manual Declination	Declinazione manuale
+Trip	Uscita
+Date:	Data:
+Decl Correction:	Correzione decl.:
+Next ID:	Prossimo numero:
+Automatic	Automatico
+Pin new lines to leg 	Aggancia le nuove linee alla tratta 
+Unlock leg 	Sblocca la tratta 
+New lines pinned to 	Nuove linee agganciate a 

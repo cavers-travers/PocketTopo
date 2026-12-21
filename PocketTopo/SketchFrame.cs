@@ -41,15 +41,21 @@ internal class SketchFrame
 
 		internal double Distance(double x, double y)
 		{
-			double dx = (double)x2 - x1;
-			double dy = (double)y2 - y1;
-			double len = dx * dx + dy * dy;
-			double t = (len > 0.0) ? (((x - x1) * dx + (y - y1) * dy) / len) : 0.0;
-			t = Math.Max(0.0, Math.Min(1.0, t));
-			dx = x1 + t * dx - x;
-			dy = y1 + t * dy - y;
-			return Math.Sqrt(dx * dx + dy * dy);
+			return SketchFrame.Distance(x, y, x1, y1, x2, y2);
 		}
+	}
+
+	/// <summary>Odleglosc punktu (x, y) od linii miedzy dwoma punktami.</summary>
+	internal static double Distance(double x, double y, int x1, int y1, int x2, int y2)
+	{
+		double dx = (double)x2 - x1;
+		double dy = (double)y2 - y1;
+		double len = dx * dx + dy * dy;
+		double t = (len > 0.0) ? (((x - x1) * dx + (y - y1) * dy) / len) : 0.0;
+		t = Math.Max(0.0, Math.Min(1.0, t));
+		dx = x1 + t * dx - x;
+		dy = y1 + t * dy - y;
+		return Math.Sqrt(dx * dx + dy * dy);
 	}
 
 	internal readonly Leg[] legs;
@@ -153,6 +159,47 @@ internal class SketchFrame
 			}
 		}
 		return result;
+	}
+
+	/// <summary>
+	/// Odcinek do rysowania w miejscu (x, y): odleglosc z waga czasu pomiaru. Najnowszy odcinek
+	/// (ostatni w tabeli) nie ma kary, najstarszy dostaje kare rowna tolerance, wiec przy kilku
+	/// podobnie bliskich ciagach wygrywa ostatnio zmierzony, a wyraznie blizszy stary dalej wygrywa.
+	/// </summary>
+	internal int Preferred(double x, double y, double tolerance)
+	{
+		List<int> order = new List<int>();
+		for (int i = 0; i < legs.Length; i++)
+		{
+			if (legs[i].usable)
+			{
+				order.Add(i);
+			}
+		}
+		if (order.Count == 0)
+		{
+			return -1;
+		}
+		order.Sort((a, b) => Row(a).CompareTo(Row(b)));
+		int result = -1;
+		double best = double.MaxValue;
+		for (int k = 0; k < order.Count; k++)
+		{
+			double recency = (order.Count > 1) ? ((double)k / (order.Count - 1)) : 1.0;
+			double score = legs[order[k]].Distance(x, y) + tolerance * (1.0 - recency);
+			if (score < best)
+			{
+				best = score;
+				result = order[k];
+			}
+		}
+		return result;
+	}
+
+	/// <summary>Wiersz pomiaru w tabeli (kolejnosc pomiarow); odcinek bez wiersza jest najstarszy.</summary>
+	private int Row(int leg)
+	{
+		return (legs[leg].station != null) ? legs[leg].station.idx : (-1);
 	}
 
 	/// <summary>Odcinek najblizszy calej kresce (kilka punktow, zeby nie decydowal sam jej poczatek).</summary>

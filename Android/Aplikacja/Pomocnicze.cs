@@ -6,14 +6,12 @@ using DashStyle = System.Drawing.Drawing2D.DashStyle;
 
 namespace PocketTopo;
 
-/// <summary>Teksty programu: po polsku, a w innych jezykach systemu po angielsku.</summary>
+/// <summary>Teksty programu: po polsku, po angielsku albo ze slownika (PocketTopo/Lang.cs).</summary>
 internal static class L
 {
-	private static readonly bool polish = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "pl";
-
 	internal static string T(string pl, string en)
 	{
-		return polish ? pl : en;
+		return Lang.T(pl, en);
 	}
 }
 
@@ -46,9 +44,14 @@ internal class AndroidGraphics : System.Drawing.Graphics
 
 	internal Canvas canvas;
 
+	/// <summary>Obrot plotna [stopnie]; napisy sa obracane z powrotem, zeby staly prosto.</summary>
+	internal float textAngle;
+
 	private readonly Paint line = new Paint(PaintFlags.AntiAlias);
 
 	private readonly Paint text = new Paint(PaintFlags.AntiAlias);
+
+	private readonly Paint fill = new Paint(PaintFlags.AntiAlias);
 
 	private readonly Path path = new Path();
 
@@ -59,6 +62,7 @@ internal class AndroidGraphics : System.Drawing.Graphics
 		line.SetStyle(Paint.Style.Stroke);
 		line.StrokeCap = Paint.Cap.Round;
 		line.StrokeJoin = Paint.Join.Round;
+		fill.SetStyle(Paint.Style.Fill);
 	}
 
 	private static Color Convert(System.Drawing.Color c)
@@ -110,13 +114,35 @@ internal class AndroidGraphics : System.Drawing.Graphics
 		canvas.DrawCircle(x + w / 2f, y + h / 2f, w * 0.9f, Setup(pen));
 	}
 
+	public override void FillPolygon(System.Drawing.Brush brush, System.Drawing.Point[] points)
+	{
+		path.Rewind();
+		path.MoveTo(points[0].X, points[0].Y);
+		for (int i = 1; i < points.Length; i++)
+		{
+			path.LineTo(points[i].X, points[i].Y);
+		}
+		path.Close();
+		fill.Color = Convert(((System.Drawing.SolidBrush)brush).Color);
+		canvas.DrawPath(path, fill);
+	}
+
 	public override void DrawString(string s, System.Drawing.Font font, System.Drawing.Brush brush, float x, float y, System.Drawing.StringFormat format)
 	{
 		text.TextSize = font.Pixels;
 		text.Color = Convert(((System.Drawing.SolidBrush)brush).Color);
 		bool center = format != null && format.Alignment == System.Drawing.StringAlignment.Center;
 		text.TextAlign = center ? Paint.Align.Center : Paint.Align.Left;
+		if (textAngle != 0f)
+		{
+			canvas.Save();
+			canvas.Rotate(0f - textAngle, x, y);
+		}
 		canvas.DrawText(s, x + (center ? 0 : 4), y - text.Ascent(), text);
+		if (textAngle != 0f)
+		{
+			canvas.Restore();
+		}
 	}
 
 	public override System.Drawing.SizeF MeasureString(string s, System.Drawing.Font font)

@@ -1,0 +1,492 @@
+# PocketTopo: angielski tekst<TAB>tlumaczenie (cs). Plik tworzony skryptem.
+Sketch text	Text v nákresu
+Empty text removes it.	Prázdný text ho smaže.
+Phone default	Podle telefonu
+Language	Jazyk
+No disagreeing shots.	Žádná neshodná měření.
+All	Všechny
+Current station only	Jen aktuální bod
+Last 	Poslední 
+Hide	Skrýt
+Splays on the sketch	Boční záměry v nákresu
+Black	Černá
+Gray	Šedá
+Brown	Hnědá
+Blue	Modrá
+Red	Červená
+Orange	Oranžová
+Green	Zelená
+Line	Čára
+Colour…	Barva…
+Colour	Barva
+Change text…	Změnit text…
+Simplify (loops and wiggles)	Zjednodušit (smyčky a kličky)
+The line is already simple.	Čára už je jednoduchá.
+Move the whole line (drag)	Přesunout celou čáru (táhnout)
+Join with another line (tap it)	Spojit s jinou čarou (klepnout na ni)
+Delete	Smazat
+Deselect	Zrušit výběr
+ph.	fot.
+No markers. Add them from the station menu (long-press a station or a table row) or from the plan and side view menu ("Marker and photos here").	Žádné značky. Přidejte je z nabídky bodu (dlouhé podržení na bodu nebo na řádku tabulky) nebo z nabídky půdorysu a řezu („Značka a fotky zde“).
+Markers and photos	Značky a fotky
+Station not found: 	Bod nenalezen: 
+Marker and photos…	Značka a fotky…
+Show in data	Ukázat v datech
+Show on map	Ukázat na mapě
+Show on plan	Ukázat v půdorysu
+Show on side view	Ukázat v řezu
+There are no survey legs to put a marker on.	Nejsou žádné záměry, na které by šlo dát značku.
+Marker 	Značka 
+Edit marker and photos…	Upravit značku a fotky…
+Delete marker	Smazat značku
+Delete the marker? Photos stay in the Pictures folder.	Smazat značku? Fotky zůstanou ve složce Pictures.
+Description	Popis
+Remove the photo from the list? (the file stays in Pictures)	Odebrat fotku ze seznamu? (soubor zůstane v Pictures)
+Remove	Odebrat
+Take a photo	Vyfotit
+Photo from gallery	Fotka z galerie
+Choose a photo	Vybrat fotku
+Station 	Bod 
+Cancel	Zrušit
+Save the file first - photos go to the Pictures folder next to it.	Nejdřív uložte soubor – fotky se ukládají do složky Pictures vedle něj.
+Camera	Fotoaparát
+Cannot start the camera:\n	Fotoaparát nelze spustit:\n
+Take the photo and return to PocketTopo.	Vyfoťte a vraťte se do PocketTopo.
+Cannot start the camera. Take the photo with the camera app and add it with "Photo from gallery".\n	Fotoaparát nelze spustit. Vyfoťte aplikací fotoaparátu a přidejte fotku přes „Fotka z galerie“.\n
+Could not save the photo.	Fotku se nepodařilo uložit.
+No new photo found. You can add it with "Photo from gallery".	Nebyla nalezena žádná nová fotka. Můžete ji přidat přes „Fotka z galerie“.
+Could not copy the photo.	Fotku se nepodařilo zkopírovat.
+File not found: 	Soubor nenalezen: 
+Cannot read the photo.	Fotku nelze přečíst.
+Close	Zavřít
+Coordinate system of fixed points	Souřadnicový systém pevných bodů
+KML export needs a fixed point with coordinates.	Export do KML potřebuje pevný bod se souřadnicemi.
+SVG: scale 1:	SVG: měřítko 1:
+_side.svg	_rez.svg
+Turn on location (GPS) in the phone.	Zapněte polohu (GPS) v telefonu.
+Waiting for GPS (best under open sky)…	Čekám na GPS (nejlépe pod otevřeným nebem)…
+Coordinates from GPS	Souřadnice z GPS
+Save	Uložit
+Accuracy too low: 	Příliš nízká přesnost: 
+Fixes: 	Měření: 
+Last accuracy: 	Poslední přesnost: 
+Latitude: 	Zeměpisná šířka: 
+Longitude: 	Zeměpisná délka: 
+Altitude: 	Nadmořská výška: 
+ m a.s.l.	 m n. m.
+ m above ellipsoid (correct by hand)	 m nad elipsoidem (opravit ručně)
+Wait a while - the result is averaged.	Chvíli počkejte – výsledek se průměruje.
+Saved in 	Uloženo do 
+Distance [cm]	Délka [cm]
+or % of shot length (if more)	nebo % délky měření (pokud je to víc)
+Direction [°]	Směr [°]
+E.g. at 2 m: 	Např. při 2 m: 
+ cm, at 50 m: 	 cm, při 50 m: 
+Mark disagreeing shots red	Neshodná měření označit červeně
+Repeated or backsight shots of one leg that differ more are marked red. The same limits decide which shots form a leg.	Opakovaná nebo zpětná měření jedné záměry, která se liší víc, se označí červeně. Tytéž meze rozhodují, která měření tvoří záměru.
+Shot agreement	Shoda měření
+Latitude [°, N positive]	Zeměpisná šířka [°, S kladná]
+Longitude [°, E positive]	Zeměpisná délka [°, V kladná]
+Azimuths to grid north (subtract convergence)	Azimuty k severu souřadnicové sítě (odečíst konvergenci)
+IGRF-14 model (1980–2029). Date: 	Model IGRF-14 (1980–2029). Datum: 
+Enter the cave location (a few km is enough).	Zadejte polohu jeskyně (stačí na pár km).
+The model covers 1980–2029.	Model platí pro roky 1980–2029.
+Declination: 	Deklinace: 
+Convergence (	Konvergence (
+To enter: 	Zadat: 
+Compute declination	Vypočítat deklinaci
+Use	Použít
+Cannot load the last file: 	Poslední soubor nelze načíst: 
+Cannot access the file: 	K souboru nelze přistoupit: 
+The program crashed last time. Please take a screenshot:\n\n	Program minule spadl. Pořiďte prosím snímek obrazovky:\n\n
+Nothing to undo. Press again to hide the app.	Není co vrátit. Stiskněte znovu pro skrytí aplikace.
+Undo	Zpět
+Redo	Znovu
+Move	Posun
+Eraser	Guma
+Pin a line	Připnout čáru
+Edit a line	Upravit čáru
+From	Od
+To	Do
+Dist	Dél.
+Incl.	Sklon
+Decl.	Dekl.
+Date	Datum
+Station	Bod
+East	Východ
+North	Sever
+Altitude	Výška
+Add row	Přidat řádek
+Add station	Přidat bod
+Refs	Pevné
+Map	Mapa
+Plan	Půdorys
+Side	Řez
+Legs\n3D	Záměry\n3D
+Splays\n3D	Boční\n3D
+Tap a line, then a survey leg	Klepněte na čáru, potom na záměru
+Tap where the text goes or an existing text	Klepněte na místo textu nebo na existující text
+Tap a line to select it; drag it to bend; long-press - colour, join	Klepnutím vyberte čáru; tažením ji ohnete; dlouhé podržení – barva, spojení
+(new file)	(nový soubor)
+no instrument	žádný přístroj
+searching for Cavway…	hledám Cavway…
+connecting to 	připojuji k 
+Cavway not found	Cavway nenalezen
+disconnected: 	odpojeno: 
+connection failed: 	připojení selhalo: 
+Cavway: Bluetooth is off	Cavway: Bluetooth je vypnutý
+access denied (pairing?)	přístup odepřen (spárování?)
+Cavway not connected	Cavway není připojen
+: not connected	: nepřipojeno
+Next	Další
+Invalid value	Neplatná hodnota
+Date (YYYY.MM.DD)	Datum (RRRR.MM.DD)
+Declination	Deklinace
+Comment	Komentář
+Next start ID	Další počáteční číslo
+Pick a date…	Vybrat datum…
+Compute declination…	Vypočítat deklinaci…
+Current trip (new shots)	Aktuální akce (nová měření)
+Trip from this row down	Akce od tohoto řádku dolů
+Trip of this shot	Akce tohoto měření
+Invalid date	Neplatné datum
+Invalid number	Neplatné číslo
+Save as	Uložit jako
+Open	Otevřít
+New folder	Nová složka
+Cannot open the folder	Složku nelze otevřít
+Up	Nahoru
+Invalid name	Neplatný název
+The file exists. Replace it?	Soubor existuje. Nahradit ho?
+Replace	Nahradit
+Open…	Otevřít…
+Save as…	Uložit jako…
+New file in this folder	Nový soubor v této složce
+New cave	Nová jeskyně
+Export…	Exportovat…
+Import from VisualTopo…	Importovat z VisualTopo…
+Current trip…	Aktuální akce…
+Markers and photos…	Značky a fotky…
+Coordinate system…	Souřadnicový systém…
+Instrument…	Přístroj…
+Options…	Možnosti…
+About	O programu
+Save changes?	Uložit změny?
+Don't save	Neukládat
+new	novy
+The file was not saved!\n	Soubor nebyl uložen!\n
+Saved	Uloženo
+Cannot read the file:\n	Soubor nelze přečíst:\n
+DXF: plan and side view	DXF: půdorys a řez
+SVG drawing: plan and side view	Kresba SVG: půdorys a řez
+Image of this view (.png)	Obrázek tohoto pohledu (.png)
+Saved: 	Uloženo: 
+Export failed:\n	Export selhal:\n
+Include declination	Zahrnout deklinaci
+Station labels	Čísla bodů
+Grid	Mřížka
+One layer per color	Jedna vrstva pro každou barvu
+Also other files of the folder	I ostatní soubory složky
+Scale 1:	Měřítko 1:
+_side.dxf	_rez.dxf
+To read and write your .top files the program needs access to files. Without it only its own folder can be used.	Ke čtení a zápisu souborů .top potřebuje program přístup k souborům. Bez něj může používat jen vlastní složku.
+Allow	Povolit
+Own folder	Vlastní složka
+Without the location permission the GPS cannot be read.	Bez oprávnění k poloze nelze GPS číst.
+Without the Bluetooth ("Nearby devices") permission the instrument cannot be used.	Bez oprávnění Bluetooth („Zařízení v okolí“) nelze přístroj použít.
+Phone storage	Paměť telefonu
+SD card	SD karta
+Downloads	Stažené
+Documents	Dokumenty
+Last	Poslední
+This row belongs to another file (read only)	Tento řádek patří jinému souboru (jen pro čtení)
+Distance	Délka
+Azimuth	Azimut
+Inclination	Sklon
+East [m]	Východ [m]
+North [m]	Sever [m]
+Altitude [m]	Výška [m]
+Applies to the whole trip. To change it only from this row down, long-press the row.	Platí pro celou akci. Chcete-li ji změnit jen od tohoto řádku dolů, podržte řádek déle.
+Comment…	Komentář…
+Turn direction ( <- )	Otočit směr ( <- )
+Turn to leg ( -> )	Udělat z toho záměru ( -> )
+Renumber from here	Přečíslovat odsud
+Start here: 	Začít zde: 
+Continue here: 	Pokračovat zde: 
+End here: 	Skončit zde: 
+Trip of this shot…	Akce tohoto měření…
+Trip from this row down…	Akce od tohoto řádku dolů…
+Insert row above	Vložit řádek nad
+Delete row	Smazat řádek
+Copy: 	Kopírovat: 
+Paste: 	Vložit: 
+Marker and photos of 	Značka a fotky bodu 
+Next warning	Další upozornění
+Start here	Začít zde
+Coordinates from GPS…	Souřadnice z GPS…
+Loop closure…	Uzavírání smyček…
+There are no closed loops in the data.	V datech nejsou žádné uzavřené smyčky.
+Loop closure	Uzavírání smyček
+Twist the legs (keep lengths)	Pootočit záměry (délky zůstanou)
+Choose a disturbed leg…	Vybrat narušenou záměru…
+Original method (changes lengths)	Původní metoda (mění délky)
+Reset	Obnovit
+Choose a loop (worst first)	Vybrat smyčku (nejhorší první)
+⚠ check IDs! 	⚠ zkontrolujte čísla! 
+error 	chyba 
+ in 	 v 
+twist by 	pootočení o 
+ – explains 	 – vysvětluje 
+Disturbed leg (most suspicious first)	Narušená záměra (nejpodezřelejší první)
+Warning: some loops have a huge error. Check the station IDs there first.\n\n	Pozor: některé smyčky mají obrovskou chybu. Nejdřív tam zkontrolujte čísla bodů.\n\n
+Largest twist: 	Největší pootočení: 
+ by 	 o 
+Largest length change: 	Největší změna délky: 
+Twisting alone does not close all loops; the rest will be distributed the original way: 	Samotné pootočení neuzavře všechny smyčky; zbytek se rozdělí původní metodou: 
+The table values will not change.	Hodnoty v tabulce se nezmění.
+Close loops	Uzavřít smyčky
+Side view	Řez
+Marker and photos here…	Značka a fotky zde…
+Splays…	Boční záměry…
+Vertical cross section	Svislý příčný řez
+Cross section	Příčný řez
+Horizontal cross section	Vodorovný řez
+Flip shot	Převrátit měření
+Flip from here on	Převrátit odsud
+Projected (on/off)	Promítnutý (ano/ne)
+Re-pin the whole sketch	Znovu připnout celý nákres
+Tap where the cross section should be	Klepněte na místo příčného řezu
+Three equal shots make a leg	Tři stejná měření tvoří záměru
+Reverse (backward) shots	Zpětná měření
+New trip on a new day	Nová akce v nový den
+Show other files on the plan	Ukázat ostatní soubory v půdorysu
+Grid on sketches	Mřížka v nákresech
+Station IDs on the map	Čísla bodů na mapě
+Station IDs on sketches	Čísla bodů v nákresech
+Thick lines	Silné čáry
+Grads (400) instead of degrees	Grady (400) místo stupňů
+Feet instead of meters	Stopy místo metrů
+Only the stylus draws (finger moves)	Kreslí jen pero (prst posouvá)
+Pinch to zoom (otherwise + − buttons)	Zvětšování dvěma prsty (jinak tlačítka + −)
+Options	Možnosti
+Shot agreement…	Shoda měření…
+Instrument	Přístroj
+Choose instrument…	Vybrat přístroj…
+Connect	Připojit
+Disconnect	Odpojit
+Turn auto-connect off	Vypnout automatické připojování
+Turn auto-connect on	Zapnout automatické připojování
+Laser on	Zapnout laser
+Laser off	Vypnout laser
+Measure	Měřit
+DistoX-BLE (experimental)	DistoX-BLE (experimentálně)
+BRIC4 / BRIC5 (experimental)	BRIC4 / BRIC5 (experimentálně)
+SAP5 / SAP6 (experimental)	SAP5 / SAP6 (experimentálně)
+DistoX (pair it in Bluetooth settings first)…	DistoX (nejdřív ho spárujte v nastavení Bluetooth)…
+None	Žádný
+Choose instrument	Vybrat přístroj
+Based on PocketTopo 1.372 by Beat Heeb.	Na základě PocketTopo 1.372 od Beata Heeba.
+Two-finger rotation on	Otáčení dvěma prsty zapnuto
+Rotation off, north up	Otáčení vypnuto, sever nahoře
+Repeated or backsight shots of one leg agree when they differ by at most:	Opakovaná nebo zpětná měření jedné záměry se shodují, pokud se liší nejvýše o:
+distance [cm]:	délka [cm]:
+or % of length (if more):	nebo % délky (pokud je to víc):
+direction [°]:	směr [°]:
+, at 50 m: 	, při 50 m: 
+The same limits decide which shots are joined into a leg.	Tytéž meze rozhodují, která měření se spojí do záměry.
+Distance: 0.5–100 cm, percent: 0–10%, direction: 0.2–20°.	Délka: 0,5–100 cm, procenta: 0–10 %, směr: 0,2–20°.
+Coordinate system	Souřadnicový systém
+Coordinates in the fixed point table are in:	Souřadnice v tabulce pevných bodů jsou v:
+Latitude [°, N positive]:	Zeměpisná šířka [°, S kladná]:
+Longitude [°, E positive]:	Zeměpisná délka [°, V kladná]:
+Survey date:	Datum měření:
+Azimuths to map grid north (subtract convergence)	Azimuty k severu souřadnicové sítě mapy (odečíst konvergenci)
+Enter the cave location (a few km accuracy is enough).	Zadejte polohu jeskyně (stačí přesnost na pár km).
+Magnetic declination: 	Magnetická deklinace: 
+Grid convergence (	Meridiánová konvergence (
+IGRF-14 model; local disturbances are not included.	Model IGRF-14; místní anomálie nejsou zahrnuty.
+Marker of station 	Značka bodu 
+Photos (in the Pictures folder next to the file):	Fotky (ve složce Pictures vedle souboru):
+Add...	Přidat...
+Show	Ukázat
+Kind	Druh
+No markers. Add them from the station menu (right click on the map or in the table) or from the plan and side view menu ("Marker and photos here").	Žádné značky. Přidejte je z nabídky bodu (pravé tlačítko na mapě nebo v tabulce) nebo z nabídky půdorysu a řezu („Značka a fotky zde“).
+Double click: go to the station in the table.	Dvojklik: přejít na bod v tabulce.
+Loops (worst first):	Smyčky (nejhorší první):
+Closes at	Uzavírá se v
+Legs	Záměry
+Length	Délka
+Error	Chyba
+Error %	Chyba %
+Rating	Hodnocení
+Twist the legs (mostly azimuths, hardly any length change)	Pootočit záměry (hlavně azimuty, délky téměř beze změny)
+Disturbed leg (those ticked below take most of the error)	Narušená záměra (označené níže převezmou většinu chyby)
+Original PocketTopo method (changes lengths too)	Původní metoda PocketTopo (mění i délky)
+Leg	Záměra
+Twist needed	Potřebné pootočení
+Explains the error	Vysvětluje chybu
+Other files of the folder, too	I ostatní soubory složky
+Close window	Zavřít okno
+check the station IDs	zkontrolujte čísla bodů
+large - something is wrong	velká – něco je špatně
+normal	normální
+Legs of the selected loop, most suspicious first:	Záměry vybrané smyčky, nejpodezřelejší první:
+suspect	podezřelá
+No single azimuth explains this error. Check lengths, inclinations and station IDs, too.	Žádný samotný azimut nevysvětluje tuto chybu. Zkontrolujte i délky, sklony a čísla bodů.
+The error will be distributed by leg length.	Chyba se rozdělí podle délky záměr.
+Tick the leg that was disturbed.	Označte záměru, která byla narušena.
+Warning: some loops have a huge error. Check the station IDs there first.\n	Pozor: některé smyčky mají obrovskou chybu. Nejdřív tam zkontrolujte čísla bodů.\n
+Closed. The table values are unchanged.	Uzavřeno. Hodnoty v tabulce se nezměnily.
+Closure removed.	Uzávěr odstraněn.
+Pin a line: tap it, then tap a survey leg	Připnout čáru: klepněte na ni, potom na záměru
+Errors and Method...	Chyby a metoda...
+Text (empty removes it):	Text (prázdný ho smaže):
+SVG drawing (plan and section)...	Kresba SVG (půdorys a řez)...
+Shot agreement...	Shoda měření...
+System default	Jazyk systému
+The language will change after restarting PocketTopo.	Jazyk se změní po restartu PocketTopo.
+Coordinate system...	Souřadnicový systém...
+Markers and photos...	Značky a fotky...
+Station marker and photos...	Značka a fotky bodu...
+Marker and photos here...	Značka a fotky zde...
+Splays	Boční záměry
+Current station	Aktuální bod
+Text: tap a place or an existing text (key T)	Text: klepněte na místo nebo existující text (klávesa T)
+Edit line: tap to select, drag to bend; right click - colour, join (key E)	Upravit čáru: klepnutím vybrat, tažením ohnout; pravé tlačítko – barva, spojení (klávesa E)
+Grey	Šedá
+Change text...	Změnit text...
+Move the whole line	Přesunout celou čáru
+Join with another line	Spojit s jinou čarou
+Edit marker and photos...	Upravit značku a fotky...
+Delete marker 	Smazat značku 
+? Photos stay in the Pictures folder.	? Fotky zůstanou ve složce Pictures.
+Select a station first.	Nejdřív vyberte bod.
+This station belongs to another file.	Tento bod patří jinému souboru.
+KML export needs a fixed point with coordinates (fixed point table).	Export do KML potřebuje pevný bod se souřadnicemi (tabulka pevných bodů).
+Drawing scale 1:	Měřítko kresby 1:
+Enter a number, e.g. 500.	Zadejte číslo, např. 500.
+Unexplored	Neprozkoumáno
+To check	Ke kontrole
+Information	Informace
+No marker	Bez značky
+photos: 	fotky: 
+Tap the second line to join	Klepněte na druhou čáru ke spojení
+drag to move	tažením přesunete
+Drag to move the whole line	Tažením přesunete celou čáru
+Fixed points	Pevné body
+Legs of other files	Záměry jiných souborů
+Plan sketch	Nákres půdorysu
+Markers	Značky
+Sketch	Nákres
+Stations	Body
+Legend	Legenda
+extended section	rozvinutý řez
+plan	půdorys
+Compute declination...	Vypočítat deklinaci...
+Grid altitude	Výška mřížky
+Grid height from start	Výška mřížky od začátku
+Calibration	Kalibrace
+Auto	Automaticky
+Read	Číst
+Text File (.txt)|*.txt	Textový soubor (.txt)|*.txt
+Update	Aktualizovat
+Calib File (.cal)|*.cal	Kalibrační soubor (.cal)|*.cal
+Connection Failed!	Připojení selhalo!
+Export...	Exportovat...
+Open...	Otevřít...
+Save...	Uložit...
+Initial	Počáteční
+New	Nový
+Update in Progress	Probíhá aktualizace
+Calib File (.cal)|*.cal|All Files|*.*	Kalibrační soubor (.cal)|*.cal|Všechny|*.*
+Menu	Nabídka
+Evaluate	Vyhodnotit
+Labels	Popisky
+Graphics	Kresba
+Include:	Zahrnout:
+Scale:	Měřítko:
+Use Grid	Použít mřížku
+S	Ř
+Xsections	Příčné řezy
+All Data	Všechna data
+Drawing File (.dxf)|*.dxf	Kresba (.dxf)|*.dxf
+Write Side	Zapsat řez
+Shots	Měření
+Write Plan	Zapsat půdorys
+Suffix:	Přípona:
+Separate Layers:	Samostatné vrstvy:
+All Colors	Všechny barvy
+XSection |	Příčný řez |
+XSection –	Příčný řez –
+Exit	Konec
+Trip...	Akce...
+Thick Lines	Silné čáry
+Screenshot...	Snímek obrazovky...
+Paste	Vložit
+Renumber	Přečíslovat
+-> Side View	-> Řez
+Calibration...	Kalibrace...
+-> Outline	-> Půdorys
+  Incl	  Sklon
+Shot ->	Měření ->
+Alt	Výška
+File	Soubor
+-> Map	-> Mapa
+Copy	Kopírovat
+  From	  Od
+Show IDs	Ukázat čísla
+Close Actual	Uzavřít aktuální
+File Read Error in 	Chyba čtení v 
+    To	    Do
+Delete Row	Smazat řádek
+Loops	Smyčky
+Topo File (.top)|*.top	Soubor Topo (.top)|*.top
+Smart	Chytře
+Connect Here	Připojit zde
+Start Here	Začít zde
+New Row	Nový řádek
+Show Grid	Ukázat mřížku
+Show All	Ukázat vše
+Save As...	Uložit jako...
+Import	Importovat
+Other...	Jiný...
+Save Changes?	Uložit změny?
+feet	stopy
+Actual Trip...	Aktuální akce...
+Close None	Neuzavírat
+  Dist	  Dél
+Flip All	Převrátit vše
+Continue Here	Pokračovat zde
+Units	Jednotky
+Title Bar	Titulkový pruh
+Topo File (.top)|*.top|All Files|*.*	Soubor Topo (.top)|*.top|Všechny|*.*
+Close All	Uzavřít všechny
+Flip	Převrátit
+New Cave	Nová jeskyně
+Graphics...	Kresba...
+Reverse	Zpětně
+ Decl	 Dekl
+Declination from here...	Deklinace odsud...
+  Date	  Datum
+New trip on new day	Nová akce v nový den
+searching for Cavway...	hledám Cavway...
+connecting to {0}...	připojuji k {0}...
+{0} disconnected	{0} odpojeno
+{0}: connection failed	{0}: připojení selhalo
+Bluetooth is off	Bluetooth je vypnutý
+{0}: access denied (pairing?)	{0}: přístup odepřen (spárování?)
+Bluetooth LE needs Windows 10	Bluetooth LE potřebuje Windows 10
+Add to Existing File	Přidat do existujícího souboru
+Trip Number:	Číslo akce:
+Auto Declination	Automatická deklinace
+Include Xsection Lines	Zahrnout čáry příčných řezů
+Code Number:	Kódové číslo:
+Manual Declination	Ruční deklinace
+Trip	Akce
+Date:	Datum:
+Decl Correction:	Oprava dekl.:
+Next ID:	Další číslo:
+Automatic	Automaticky
+Pin new lines to leg 	Připínat nové čáry k záměře 
+Unlock leg 	Odemknout záměru 
+New lines pinned to 	Nové čáry připnuté k 

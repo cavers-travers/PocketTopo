@@ -28,6 +28,8 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="System.Resources.Extensions" Version="8.0.0" />
+    <!-- Slowniki jezykow (PocketTopo/Lang.cs). -->
+    <EmbeddedResource Include="PocketTopo\Jezyki\jezyk-*.txt" LogicalName="Jezyk.$([System.String]::Copy('%(Filename)').Substring(6)).txt" WithCulture="false" />
     <!-- Bluetooth Low Energy dla Cavway X1 (tylko Windows 10/11, na Windows 7 nieuzywane). -->
     <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.19041.1" />
   </ItemGroup>

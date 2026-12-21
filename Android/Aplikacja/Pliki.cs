@@ -38,6 +38,8 @@ public partial class MainActivity
 			new Command(L.T("Eksport…", "Export…"), ExportMenu),
 			new Command(L.T("Import z VisualTopo…", "Import from VisualTopo…"), () => IfSaved(() => WithStorage(Import))),
 			new Command(L.T("Bieżąca tura…", "Current trip…"), () => TripData(this, main, null, -1, true, RefreshAll)),
+			new Command(L.T("Znaczniki i zdjęcia…", "Markers and photos…"), NotesList),
+			new Command(L.T("Układ współrzędnych…", "Coordinate system…"), () => ChooseCrs(null)),
 			new Command(L.T("Przyrząd pomiarowy…", "Instrument…"), DeviceMenu),
 			new Command(L.T("Opcje…", "Options…"), Options),
 			new Command(L.T("O programie", "About"), About));
@@ -123,6 +125,10 @@ public partial class MainActivity
 			new Command("Therion (.txt)", () => Export(".txt", (string f) => Therion.WriteExport(f, main.survey, main.outline, main.sideview))),
 			new Command(L.T("DXF: plan i przekrój", "DXF: plan and side view"), ExportDxf),
 			new Command(L.T("DXF: model 3D", "DXF: 3D model"), Export3D),
+			new Command("Survex (.svx)", () => Export(".svx", (string f) => SurveyExport.WriteSurvex(f, main.survey))),
+			new Command("Walls (.srv)", () => Export(".srv", (string f) => SurveyExport.WriteWalls(f, main.survey))),
+			new Command("Google Earth (.kml)", ExportKml),
+			new Command(L.T("Rysunek SVG: plan i przekrój", "SVG drawing: plan and side view"), ExportSvg),
 			new Command("VisualTopo (.tro)", () => Export(".tro", delegate(string f)
 			{
 				System.Windows.Forms.FileDialog.Chosen = f;
@@ -290,12 +296,20 @@ public partial class MainActivity
 		{
 			AfterPermission(run: true);
 		}
+		else
+		{
+			ExtraResult(requestCode, resultCode, data);
+		}
 	}
 
 	public override void OnRequestPermissionsResult(int requestCode, string[] permissions, Permission[] grantResults)
 	{
 		base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
 		bool ok = grantResults.Length > 0 && grantResults.All(r => r == Permission.Granted);
+		if (!ok && requestCode == RequestLocation)
+		{
+			Message(this, L.T("Bez zgody na lokalizację nie można odczytać GPS.", "Without the location permission the GPS cannot be read."));
+		}
 		if (!ok && requestCode == RequestBluetooth)
 		{
 			Message(this, L.T("Bez zgody na Bluetooth („Urządzenia w pobliżu”) nie można połączyć się z przyrządem.", "Without the Bluetooth (\"Nearby devices\") permission the instrument cannot be used."));
@@ -331,14 +345,109 @@ public partial class MainActivity
 				list.Add(dir.AbsolutePath.Substring(0, num));
 			}
 		}
+		foreach ((string _, string path) in Volumes())
+		{
+			// Pamiec USB (OTG) i inne naped widoczne przy dostepie do wszystkich plikow.
+			if (!list.Contains(path))
+			{
+				list.Add(path);
+			}
+		}
 		return list;
 	}
 
-	/// <summary>Folder, od ktorego zaczyna sie wybor pliku.</summary>
+	/// <summary>Zamontowane naped (Android 11+): nazwa z systemu i sciezka.</summary>
+	private List<(string Label, string Path)> Volumes()
+	{
+		List<(string, string)> list = new List<(string, string)>();
+		if (!OperatingSystem.IsAndroidVersionAtLeast(30))
+		{
+			return list;
+		}
+		try
+		{
+			Android.OS.Storage.StorageManager manager = (Android.OS.Storage.StorageManager)GetSystemService(StorageService);
+			foreach (Android.OS.Storage.StorageVolume volume in manager.StorageVolumes)
+			{
+				string path = volume.Directory?.AbsolutePath;
+				if (path != null && volume.State == Android.OS.Environment.MediaMounted && Directory.Exists(path))
+				{
+					list.Add((volume.GetDescription(this), path));
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			Android.Util.Log.Error("PocketTopo", ex.ToString());
+		}
+		return list;
+	}
+
+	/// <summary>Ostatnio otwarty folder w oknie wyboru pliku.</summary>
+	private string LastFolder
+	{
+		get
+		{
+			return GetSharedPreferences("PocketTopoFiles", FileCreationMode.Private).GetString("LastFolder", null);
+		}
+		set
+		{
+			ISharedPreferencesEditor editor = GetSharedPreferences("PocketTopoFiles", FileCreationMode.Private).Edit();
+			editor.PutString("LastFolder", value);
+			editor.Apply();
+		}
+	}
+
+	/// <summary>Przyciski na gorze okna wyboru pliku: naped, Pobrane, Dokumenty, folder PocketTopo, ostatni folder.</summary>
+	private List<(string Label, string Path)> Places()
+	{
+		List<(string, string)> list = new List<(string, string)>();
+		List<string> roots = Roots();
+		List<(string Label, string Path)> volumes = Volumes();
+		for (int i = 0; i < roots.Count; i++)
+		{
+			string label = volumes.Where(v => v.Path == roots[i]).Select(v => v.Label).FirstOrDefault() ?? ((i == 0) ? L.T("Pamięć telefonu", "Phone storage") : L.T("Karta SD", "SD card"));
+			list.Add(((i == 0) ? ("📱 " + label) : ("💾 " + label), roots[i]));
+		}
+		if (HasStorage())
+		{
+			foreach ((string label, string type) in new (string, string)[3]
+			{
+				(L.T("Pobrane", "Downloads"), Android.OS.Environment.DirectoryDownloads),
+				(L.T("Dokumenty", "Documents"), Android.OS.Environment.DirectoryDocuments),
+				("PocketTopo", null)
+			})
+			{
+				string path = (type != null) ? Android.OS.Environment.GetExternalStoragePublicDirectory(type)?.AbsolutePath : Path.Combine(roots[0], "PocketTopo");
+				if (path != null && Directory.Exists(path))
+				{
+					list.Add(("📂 " + label, path));
+				}
+			}
+		}
+		string last = LastFolder;
+		if (last != null && Directory.Exists(last))
+		{
+			list.Insert(0, ("🕘 " + L.T("Ostatni", "Last"), last));
+		}
+		return list;
+	}
+
+	/// <summary>Folder, od ktorego zaczyna sie wybor pliku: ostatnio otwarty, potem folder aktualnego pliku.</summary>
 	private string Folder()
 	{
-		string dir = DataSet.ActualDirectory();
+		Dialogs.Places = Places;
+		Dialogs.FolderOpened = delegate(string dir)
+		{
+			LastFolder = dir;
+		};
 		List<string> roots = Roots();
+		string last = LastFolder;
+		if (!string.IsNullOrEmpty(last) && Directory.Exists(last) && roots.Any(r => last.StartsWith(r)))
+		{
+			return last;
+		}
+		string dir = DataSet.ActualDirectory();
 		if (!string.IsNullOrEmpty(dir) && Directory.Exists(dir) && roots.Any(r => dir.StartsWith(r)))
 		{
 			return dir;

@@ -1,0 +1,60 @@
+PocketTopo 2.000 - summary of modifications to version 1.372
+
+Platforms
+- Windows port to .NET Framework 4.8 (Windows 7 SP1 and later). The Pocket PC code is still in the sources.
+- Android port (phones and tablets), sharing the same core code with the PC version.
+- Program language can be chosen in the options: English, Polish, German, French, Spanish, Portuguese, Italian, Czech, Slovak and Hungarian (and Slovenian on PC).
+- Instruments: Cavway X1 (Bluetooth LE) added on PC and Android, DistoX also on Android. Cavway calibration is not included.
+- Experimental Bluetooth LE support for DistoX-BLE, BRIC4/BRIC5 and SAP5/SAP6 (protocols taken from TopoDroid; not yet tested with real instruments).
+
+File format
+- .top files stay readable by PocketTopo 1.372. New data (sketch pinning, text labels, markers) is appended after the original end of the file, and 1.372 ignores it.
+- A file without any new data is saved byte-identical to 1.372 output (tested on 219 real survey files).
+
+Data table
+- Date column (YYYY.MM.DD) and declination column. Declination can be changed from a selected row downwards.
+- Optional automatic new trip when the date changes.
+- Warnings: repeated or backsight shots of the same leg that disagree get a light-red cell (distance, azimuth or inclination). The user sets the tolerance: centimetres, or a percentage of shot length for large caves (the larger limit applies), plus degrees. The same tolerance is used to recognise three equal shots as a leg. A "Next warning" command jumps between suspicious shots.
+- Splays are shown in dark grey.
+
+Declination and coordinates
+- "Compute declination" in the trip dialog uses the IGRF-14 model (1980-2029). The result is entered as an ordinary declination, so nothing changes silently.
+- Coordinate systems for fixed points: PL-1992, PL-2000 and UTM. They are used for grid convergence, KML export and GPS.
+- Android: fixed point coordinates from GPS, averaged, with altitude above sea level.
+
+Sketches
+- Each sketch line is pinned to its nearest survey leg (or to one chosen by the user), so sketches follow the data when it changes. "Re-pin the whole sketch" command.
+- Text labels on the sketch.
+- Line editing: bend part of a line, change its colour, move it, join two lines, delete. Everything can be undone.
+- Splay display: all, current station only, last 10, or hidden.
+- Markers at stations (unexplored "?", to check "!", info "i") with a description and photos, drawn as a purple pin. A marker can also be placed anywhere along a survey leg and dragged with the Edit tool; it stays attached to the leg like the sketch. Photos are stored in a "Pictures" folder next to the .top file. There is a list of all markers.
+- Easier selection: a larger hit area for lines and stations.
+- Legs are drawn thicker than splays.
+- "Simplify" in the line menu removes small loops and wiggles left by editing.
+- Automatic leg choice weighs distance and survey order: when several legs are about equally close (overlapping surveys), the most recently measured one wins.
+- A leg is locked for drawing only from the right-click / long-press menu ("Pin new lines to leg", "Unlock leg"); the bottom line then shows "New lines pinned to ...". Tapping a leg no longer locks it by accident.
+- PC: the right mouse button drags the view in every tool (a click without moving still opens the menu); the mouse wheel zooms around the cursor, as in CAD programs.
+- The view tool has a hand icon and the edit tool a four-way arrow (both versions).
+- Text labels appear exactly where the screen was tapped. The text tool icon is a small "t", delete tools show a trash can.
+- Android: optional stylus-only drawing (a finger then moves the view), optional pinch zoom (+/- buttons instead), and two-finger rotation switched on with a compass icon (switching it off returns to north up).
+
+Views and analysis
+- 3D view of the survey (rotate, zoom). Tapping a station shows its information; a long press (PC: right click) on a station opens the station menu as on the plan.
+- Double tap (PC: double click) fits the whole survey into the view in all windows.
+- Android: the system Back button undoes the last change (a second press with nothing to undo hides the app). PC: the side mouse buttons undo and redo.
+- Android: camera works with any camera app on Android 11 and newer. The file window has buttons for the last folder, phone storage, SD card / USB drives, Downloads and Documents, and opens in the last used folder.
+- The "information" marker kind is now first and the default.
+- The 3D grid covers the whole loaded cave and can be moved up and down by dragging its corner handles; its height is shown and can be typed in.
+- PC: a comma typed in number fields is turned into a decimal point.
+- Loop closure with three methods: leg twisting by least squares (default, keeps the measured lengths), a user-chosen disturbed leg (with suggestions), and the original 1.372 method. Table values are never changed.
+
+Export
+- New formats: Survex (.svx), Walls (.srv), Google Earth (.kml), and SVG (plan and extended section at a chosen scale, with Inkscape layers, scale bar and north arrow).
+- DXF: option to include or ignore declination.
+
+Documentation
+- An appendix describing the new functions added to the existing manuals (EN, DE, FR, ES, SK, HU), plus a Polish description.
+
+Status
+- Tested on Windows 11 with a Cavway X1 and on the 219-file compatibility test set.
+- Not yet tested: Windows 7, the newest functions in the field, and the translations (not checked by native speakers).

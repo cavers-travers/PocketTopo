@@ -353,6 +353,13 @@ public class Station : IComparable
 		}
 	}
 
+	/// <summary>Liczba wpisana z kropka albo z przecinkiem, niezaleznie od ustawien regionalnych Windows.</summary>
+	internal static string Decimal(string s)
+	{
+		string sep = System.Globalization.NumberFormatInfo.CurrentInfo.NumberDecimalSeparator;
+		return s.Trim().Replace(",", sep).Replace(".", sep);
+	}
+
 	private static void SetDist(ref int val, string s, double unit)
 	{
 		if (s.TrimStart(new char[0]) == "")
@@ -362,7 +369,7 @@ public class Station : IComparable
 		}
 		try
 		{
-			val = (int)Math.Round((double)float.Parse(s) * unit);
+			val = (int)Math.Round((double)float.Parse(Decimal(s)) * unit);
 		}
 		catch
 		{
@@ -374,7 +381,7 @@ public class Station : IComparable
 	{
 		try
 		{
-			val = (short)(int)new Angle(float.Parse(s), Config.fullCircle);
+			val = (short)(int)new Angle(float.Parse(Decimal(s)), Config.fullCircle);
 		}
 		catch
 		{

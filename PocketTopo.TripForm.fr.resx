@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:element name="root" msdata:IsDataSet="true">
@@ -33,4 +33,7 @@
   <data name="labelNextId.Text" xml:space="preserve"><value>Numéro Suivant:</value></data>
   <data name="menuNew.Text" xml:space="preserve"><value>Nouveau</value></data>
   <data name="checkBoxAuto.Text" xml:space="preserve"><value>Automatique</value></data>
-  </root>
+    <data name="labelDate.Text" xml:space="preserve">
+    <value>Date :</value>
+  </data>
+</root>

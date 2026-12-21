@@ -13,12 +13,6 @@ namespace PocketTopo;
 /// <summary>Polaczenie Bluetooth Low Energy z Cavway X1 na Androidzie (na PC: PocketTopo/CavwayRadio.cs).</summary>
 internal static class CavwayRadio
 {
-	private static readonly UUID ServiceId = UUID.FromString("6e400001-b5a3-f393-e0a9-e50e24dcca9e");
-
-	private static readonly UUID WriteId = UUID.FromString("6e400002-b5a3-f393-e0a9-e50e24dcca9e");
-
-	private static readonly UUID ReadId = UUID.FromString("6e400003-b5a3-f393-e0a9-e50e24dcca9e");
-
 	private static readonly UUID NotifyId = UUID.FromString("00002902-0000-1000-8000-00805f9b34fb");
 
 	private static readonly object sync = new object();
@@ -82,7 +76,7 @@ internal static class CavwayRadio
 		public override void OnScanResult([GeneratedEnum] ScanCallbackType type, ScanResult result)
 		{
 			string name = result.ScanRecord?.DeviceName ?? result.Device.Name;
-			if (name == null || !name.StartsWith("Cavway", StringComparison.OrdinalIgnoreCase))
+			if (!Cavway.Matches(name))
 			{
 				return;
 			}
@@ -127,6 +121,9 @@ internal static class CavwayRadio
 		private bool discovering;
 
 		private byte[] part = new byte[0];
+
+		/// <summary>Charakterystyki, dla ktorych trzeba jeszcze wlaczyc powiadomienia (po kolei).</summary>
+		private readonly Queue<BluetoothGattCharacteristic> pending = new Queue<BluetoothGattCharacteristic>();
 
 		private long partTime;
 
@@ -233,11 +230,31 @@ internal static class CavwayRadio
 
 		public override void OnServicesDiscovered(BluetoothGatt g, [GeneratedEnum] GattStatus status)
 		{
-			BluetoothGattService service = g.GetService(ServiceId);
-			BluetoothGattCharacteristic reader = service?.GetCharacteristic(ReadId);
-			writer = service?.GetCharacteristic(WriteId);
-			BluetoothGattDescriptor descriptor = reader?.GetDescriptor(NotifyId);
-			if (writer == null || descriptor == null || !g.SetCharacteristicNotification(reader, true))
+			// Przyrzad moze miec kilka uslug (BRIC: pomiary i sterowanie; SAP5 lub SAP6).
+			foreach (string serviceId in Cavway.Services())
+			{
+				BluetoothGattService service = g.GetService(UUID.FromString(serviceId));
+				if (service == null)
+				{
+					continue;
+				}
+				foreach (BluetoothGattCharacteristic c in service.Characteristics)
+				{
+					if (writer == null && Cavway.IsWriter(c.Uuid.ToString()))
+					{
+						writer = c;
+					}
+					else if ((c.Properties & (GattProperty.Notify | GattProperty.Indicate)) != 0 && c.GetDescriptor(NotifyId) != null)
+					{
+						pending.Enqueue(c);
+					}
+				}
+				if (Cavway.model == Cavway.Model.Sap && pending.Count > 0)
+				{
+					break;
+				}
+			}
+			if (pending.Count == 0 || (writer == null && Cavway.model != Cavway.Model.Bric))
 			{
 				Fail(Cavway.State.Failed);
 				return;
@@ -250,13 +267,25 @@ internal static class CavwayRadio
 				}
 				Cavway.sender = Send;
 			}
-			byte[] enable = new byte[2] { 1, 0 };
-			bool ok;
-			if (OperatingSystem.IsAndroidVersionAtLeast(33))
+			EnableNext(g);
+		}
+
+		/// <summary>Wlacza powiadomienia nastepnej charakterystyki; false, gdy juz wszystkie.</summary>
+		private bool EnableNext(BluetoothGatt g)
+		{
+			if (pending.Count == 0)
+			{
+				return false;
+			}
+			BluetoothGattCharacteristic reader = pending.Dequeue();
+			BluetoothGattDescriptor descriptor = reader.GetDescriptor(NotifyId);
+			byte[] enable = ((reader.Properties & GattProperty.Notify) != 0) ? new byte[2] { 1, 0 } : new byte[2] { 2, 0 };
+			bool ok = g.SetCharacteristicNotification(reader, true);
+			if (ok && OperatingSystem.IsAndroidVersionAtLeast(33))
 			{
 				ok = g.WriteDescriptor(descriptor, enable) == 0;
 			}
-			else
+			else if (ok)
 			{
 				descriptor.SetValue(enable);
 				ok = g.WriteDescriptor(descriptor);
@@ -265,6 +294,7 @@ internal static class CavwayRadio
 			{
 				Fail(Cavway.State.Failed);
 			}
+			return true;
 		}
 
 		public override void OnDescriptorWrite(BluetoothGatt g, BluetoothGattDescriptor descriptor, [GeneratedEnum] GattStatus status)
@@ -272,6 +302,10 @@ internal static class CavwayRadio
 			if (status != GattStatus.Success)
 			{
 				Fail((status == GattStatus.InsufficientAuthentication || status == GattStatus.InsufficientEncryption) ? Cavway.State.Denied : Cavway.State.Failed);
+				return;
+			}
+			if (EnableNext(g))
+			{
 				return;
 			}
 			lock (sync)
@@ -310,6 +344,11 @@ internal static class CavwayRadio
 			bool ok = false;
 			try
 			{
+				if (writer == null)
+				{
+					Finished();
+					return;
+				}
 				GattWriteType type = ((writer.Properties & GattProperty.Write) != 0) ? GattWriteType.Default : GattWriteType.NoResponse;
 				if (OperatingSystem.IsAndroidVersionAtLeast(33))
 				{
@@ -351,21 +390,27 @@ internal static class CavwayRadio
 		{
 			if (!OperatingSystem.IsAndroidVersionAtLeast(33))
 			{
-				Arrived(c.GetValue());
+				Arrived(c.GetValue(), c.Uuid.ToString());
 			}
 		}
 
 		// Od Androida 13.
 		public override void OnCharacteristicChanged(BluetoothGatt g, BluetoothGattCharacteristic c, byte[] value)
 		{
-			Arrived(value);
+			Arrived(value, c.Uuid.ToString());
 		}
 
 		/// <summary>Sklada pakiet, gdyby przyszedl w kawalkach.</summary>
-		private void Arrived(byte[] data)
+		private void Arrived(byte[] data, string source)
 		{
 			if (data == null || !Current)
 			{
+				return;
+			}
+			if (Cavway.model != Cavway.Model.Cavway)
+			{
+				// Pozostale przyrzady wysylaja krotkie pakiety w calosci.
+				Cavway.Receive(data, source);
 				return;
 			}
 			long now = SystemClock.ElapsedRealtime();

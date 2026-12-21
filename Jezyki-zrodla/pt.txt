@@ -1,0 +1,508 @@
+1	Texto do croqui
+2	Um texto vazio o apaga.
+3	Como o telefone
+4	Idioma
+5	Nenhuma visada discordante.
+6	Todas
+7	Só a estação atual
+8	Últimas
+9	Ocultar
+10	Radiais no croqui
+11	Preto
+12	Cinza
+13	Marrom
+14	Azul
+15	Vermelho
+16	Laranja
+17	Verde
+18	Texto
+19	Linha
+20	Cor…
+21	Cor
+22	Alterar texto…
+23	Simplificar (laços e zigue-zagues)
+24	A linha já é simples.
+25	Mover a linha inteira (arrastar)
+26	Unir a outra linha (tocá-la)
+27	Apagar
+28	Desmarcar
+29	fot.
+30	Nenhum marcador. Adicione-os pelo menu de uma estação (toque longo numa estação ou numa linha da tabela) ou pelo menu da planta e do perfil («Marcador e fotos aqui»).
+31	Marcadores e fotos
+32	Estação não encontrada:
+33	Marcador e fotos…
+34	Mostrar nos dados
+35	Mostrar no mapa
+36	Mostrar na planta
+37	Mostrar no perfil
+38	Não há trechos onde colocar um marcador.
+39	Marcador
+40	Editar marcador e fotos…
+41	Apagar marcador
+42	Apagar o marcador? As fotos ficam na pasta Pictures.
+43	Descrição
+44	Remover a foto da lista? (o arquivo fica em Pictures)
+45	Remover
+46	Tirar uma foto
+47	Foto da galeria
+48	Escolher uma foto
+49	Estação
+50	Cancelar
+51	Salve o arquivo primeiro – as fotos vão para a pasta Pictures ao lado dele.
+52	Câmera
+53	Não é possível iniciar a câmera:
+54	Tire a foto e volte ao PocketTopo.
+55	Não é possível iniciar a câmera. Tire a foto com o aplicativo de câmera e adicione-a com «Foto da galeria».
+56	Não foi possível salvar a foto.
+57	Nenhuma foto nova encontrada. Você pode adicioná-la com «Foto da galeria».
+58	Não foi possível copiar a foto.
+59	Arquivo não encontrado:
+60	Não é possível ler a foto.
+61	Fechar
+62	Sistema de coordenadas dos pontos fixos
+63	A exportação KML precisa de um ponto fixo com coordenadas.
+64	SVG: escala 1:
+65	_perfil.svg
+66	Ative a localização (GPS) do telefone.
+67	Aguardando o GPS (melhor a céu aberto)…
+68	Coordenadas do GPS
+69	Salvar
+70	Precisão insuficiente:
+71	Leituras:
+72	Última precisão:
+73	Latitude:
+74	Longitude:
+75	Altitude:
+76	 m de altitude
+77	 m acima do elipsoide (corrigir à mão)
+78	Aguarde um pouco – o resultado é uma média.
+79	Salvo em
+80	Distância [cm]
+81	ou % do comprimento da visada (se maior)
+82	Direção [°]
+83	Ex.: a 2 m:
+84	 cm, a 50 m:
+85	Marcar em vermelho as visadas discordantes
+86	Visadas repetidas ou de ré de um mesmo trecho que diferem mais são marcadas em vermelho. Os mesmos limites decidem quais visadas formam um trecho.
+87	Concordância das visadas
+88	Latitude [°, N positivo]
+89	Longitude [°, E positivo]
+90	Azimutes para o norte da quadrícula (subtrair a convergência)
+91	Modelo IGRF-14 (1980–2029). Data:
+92	Informe a localização da caverna (alguns km bastam).
+93	O modelo cobre 1980–2029.
+94	Declinação:
+95	Convergência (
+96	A informar:
+97	Calcular a declinação
+98	Usar
+99	Não é possível carregar o último arquivo:
+100	Não é possível acessar o arquivo:
+101	O programa travou da última vez. Faça uma captura de tela:
+102	Nada para desfazer. Pressione de novo para ocultar o aplicativo.
+103	Desfazer
+104	Refazer
+105	Mover
+106	Borracha
+107	Fixar uma linha
+108	Editar uma linha
+109	De
+110	Para
+111	Dist.
+112	Azim.
+113	Incl.
+114	Decl.
+115	Data
+116	Estação
+117	Leste
+118	Norte
+119	Altitude
+120	Adicionar linha
+121	Adicionar estação
+122	Dados
+123	Ref.
+124	Mapa
+125	Planta
+126	Perfil
+127	Trechos\n3D
+128	Radiais\n3D
+129	Toque numa linha e depois num trecho
+130	Toque onde vai o texto ou num texto existente
+131	Toque numa linha para escolhê-la; arraste para curvá-la; toque longo – cor, unir
+132	(arquivo novo)
+133	sem instrumento
+134	procurando o Cavway…
+135	conectando a
+136	Cavway não encontrado
+137	desconectado:
+138	falha na conexão:
+139	Cavway: Bluetooth desligado
+140	acesso negado (pareamento?)
+141	Cavway não conectado
+142	: não conectado
+143	Próximo
+144	Valor inválido
+145	Data (AAAA.MM.DD)
+146	Declinação
+147	Comentário
+148	Próximo número inicial
+149	Escolher uma data…
+150	Calcular a declinação…
+151	Saída atual (visadas novas)
+152	Saída desta linha para baixo
+153	Saída desta visada
+154	Data inválida
+155	Número inválido
+156	Salvar como
+157	Abrir
+158	Nova pasta
+159	Não é possível abrir a pasta
+160	Subir
+161	Nome inválido
+162	O arquivo existe. Substituí-lo?
+163	Substituir
+164	Abrir…
+165	Salvar como…
+166	Novo arquivo nesta pasta
+167	Nova caverna
+168	Exportar…
+169	Importar do VisualTopo…
+170	Saída atual…
+171	Marcadores e fotos…
+172	Sistema de coordenadas…
+173	Instrumento…
+174	Opções…
+175	Sobre
+176	Salvar as alterações?
+177	Não salvar
+178	novo
+179	O arquivo não foi salvo!
+180	Salvo
+181	Não é possível ler o arquivo:
+182	Exportar
+183	Texto (.txt)
+184	DXF: planta e perfil
+185	DXF: modelo 3D
+186	Desenho SVG: planta e perfil
+187	Imagem desta vista (.png)
+188	exportacao
+189	Salvo:
+190	Falha na exportação:
+191	Incluir a declinação
+192	Nomes das estações
+193	Quadrícula
+194	Uma camada por cor
+195	Também outros arquivos da pasta
+196	Escala 1:
+197	_perfil.dxf
+198	Para ler e gravar seus arquivos .top, o programa precisa de acesso aos arquivos. Sem ele, só a própria pasta pode ser usada.
+199	Permitir
+200	Pasta própria
+201	Sem a permissão de localização o GPS não pode ser lido.
+202	Sem a permissão de Bluetooth («Dispositivos próximos») o instrumento não pode ser usado.
+203	Memória do telefone
+204	Cartão SD
+205	Downloads
+206	Documentos
+207	Última
+208	Esta linha pertence a outro arquivo (somente leitura)
+209	Distância
+210	Azimute
+211	Inclinação
+212	Leste [m]
+213	Norte [m]
+214	Altitude [m]
+215	Vale para toda a saída. Para mudar só desta linha para baixo, mantenha a linha pressionada.
+216	Comentário…
+217	Inverter direção ( <- )
+218	Transformar em trecho ( -> )
+219	Renumerar a partir daqui
+220	Começar aqui:
+221	Continuar aqui:
+222	Terminar aqui:
+223	Saída desta visada…
+224	Saída desta linha para baixo…
+225	Inserir linha acima
+226	Apagar linha
+227	Copiar:
+228	Colar:
+229	Marcador e fotos de
+230	Próximo aviso
+231	Começar aqui
+232	Coordenadas do GPS…
+233	Fechamento de poligonais…
+234	Os dados não têm poligonais fechadas.
+235	Fechamento de poligonais
+236	Girar os trechos (manter comprimentos)
+237	Escolher um trecho perturbado…
+238	Método original (muda comprimentos)
+239	Redefinir
+240	Escolher uma poligonal (a pior primeiro)
+241	⚠ verificar os nomes!
+242	erro
+243	 em
+244	giro de
+245	 – explica
+246	Trecho perturbado (o mais suspeito primeiro)
+247	Atenção: algumas poligonais têm um erro enorme. Verifique primeiro ali os nomes das estações.
+248	Maior giro:
+249	 de
+250	Maior mudança de comprimento:
+251	Só girar não fecha todas as poligonais; o resto será distribuído pelo método original:
+252	Os valores da tabela não vão mudar.
+253	Fechar poligonais
+254	Perfil
+255	Marcador e fotos aqui…
+256	Radiais…
+257	Corte vertical
+258	Corte transversal
+259	Corte horizontal
+260	Inverter visada
+261	Inverter a partir daqui
+262	Projetado (sim/não)
+263	Fixar de novo todo o croqui
+264	Toque onde deve ficar o corte
+265	Três visadas iguais formam um trecho
+266	Visadas de ré (para trás)
+267	Nova saída em um novo dia
+268	Mostrar outros arquivos na planta
+269	Quadrícula nos croquis
+270	Nomes das estações no mapa
+271	Nomes das estações nos croquis
+272	Linhas grossas
+273	Grados (400) em vez de graus
+274	Pés em vez de metros
+275	Só a caneta desenha (o dedo move)
+276	Zoom com dois dedos (senão botões + −)
+277	Opções
+278	Concordância das visadas…
+279	Instrumento
+280	Escolher instrumento…
+281	Conectar
+282	Desconectar
+283	Desligar a conexão automática
+284	Ligar a conexão automática
+285	Ligar o laser
+286	Desligar o laser
+287	Medir
+288	DistoX-BLE (experimental)
+289	BRIC4 / BRIC5 (experimental)
+290	SAP5 / SAP6 (experimental)
+291	DistoX (pareie-o antes nas configurações de Bluetooth)…
+292	Nenhum
+293	Escolher instrumento
+294	Baseado no PocketTopo 1.372 de Beat Heeb.
+295	Rotação com dois dedos ligada
+296	Rotação desligada, norte para cima
+297	Visadas repetidas ou de ré de um mesmo trecho concordam se diferem no máximo:
+298	distância [cm]:
+299	ou % do comprimento (se maior):
+300	direção [°]:
+301	, a 50 m:
+302	Os mesmos limites decidem quais visadas são reunidas em um trecho.
+303	Distância: 0,5–100 cm, porcentagem: 0–10 %, direção: 0,2–20°.
+304	Sistema de coordenadas
+305	As coordenadas da tabela de pontos fixos estão em:
+306	Latitude [°, N positivo]:
+307	Longitude [°, E positivo]:
+308	Data do levantamento:
+309	Azimutes para o norte da quadrícula do mapa (subtrair a convergência)
+310	Informe a localização da caverna (precisão de alguns km basta).
+311	Declinação magnética:
+312	Convergência meridiana (
+313	Modelo IGRF-14; perturbações locais não estão incluídas.
+314	Marcador da estação
+315	Fotos (na pasta Pictures ao lado do arquivo):
+316	Adicionar...
+317	Mostrar
+318	Pictures
+319	Tipo
+320	Nenhum marcador. Adicione-os pelo menu de uma estação (clique direito no mapa ou na tabela) ou pelo menu da planta e do perfil («Marcador e fotos aqui»).
+321	Clique duplo: ir à estação na tabela.
+322	Poligonais (a pior primeiro):
+323	Fecha em
+324	Trechos
+325	Comprimento
+326	Erro
+327	Erro %
+328	Avaliação
+329	Girar os trechos (sobretudo azimutes, quase sem mudar comprimentos)
+330	Trecho perturbado (os marcados abaixo absorvem a maior parte do erro)
+331	Método original do PocketTopo (também muda comprimentos)
+332	Trecho
+333	Giro necessário
+334	Explica o erro
+335	Também outros arquivos da pasta
+336	Fechar janela
+337	verificar os nomes das estações
+338	grande – algo está errado
+339	normal
+340	Trechos da poligonal escolhida, o mais suspeito primeiro:
+341	suspeito
+342	Nenhum azimute sozinho explica este erro. Verifique também comprimentos, inclinações e nomes das estações.
+343	O erro será distribuído pelo comprimento dos trechos.
+344	Marque o trecho que foi perturbado.
+345	Atenção: algumas poligonais têm um erro enorme. Verifique primeiro ali os nomes das estações.
+346	Fechada. Os valores da tabela não mudaram.
+347	Fechamento removido.
+348	Fixar uma linha: toque nela e depois num trecho
+349	Erros e método...
+350	Texto (vazio o apaga):
+351	Desenho SVG (planta e perfil)...
+352	Concordância das visadas...
+353	Idioma do sistema
+354	O idioma mudará ao reiniciar o PocketTopo.
+355	Sistema de coordenadas...
+356	Marcadores e fotos...
+357	Marcador e fotos da estação...
+358	Marcador e fotos aqui...
+359	Radiais
+360	Estação atual
+361	Texto: toque num lugar ou num texto existente (tecla T)
+362	Editar linha: toque para escolher, arraste para curvar; clique direito – cor, unir (tecla E)
+363	Cinza
+364	Alterar texto...
+365	Mover a linha inteira
+366	Unir a outra linha
+367	Editar marcador e fotos...
+368	Apagar o marcador
+369	? As fotos ficam na pasta Pictures.
+370	Escolha primeiro uma estação.
+371	Esta estação pertence a outro arquivo.
+372	A exportação KML precisa de um ponto fixo com coordenadas (tabela de pontos fixos).
+373	Escala do desenho 1:
+374	Digite um número, ex. 500.
+375	Não explorado
+376	A verificar
+377	Informação
+378	Sem marcador
+379	fotos:
+380	Toque na segunda linha para unir
+381	arraste para mover
+382	Arraste para mover a linha inteira
+383	Pontos fixos
+384	Trechos de outros arquivos
+385	Croqui da planta
+386	Marcadores
+387	Croqui
+388	Estações
+389	Legenda
+390	perfil desenvolvido
+391	planta
+392	Calcular a declinação...
+393	Altitude da quadrícula
+394	Altura da quadrícula desde o início
+395	Calibração
+396	Automático
+397	Ler
+398	Arquivo de texto (.txt)|*.txt
+399	Atualizar
+400	Arquivo de calibração (.cal)|*.cal
+401	Iniciar
+402	Parar
+403	Extra
+404	Falha na conexão!
+405	Exportar...
+406	Abrir...
+407	Salvar...
+408	Inicial
+409	Novo
+410	Atualização em andamento
+411	Arquivo de calibração (.cal)|*.cal|Todos|*.*
+412	Menu
+413	Avaliar
+414	Rótulos
+415	Desenho
+416	P
+417	Incluir:
+418	Escala:
+419	Usar quadrícula
+420	C
+421	Cortes
+422	Todos os dados
+423	Desenho (.dxf)|*.dxf
+424	Gravar perfil
+425	Visadas
+426	Gravar planta
+427	Sufixo:
+428	Camadas separadas:
+429	Todas as cores
+430	Info
+431	Corte |
+432	Corte –
+433	Sair
+434	Saída...
+435	Linhas grossas
+436	Captura de tela...
+437	Colar
+438	Renumerar
+439	-> Dados
+440	-> Perfil
+441	Calibração...
+442	-> Planta
+443	  Incl
+444	Visada ->
+445	Alt
+446	Arquivo
+447	-> Mapa
+448	Copiar
+449	Texto...
+450	  De
+451	Mostrar nomes
+452	Fechar atual
+453	  Azi
+454	Erro de leitura em
+455	    Para
+456	Apagar linha
+457	Poligonais
+458	Info...
+459	Arquivo Topo (.top)|*.top
+460	Inteligente
+461	Conectar aqui
+462	Começar aqui
+463	Nova linha
+464	Mostrar quadrícula
+465	Mostrar tudo
+466	Salvar como...
+467	Importar
+468	Outro...
+469	Salvar as alterações?
+470	pés
+471	Saída atual...
+472	Não fechar nenhuma
+473	  Dist
+474	Inverter tudo
+475	Continuar aqui
+476	Unidades
+477	Barra de título
+478	Arquivo Topo (.top)|*.top|Todos|*.*
+479	Fechar todas
+480	Inverter
+481	Nova caverna
+482	Desenho...
+483	De ré
+484	 Decl
+485	Declinação a partir daqui...
+486	  Data
+487	Nova saída em um novo dia
+488	procurando o Cavway...
+489	conectando a {0}...
+490	{0} desconectado
+491	{0}: falha na conexão
+492	Bluetooth desligado
+493	{0}: acesso negado (pareamento?)
+494	Bluetooth LE precisa do Windows 10
+495	Adicionar a um arquivo existente
+496	Número da saída:
+497	Declinação automática
+498	Incluir linhas de corte
+499	Número de código:
+500	Declinação manual
+501	Saída
+502	Data:
+503	Correção de decl.:
+504	Próximo número:
+505	Automático
+506	Fixar as novas linhas ao trecho
+507	Desbloquear o trecho
+508	Novas linhas fixadas a

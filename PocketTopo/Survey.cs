@@ -410,7 +410,35 @@ public class Survey
 
 	internal Undo undo;
 
+	internal readonly Notes notes;
+
 	private Station actual;
+
+	/// <summary>Ciag aktualnego pliku i ciagi z innych plikow (do eksportu SVG).</summary>
+	internal Station Actual => actual;
+
+	/// <summary>Prostokat obejmujacy punkty aktualnego pliku (all - takze pozostalych) na planie albo przekroju.</summary>
+	internal bool Bounds(bool side, bool all, out System.Drawing.Rectangle r)
+	{
+		Update();
+		long minX = long.MaxValue, minY = long.MaxValue, maxX = long.MinValue, maxY = long.MinValue;
+		foreach (Station first in new Station[2] { actual, (all && !side) ? template : null })
+		{
+			for (Station s = first; s != null; s = s.next)
+			{
+				int x = side ? s.d : s.x;
+				int y = side ? s.h : s.y;
+				minX = Math.Min(minX, x);
+				minY = Math.Min(minY, y);
+				maxX = Math.Max(maxX, x);
+				maxY = Math.Max(maxY, y);
+			}
+		}
+		r = (minX <= maxX) ? new System.Drawing.Rectangle((int)minX, (int)minY, (int)(maxX - minX), (int)(maxY - minY)) : default(System.Drawing.Rectangle);
+		return minX <= maxX;
+	}
+
+	internal Station Template => template;
 
 	private Station template;
 
@@ -484,6 +512,7 @@ public class Survey
 		this.database = database;
 		this.references = references;
 		undo = new Undo(this);
+		notes = new Notes(this);
 		undo.UndoChanged += undoChanged;
 		Station.survey = this;
 	}
@@ -1196,6 +1225,7 @@ public class Survey
 		valid = true;
 		undo.Reset();
 		disturbed.Clear();
+		notes.list.Clear();
 	}
 
 	internal void SetBoundary()
@@ -1332,6 +1362,11 @@ public class Survey
 		{
 			text = text + ":  " + Reference.grid.ToString(new MetricLocation(refBase.loc.e + s.x, refBase.loc.n - s.y, refBase.loc.alt - s.h));
 		}
+		Note note = notes.For(s);
+		if (note != null)
+		{
+			text = text + "   " + note.Describe();
+		}
 		return text;
 	}
 
@@ -1340,6 +1375,70 @@ public class Survey
 		x = (int)(loc.e - refBase.loc.e);
 		y = (int)(refBase.loc.n - loc.n);
 		h = refBase.loc.alt - loc.alt;
+	}
+
+	private int splayFrom;
+
+	private ID splayId1;
+
+	private ID splayId2;
+
+	/// <summary>Ile ostatnich domiarow widac w trybie "ostatnie".</summary>
+	internal const int LastSplays = 10;
+
+	/// <summary>Przygotowuje wybor domiarow do pokazania na szkicu (Config.splayMode); "act" - wskazany punkt.</summary>
+	internal void SetupSplays(Station act)
+	{
+		splayFrom = dataBoundary;
+		splayId1 = (splayId2 = ID.UNDEF);
+		if (Config.splayMode == 1)
+		{
+			if (act != null)
+			{
+				splayId1 = act.num;
+				return;
+			}
+			for (int i = database.Count - 1; i >= dataBoundary; i--)
+			{
+				Station s = (Station)database[i];
+				if (s.from != ID.UNDEF)
+				{
+					splayId1 = s.from;
+					splayId2 = s.to;
+					break;
+				}
+			}
+		}
+		else if (Config.splayMode == 2)
+		{
+			int count = 0;
+			splayFrom = database.Count;
+			for (int i = database.Count - 1; i >= dataBoundary && count < LastSplays; i--)
+			{
+				Station s = (Station)database[i];
+				if (s.from != ID.UNDEF && s.to == ID.UNDEF)
+				{
+					count++;
+					splayFrom = i;
+				}
+			}
+		}
+	}
+
+	/// <summary>Czy domiar widac na szkicu; wybrany wiersz tabeli widac zawsze.</summary>
+	internal bool SplayVisible(Station s)
+	{
+		switch (Config.splayMode)
+		{
+		case 1:
+			return s.idx == selectedRow || (s.from != ID.UNDEF && (s.from == splayId1 || s.from == splayId2));
+		case 2:
+			return s.idx >= splayFrom || s.idx == selectedRow;
+		case 3:
+			return s.idx == selectedRow;
+		default:
+			return true;
+		}
 	}
 
 	internal int PaintOutline(Mapping m, Graphics g, Rectangle clip, bool all, bool showId, Pen line, Pen cross, Pen tLine, Pen tCross)
@@ -1367,7 +1466,7 @@ public class Survey
 				if (next.OutlineVisible(w))
 				{
 					next.PaintOutline(m, g, tLine, showStat, tCross != null);
-					if (tCross != null)
+					if (tCross != null && Config.splayMode == 0)
 					{
 						for (Station station = next.cross; station != null; station = station.next)
 						{
@@ -1387,7 +1486,10 @@ public class Survey
 				{
 					for (Station station = next.cross; station != null; station = station.next)
 					{
-						station.PaintOutline(m, g, cross, 0);
+						if (SplayVisible(station))
+						{
+							station.PaintOutline(m, g, cross, 0);
+						}
 					}
 				}
 				num++;
@@ -1420,7 +1522,10 @@ public class Survey
 				{
 					for (Station station = next.cross; station != null; station = station.next)
 					{
-						station.PaintSideview(m, g, cross, 0);
+						if (SplayVisible(station))
+						{
+							station.PaintSideview(m, g, cross, 0);
+						}
 					}
 				}
 				num++;
@@ -2026,6 +2131,41 @@ public class Survey
 		if (idx >= dataBoundary)
 		{
 			undo.DoOp(new RenumOp(database, idx));
+		}
+	}
+
+	/// <summary>Nowe wspolrzedne punktu odniesienia (np. z GPS) jako jeden krok do cofniecia.</summary>
+	internal void SetLocation(int row, MetricLocation loc)
+	{
+		if (Writable(references, row))
+		{
+			undo.DoOp(new LocOp(references, row, loc));
+		}
+	}
+
+	private class LocOp : Undoable
+	{
+		private readonly BindingSource data;
+
+		private readonly int row;
+
+		private MetricLocation loc;
+
+		internal LocOp(BindingSource data, int row, MetricLocation loc)
+		{
+			obj = (this.data = data);
+			this.row = row;
+			this.loc = loc;
+		}
+
+		internal override bool Do()
+		{
+			Reference reference = (Reference)data[row];
+			MetricLocation old = reference.loc;
+			reference.loc = loc;
+			loc = old;
+			data.ResetItem(row);
+			return true;
 		}
 	}
 

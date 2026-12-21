@@ -11,9 +11,9 @@ internal class Polygon : Element
 
 	private Point[] points;
 
-	private Pen pen;
+	internal Pen pen;
 
-	private Rectangle box;
+	internal Rectangle box;
 
 	/// <summary>Odcinek, z ktorym kreska teraz sie porusza (numer w list.frame).</summary>
 	internal int leg = -1;
@@ -73,7 +73,7 @@ internal class Polygon : Element
 		spare = new SketchPin(points, list.frame, leg, manual: false);
 	}
 
-	private void SetPoints(Point[] value)
+	internal void SetPoints(Point[] value)
 	{
 		if (value == points)
 		{
@@ -142,6 +142,92 @@ internal class Polygon : Element
 			throw new FormatException();
 		}
 		return new SketchPin(shape, frames[index], num, manual);
+	}
+
+	/// <summary>Kolor w pliku .top: 1 czarny, 2 szary, 3 brazowy, 4 niebieski, 5 czerwony, 6 zielony, 7 pomaranczowy.</summary>
+	internal static byte PenCode(Pen pen)
+	{
+		if (pen == MainForm.black)
+		{
+			return 1;
+		}
+		if (pen == MainForm.gray)
+		{
+			return 2;
+		}
+		if (pen == MainForm.brown)
+		{
+			return 3;
+		}
+		if (pen == MainForm.blue)
+		{
+			return 4;
+		}
+		if (pen == MainForm.red)
+		{
+			return 5;
+		}
+		return (byte)((pen == MainForm.orange) ? 7 : 6);
+	}
+
+	internal static Pen PenOf(int code)
+	{
+		return code switch
+		{
+			1 => MainForm.black,
+			2 => MainForm.gray,
+			3 => MainForm.brown,
+			4 => MainForm.blue,
+			5 => MainForm.red,
+			7 => MainForm.orange,
+			_ => MainForm.green,
+		};
+	}
+
+	/// <summary>Kolory szkicu w kolejnosci przyciskow.</summary>
+	internal static Pen[] Pens => new Pen[7] { MainForm.black, MainForm.gray, MainForm.brown, MainForm.blue, MainForm.red, MainForm.orange, MainForm.green };
+
+	/// <summary>Tekst napisu; zwykla kreska go nie ma.</summary>
+	internal virtual string Text
+	{
+		get
+		{
+			return null;
+		}
+		set
+		{
+		}
+	}
+
+	internal Change.State GetState()
+	{
+		return new Change.State
+		{
+			pin = pin,
+			pen = pen,
+			text = Text,
+			gone = gone
+		};
+	}
+
+	internal void SetState(Change.State state, Drawing list)
+	{
+		pen = state.pen;
+		Text = state.text;
+		gone = state.gone;
+		ChangePin(state.pin);
+		if (state.pin != null && state.pin.leg < 0)
+		{
+			SetPoints(state.pin.points);
+		}
+		Sync(list);
+	}
+
+	/// <summary>Ksztalt w trakcie poprawiania (jeszcze nie przypiety).</summary>
+	internal void Preview(Point[] value)
+	{
+		SetPoints(value);
+		list.mapping.ctrl.Invalidate();
 	}
 
 	/// <summary>Kreska w kolorze zaznaczenia.</summary>
@@ -263,16 +349,14 @@ internal class Polygon : Element
 
 	internal override int Distance(int x, int y)
 	{
-		int num = int.MaxValue;
+		// Odleglosc od calej linii: prosta kreska ma punkty tylko na koncach.
+		double num = double.MaxValue;
 		for (int i = 0; i < points.Length; i++)
 		{
-			int num2 = Math.Abs(x - points[i].X) + Math.Abs(y - points[i].Y);
-			if (num2 < num)
-			{
-				num = num2;
-			}
+			Point prev = points[Math.Max(0, i - 1)];
+			num = Math.Min(num, SketchFrame.Distance(x, y, prev.X, prev.Y, points[i].X, points[i].Y));
 		}
-		return num;
+		return (num < int.MaxValue) ? (int)num : int.MaxValue;
 	}
 
 	internal override int Paint(Graphics g, Rectangle clip)
@@ -335,34 +419,7 @@ internal class Polygon : Element
 			w.w.Write(points[i].X);
 			w.w.Write(points[i].Y);
 		}
-		if (pen == MainForm.black)
-		{
-			w.w.Write((byte)1);
-		}
-		else if (pen == MainForm.gray)
-		{
-			w.w.Write((byte)2);
-		}
-		else if (pen == MainForm.brown)
-		{
-			w.w.Write((byte)3);
-		}
-		else if (pen == MainForm.blue)
-		{
-			w.w.Write((byte)4);
-		}
-		else if (pen == MainForm.red)
-		{
-			w.w.Write((byte)5);
-		}
-		else if (pen == MainForm.orange)
-		{
-			w.w.Write((byte)7);
-		}
-		else
-		{
-			w.w.Write((byte)6);
-		}
+		w.w.Write(PenCode(pen));
 	}
 
 	internal override void Read(FileReader r)
@@ -397,30 +454,7 @@ internal class Polygon : Element
 			}
 		}
 		box = Rectangle.FromLTRB(num2, num3, num4, num5);
-		switch ((int)r.r.ReadByte())
-		{
-		case 1:
-			pen = MainForm.black;
-			break;
-		case 2:
-			pen = MainForm.gray;
-			break;
-		case 3:
-			pen = MainForm.brown;
-			break;
-		case 4:
-			pen = MainForm.blue;
-			break;
-		case 5:
-			pen = MainForm.red;
-			break;
-		case 7:
-			pen = MainForm.orange;
-			break;
-		default:
-			pen = MainForm.green;
-			break;
-		}
+		pen = PenOf(r.r.ReadByte());
 	}
 
 	internal override void WriteDXF(DXFWriter w, int x0, int y0)
@@ -438,6 +472,11 @@ internal class Polygon : Element
 		{
 			w.DxfPoint(w.SketchPoint(points[0], x0, y0), pen, x0, y0);
 		}
+	}
+
+	internal override void WriteSvg(SvgWriter w, int x0, int y0)
+	{
+		w.Line(points, x0, y0, pen);
 	}
 
 	internal override void WriteTherion(TextWriter w, int x0, int y0, int opt)

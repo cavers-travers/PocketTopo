@@ -121,7 +121,7 @@ internal class Drawing
 			{
 				deleted.Add(((Delete)next).deleted);
 			}
-			else if (!(next is Repin) && !deleted.Contains(next))
+			else if (!(next is Step) && !deleted.Contains(next) && !next.gone)
 			{
 				list.Add(next);
 			}
@@ -129,15 +129,43 @@ internal class Drawing
 		return list;
 	}
 
+	/// <summary>Elementy zapisywane na liscie czytanej przez PocketTopo 1.372 (bez napisow).</summary>
+	internal List<Element> Stored()
+	{
+		return Visible().FindAll((Element e) => !e.Extra);
+	}
+
+	internal List<TextLabel> Labels()
+	{
+		return Visible().FindAll((Element e) => e is TextLabel).ConvertAll((Element e) => (TextLabel)e);
+	}
+
+	/// <summary>Napis z dopisku do pliku; dochodzi przed granica cofania.</summary>
+	internal void AddLoaded(Element e)
+	{
+		e.next = elems;
+		elems = e;
+		limit = elems;
+		e.list = this;
+	}
+
+	internal void WriteSvg(SvgWriter w, int x0, int y0)
+	{
+		foreach (Element element in Visible())
+		{
+			element.WriteSvg(w, x0, y0);
+		}
+	}
+
 	/// <summary>Czy plik musi zawierac przypiecia. Nieruszany stary szkic zapisuje sie dokladnie tak jak dawniej.</summary>
 	internal bool HasPins()
 	{
-		return Visible().Exists((Element e) => e.pinned || e.Moved);
+		return Stored().Exists((Element e) => e.pinned || e.Moved);
 	}
 
 	internal void WritePins(FileWriter w, int boundary)
 	{
-		List<Element> list = Visible();
+		List<Element> list = Stored();
 		List<SketchFrame> frames = new List<SketchFrame> { frame ?? new SketchFrame(new SketchFrame.Leg[0]) };
 		foreach (Element element in list)
 		{
@@ -174,7 +202,7 @@ internal class Drawing
 			frames.Add(SketchFrame.Read(r, survey));
 		}
 		SketchFrame[] array = frames.ToArray();
-		List<Element> list = Visible();
+		List<Element> list = Stored();
 		if (r.r.ReadInt32() != list.Count)
 		{
 			throw new FormatException();
@@ -193,7 +221,7 @@ internal class Drawing
 
 	internal void SetPins(SketchPin[] pins)
 	{
-		List<Element> list = Visible();
+		List<Element> list = Stored();
 		for (int i = 0; i < pins.Length; i++)
 		{
 			list[i].ChangePin(pins[i]);
@@ -217,9 +245,10 @@ internal class Drawing
 		}
 	}
 
+	/// <summary>Element najblizszy wskazanemu miejscu, w zasiegu trafiania w linie.</summary>
 	internal Element Search(int x, int y)
 	{
-		int num = mapping.Delta;
+		int num = mapping.PickReach;
 		Element result = null;
 		for (Element next = elems; next != null; next = next.next)
 		{
@@ -227,7 +256,7 @@ internal class Drawing
 			{
 				next.hidden = false;
 			}
-			else
+			else if (!next.gone)
 			{
 				int num2 = next.Distance(x, y);
 				if (num2 < num)
@@ -256,7 +285,7 @@ internal class Drawing
 			{
 				next.hidden = false;
 			}
-			else
+			else if (!next.gone)
 			{
 				num += next.Paint(g, w);
 			}
@@ -275,7 +304,7 @@ internal class Drawing
 			{
 				next.hidden = false;
 			}
-			else
+			else if (!next.gone)
 			{
 				next.Offset(dx, dy);
 			}
@@ -344,7 +373,7 @@ internal class Drawing
 			{
 				next.hidden = false;
 			}
-			else
+			else if (!next.gone)
 			{
 				next.Write(w);
 			}
@@ -409,7 +438,7 @@ internal class Drawing
 			{
 				next.hidden = false;
 			}
-			else
+			else if (!next.gone)
 			{
 				next.WriteTherion(w, x0, y0, opt);
 			}
@@ -424,7 +453,7 @@ internal class Drawing
 			{
 				next.hidden = false;
 			}
-			else
+			else if (!next.gone)
 			{
 				next.WriteDXF(w, x0, y0);
 			}

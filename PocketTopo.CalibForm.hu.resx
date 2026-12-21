@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>  <data name="$this.Text" xml:space="preserve">
+    <value>Kalibrálás</value>
+  </data>
+  <data name="connFailed.Text" xml:space="preserve">
+    <value>Sikertelen kapcsolódás!</value>
+  </data>
+  <data name="inProgress.Text" xml:space="preserve">
+    <value>Frissítés folyamatban</value>
+  </data>
+  <data name="menuAuto.Text" xml:space="preserve">
+    <value>Automatikus</value>
+  </data>
+  <data name="menuConnect.Text" xml:space="preserve">
+    <value>Kapcsolódás</value>
+  </data>
+  <data name="menuDisconn.Text" xml:space="preserve">
+    <value>Bontás</value>
+  </data>
+  <data name="menuEvaluate.Text" xml:space="preserve">
+    <value>Kiértékelés</value>
+  </data>
+  <data name="menuExport.Text" xml:space="preserve">
+    <value>Exportálás...</value>
+  </data>
+  <data name="menuExtra.Text" xml:space="preserve">
+    <value>Extra</value>
+  </data>
+  <data name="menuInitial.Text" xml:space="preserve">
+    <value>Kezdeti</value>
+  </data>
+  <data name="menuMenu.Text" xml:space="preserve">
+    <value>Menü</value>
+  </data>
+  <data name="menuNew.Text" xml:space="preserve">
+    <value>Új</value>
+  </data>
+  <data name="menuOpen.Text" xml:space="preserve">
+    <value>Megnyitás...</value>
+  </data>
+  <data name="menuRead.Text" xml:space="preserve">
+    <value>Olvasás</value>
+  </data>
+  <data name="menuSave.Text" xml:space="preserve">
+    <value>Mentés...</value>
+  </data>
+  <data name="menuStart.Text" xml:space="preserve">
+    <value>Indítás</value>
+  </data>
+  <data name="menuStop.Text" xml:space="preserve">
+    <value>Leállítás</value>
+  </data>
+  <data name="menuUpdate.Text" xml:space="preserve">
+    <value>Frissítés</value>
+  </data>
+  <data name="openFileDialog.Filter" xml:space="preserve">
+    <value>Kalibrációs fájl (.cal)|*.cal|Minden fájl|*.*</value>
+  </data>
+  <data name="saveFileDialog.Filter" xml:space="preserve">
+    <value>Kalibrációs fájl (.cal)|*.cal</value>
+  </data>
+  <data name="txtFileDialog.Filter" xml:space="preserve">
+    <value>Szövegfájl (.txt)|*.txt</value>
+  </data>
+</root>

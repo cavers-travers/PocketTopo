@@ -1,0 +1,508 @@
+1	Text v náčrte
+2	Prázdny text ho zmaže.
+3	Podľa telefónu
+4	Jazyk
+5	Žiadne nezhodné merania.
+6	Všetky
+7	Iba aktuálny bod
+8	Posledné
+9	Skryť
+10	Bočné zámery v náčrte
+11	Čierna
+12	Sivá
+13	Hnedá
+14	Modrá
+15	Červená
+16	Oranžová
+17	Zelená
+18	Text
+19	Čiara
+20	Farba…
+21	Farba
+22	Zmeniť text…
+23	Zjednodušiť (slučky a kľučky)
+24	Čiara je už jednoduchá.
+25	Presunúť celú čiaru (ťahať)
+26	Spojiť s inou čiarou (ťuknúť na ňu)
+27	Zmazať
+28	Zrušiť výber
+29	fot.
+30	Žiadne značky. Pridajte ich z ponuky bodu (dlhé podržanie na bode alebo na riadku tabuľky) alebo z ponuky pôdorysu a rezu („Značka a fotky tu“).
+31	Značky a fotky
+32	Bod sa nenašiel:
+33	Značka a fotky…
+34	Ukázať v dátach
+35	Ukázať na mape
+36	Ukázať v pôdoryse
+37	Ukázať v reze
+38	Nie sú žiadne zámery, na ktoré by sa dala dať značka.
+39	Značka
+40	Upraviť značku a fotky…
+41	Zmazať značku
+42	Zmazať značku? Fotky zostanú v priečinku Pictures.
+43	Popis
+44	Odstrániť fotku zo zoznamu? (súbor zostane v Pictures)
+45	Odstrániť
+46	Odfotiť
+47	Fotka z galérie
+48	Vybrať fotku
+49	Bod
+50	Zrušiť
+51	Najprv uložte súbor – fotky sa ukladajú do priečinka Pictures vedľa neho.
+52	Fotoaparát
+53	Fotoaparát sa nedá spustiť:
+54	Odfoťte a vráťte sa do PocketTopo.
+55	Fotoaparát sa nedá spustiť. Odfoťte aplikáciou fotoaparátu a pridajte fotku cez „Fotka z galérie“.
+56	Fotku sa nepodarilo uložiť.
+57	Nenašla sa žiadna nová fotka. Môžete ju pridať cez „Fotka z galérie“.
+58	Fotku sa nepodarilo skopírovať.
+59	Súbor sa nenašiel:
+60	Fotku sa nedá prečítať.
+61	Zavrieť
+62	Súradnicový systém pevných bodov
+63	Export do KML potrebuje pevný bod so súradnicami.
+64	SVG: mierka 1:
+65	_rez.svg
+66	Zapnite polohu (GPS) v telefóne.
+67	Čakám na GPS (najlepšie pod otvoreným nebom)…
+68	Súradnice z GPS
+69	Uložiť
+70	Príliš nízka presnosť:
+71	Merania:
+72	Posledná presnosť:
+73	Zemepisná šírka:
+74	Zemepisná dĺžka:
+75	Nadmorská výška:
+76	 m n. m.
+77	 m nad elipsoidom (opraviť ručne)
+78	Chvíľu počkajte – výsledok sa priemeruje.
+79	Uložené do
+80	Dĺžka [cm]
+81	alebo % dĺžky merania (ak je to viac)
+82	Smer [°]
+83	Napr. pri 2 m:
+84	 cm, pri 50 m:
+85	Nezhodné merania označiť červenou
+86	Opakované alebo spätné merania jednej zámery, ktoré sa líšia viac, sa označia červenou. Tie isté limity rozhodujú, ktoré merania tvoria zámeru.
+87	Zhoda meraní
+88	Zemepisná šírka [°, S kladná]
+89	Zemepisná dĺžka [°, V kladná]
+90	Azimuty k severu súradnicovej siete (odpočítať konvergenciu)
+91	Model IGRF-14 (1980–2029). Dátum:
+92	Zadajte polohu jaskyne (stačí na pár km).
+93	Model platí pre roky 1980–2029.
+94	Deklinácia:
+95	Konvergencia (
+96	Zadať:
+97	Vypočítať deklináciu
+98	Použiť
+99	Posledný súbor sa nedá načítať:
+100	K súboru sa nedá pristúpiť:
+101	Program minule spadol. Urobte, prosím, snímku obrazovky:
+102	Nie je čo vrátiť. Stlačte znova na skrytie aplikácie.
+103	Späť
+104	Znova
+105	Posun
+106	Guma
+107	Pripnúť čiaru
+108	Upraviť čiaru
+109	Od
+110	Do
+111	Dĺž.
+112	Azim.
+113	Sklon
+114	Dekl.
+115	Dátum
+116	Bod
+117	Východ
+118	Sever
+119	Výška
+120	Pridať riadok
+121	Pridať bod
+122	Dáta
+123	Pevné
+124	Mapa
+125	Pôdorys
+126	Rez
+127	Zámery\n3D
+128	Bočné\n3D
+129	Ťuknite na čiaru, potom na zámeru
+130	Ťuknite na miesto textu alebo na existujúci text
+131	Ťuknutím vyberte čiaru; ťahaním ju ohnete; dlhé podržanie – farba, spojenie
+132	(nový súbor)
+133	žiadny prístroj
+134	hľadám Cavway…
+135	pripájam k
+136	Cavway sa nenašiel
+137	odpojený:
+138	pripojenie zlyhalo:
+139	Cavway: Bluetooth je vypnutý
+140	prístup zamietnutý (spárovanie?)
+141	Cavway nie je pripojený
+142	: nepripojený
+143	Ďalej
+144	Neplatná hodnota
+145	Dátum (RRRR.MM.DD)
+146	Deklinácia
+147	Komentár
+148	Ďalšie počiatočné číslo
+149	Vybrať dátum…
+150	Vypočítať deklináciu…
+151	Aktuálna akcia (nové merania)
+152	Akcia od tohto riadku nadol
+153	Akcia tohto merania
+154	Neplatný dátum
+155	Neplatné číslo
+156	Uložiť ako
+157	Otvoriť
+158	Nový priečinok
+159	Priečinok sa nedá otvoriť
+160	Hore
+161	Neplatný názov
+162	Súbor existuje. Nahradiť ho?
+163	Nahradiť
+164	Otvoriť…
+165	Uložiť ako…
+166	Nový súbor v tomto priečinku
+167	Nová jaskyňa
+168	Exportovať…
+169	Importovať z VisualTopo…
+170	Aktuálna akcia…
+171	Značky a fotky…
+172	Súradnicový systém…
+173	Prístroj…
+174	Možnosti…
+175	O programe
+176	Uložiť zmeny?
+177	Neukladať
+178	novy
+179	Súbor nebol uložený!
+180	Uložené
+181	Súbor sa nedá prečítať:
+182	Export
+183	Text (.txt)
+184	DXF: pôdorys a rez
+185	DXF: 3D model
+186	Kresba SVG: pôdorys a rez
+187	Obrázok tohto pohľadu (.png)
+188	export
+189	Uložené:
+190	Export zlyhal:
+191	Zahrnúť deklináciu
+192	Čísla bodov
+193	Mriežka
+194	Jedna vrstva pre každú farbu
+195	Aj ostatné súbory priečinka
+196	Mierka 1:
+197	_rez.dxf
+198	Na čítanie a zápis súborov .top potrebuje program prístup k súborom. Bez neho môže používať iba vlastný priečinok.
+199	Povoliť
+200	Vlastný priečinok
+201	Bez povolenia polohy sa GPS nedá čítať.
+202	Bez povolenia Bluetooth („Zariadenia v okolí“) sa prístroj nedá použiť.
+203	Pamäť telefónu
+204	SD karta
+205	Stiahnuté
+206	Dokumenty
+207	Posledný
+208	Tento riadok patrí inému súboru (iba na čítanie)
+209	Dĺžka
+210	Azimut
+211	Sklon
+212	Východ [m]
+213	Sever [m]
+214	Výška [m]
+215	Platí pre celú akciu. Ak ju chcete zmeniť iba od tohto riadku nadol, podržte riadok dlhšie.
+216	Komentár…
+217	Otočiť smer ( <- )
+218	Urobiť z toho zámeru ( -> )
+219	Prečíslovať odtiaľto
+220	Začať tu:
+221	Pokračovať tu:
+222	Skončiť tu:
+223	Akcia tohto merania…
+224	Akcia od tohto riadku nadol…
+225	Vložiť riadok nad
+226	Zmazať riadok
+227	Kopírovať:
+228	Vložiť:
+229	Značka a fotky bodu
+230	Ďalšie upozornenie
+231	Začať tu
+232	Súradnice z GPS…
+233	Uzatváranie slučiek…
+234	V dátach nie sú žiadne uzavreté slučky.
+235	Uzatváranie slučiek
+236	Pootočiť zámery (dĺžky zostanú)
+237	Vybrať narušenú zámeru…
+238	Pôvodná metóda (mení dĺžky)
+239	Obnoviť
+240	Vybrať slučku (najhoršia prvá)
+241	⚠ skontrolujte čísla!
+242	chyba
+243	 v
+244	pootočenie o
+245	 – vysvetľuje
+246	Narušená zámera (najpodozrivejšia prvá)
+247	Pozor: niektoré slučky majú obrovskú chybu. Najprv tam skontrolujte čísla bodov.
+248	Najväčšie pootočenie:
+249	 o
+250	Najväčšia zmena dĺžky:
+251	Samotné pootočenie neuzavrie všetky slučky; zvyšok sa rozdelí pôvodnou metódou:
+252	Hodnoty v tabuľke sa nezmenia.
+253	Uzavrieť slučky
+254	Rez
+255	Značka a fotky tu…
+256	Bočné zámery…
+257	Zvislý priečny rez
+258	Priečny rez
+259	Vodorovný rez
+260	Prevrátiť meranie
+261	Prevrátiť odtiaľto
+262	Premietnutý (áno/nie)
+263	Znova pripnúť celý náčrt
+264	Ťuknite na miesto priečneho rezu
+265	Tri rovnaké merania tvoria zámeru
+266	Spätné merania
+267	Nová akcia v nový deň
+268	Ukázať ostatné súbory v pôdoryse
+269	Mriežka v náčrtoch
+270	Čísla bodov na mape
+271	Čísla bodov v náčrtoch
+272	Hrubé čiary
+273	Grady (400) namiesto stupňov
+274	Stopy namiesto metrov
+275	Kreslí iba pero (prst posúva)
+276	Zväčšovanie dvoma prstami (inak tlačidlá + −)
+277	Možnosti
+278	Zhoda meraní…
+279	Prístroj
+280	Vybrať prístroj…
+281	Pripojiť
+282	Odpojiť
+283	Vypnúť automatické pripájanie
+284	Zapnúť automatické pripájanie
+285	Zapnúť laser
+286	Vypnúť laser
+287	Merať
+288	DistoX-BLE (experimentálne)
+289	BRIC4 / BRIC5 (experimentálne)
+290	SAP5 / SAP6 (experimentálne)
+291	DistoX (najprv ho spárujte v nastaveniach Bluetooth)…
+292	Žiadny
+293	Vybrať prístroj
+294	Na základe PocketTopo 1.372 od Beata Heeba.
+295	Otáčanie dvoma prstami zapnuté
+296	Otáčanie vypnuté, sever hore
+297	Opakované alebo spätné merania jednej zámery sa zhodujú, ak sa líšia najviac o:
+298	dĺžka [cm]:
+299	alebo % dĺžky (ak je to viac):
+300	smer [°]:
+301	, pri 50 m:
+302	Tie isté limity rozhodujú, ktoré merania sa spoja do zámery.
+303	Dĺžka: 0,5–100 cm, percentá: 0–10 %, smer: 0,2–20°.
+304	Súradnicový systém
+305	Súradnice v tabuľke pevných bodov sú v:
+306	Zemepisná šírka [°, S kladná]:
+307	Zemepisná dĺžka [°, V kladná]:
+308	Dátum merania:
+309	Azimuty k severu súradnicovej siete mapy (odpočítať konvergenciu)
+310	Zadajte polohu jaskyne (stačí presnosť na pár km).
+311	Magnetická deklinácia:
+312	Meridiánová konvergencia (
+313	Model IGRF-14; miestne anomálie nie sú zahrnuté.
+314	Značka bodu
+315	Fotky (v priečinku Pictures vedľa súboru):
+316	Pridať...
+317	Ukázať
+318	Pictures
+319	Druh
+320	Žiadne značky. Pridajte ich z ponuky bodu (pravé tlačidlo na mape alebo v tabuľke) alebo z ponuky pôdorysu a rezu („Značka a fotky tu“).
+321	Dvojklik: prejsť na bod v tabuľke.
+322	Slučky (najhoršia prvá):
+323	Uzatvára sa v
+324	Zámery
+325	Dĺžka
+326	Chyba
+327	Chyba %
+328	Hodnotenie
+329	Pootočiť zámery (hlavne azimuty, dĺžky takmer bez zmeny)
+330	Narušená zámera (označené nižšie preberú väčšinu chyby)
+331	Pôvodná metóda PocketTopo (mení aj dĺžky)
+332	Zámera
+333	Potrebné pootočenie
+334	Vysvetľuje chybu
+335	Aj ostatné súbory priečinka
+336	Zavrieť okno
+337	skontrolujte čísla bodov
+338	veľká – niečo je zle
+339	normálna
+340	Zámery vybranej slučky, najpodozrivejšia prvá:
+341	podozrivá
+342	Žiadny samotný azimut nevysvetľuje túto chybu. Skontrolujte aj dĺžky, sklony a čísla bodov.
+343	Chyba sa rozdelí podľa dĺžky zámer.
+344	Označte zámeru, ktorá bola narušená.
+345	Pozor: niektoré slučky majú obrovskú chybu. Najprv tam skontrolujte čísla bodov.
+346	Uzavreté. Hodnoty v tabuľke sa nezmenili.
+347	Uzáver odstránený.
+348	Pripnúť čiaru: ťuknite na ňu, potom na zámeru
+349	Chyby a metóda...
+350	Text (prázdny ho zmaže):
+351	Kresba SVG (pôdorys a rez)...
+352	Zhoda meraní...
+353	Jazyk systému
+354	Jazyk sa zmení po reštarte PocketTopo.
+355	Súradnicový systém...
+356	Značky a fotky...
+357	Značka a fotky bodu...
+358	Značka a fotky tu...
+359	Bočné zámery
+360	Aktuálny bod
+361	Text: ťuknite na miesto alebo existujúci text (kláves T)
+362	Upraviť čiaru: ťuknutím vybrať, ťahaním ohnúť; pravé tlačidlo – farba, spojenie (kláves E)
+363	Sivá
+364	Zmeniť text...
+365	Presunúť celú čiaru
+366	Spojiť s inou čiarou
+367	Upraviť značku a fotky...
+368	Zmazať značku
+369	? Fotky zostanú v priečinku Pictures.
+370	Najprv vyberte bod.
+371	Tento bod patrí inému súboru.
+372	Export do KML potrebuje pevný bod so súradnicami (tabuľka pevných bodov).
+373	Mierka kresby 1:
+374	Zadajte číslo, napr. 500.
+375	Nepreskúmané
+376	Na kontrolu
+377	Informácia
+378	Bez značky
+379	fotky:
+380	Ťuknite na druhú čiaru na spojenie
+381	ťahaním presuniete
+382	Ťahaním presuniete celú čiaru
+383	Pevné body
+384	Zámery iných súborov
+385	Náčrt pôdorysu
+386	Značky
+387	Náčrt
+388	Body
+389	Legenda
+390	rozvinutý rez
+391	pôdorys
+392	Vypočítať deklináciu...
+393	Výška mriežky
+394	Výška mriežky od začiatku
+395	Kalibrácia
+396	Automaticky
+397	Čítať
+398	Textový súbor (.txt)|*.txt
+399	Aktualizovať
+400	Kalibračný súbor (.cal)|*.cal
+401	Štart
+402	Stop
+403	Extra
+404	Pripojenie zlyhalo!
+405	Exportovať...
+406	Otvoriť...
+407	Uložiť...
+408	Počiatočné
+409	Nový
+410	Prebieha aktualizácia
+411	Kalibračný súbor (.cal)|*.cal|Všetky|*.*
+412	Ponuka
+413	Vyhodnotiť
+414	Popisy
+415	Kresba
+416	P
+417	Zahrnúť:
+418	Mierka:
+419	Použiť mriežku
+420	R
+421	Priečne rezy
+422	Všetky dáta
+423	Kresba (.dxf)|*.dxf
+424	Zapísať rez
+425	Merania
+426	Zapísať pôdorys
+427	Prípona:
+428	Samostatné vrstvy:
+429	Všetky farby
+430	Info
+431	Priečny rez |
+432	Priečny rez –
+433	Koniec
+434	Akcia...
+435	Hrubé čiary
+436	Snímka obrazovky...
+437	Vložiť
+438	Prečíslovať
+439	-> Dáta
+440	-> Rez
+441	Kalibrácia...
+442	-> Pôdorys
+443	  Sklon
+444	Meranie ->
+445	Výška
+446	Súbor
+447	-> Mapa
+448	Kopírovať
+449	Text...
+450	  Od
+451	Ukázať čísla
+452	Uzavrieť aktuálnu
+453	  Azi
+454	Chyba čítania v
+455	    Do
+456	Zmazať riadok
+457	Slučky
+458	Info...
+459	Súbor Topo (.top)|*.top
+460	Inteligentne
+461	Pripojiť tu
+462	Začať tu
+463	Nový riadok
+464	Ukázať mriežku
+465	Ukázať všetko
+466	Uložiť ako...
+467	Importovať
+468	Iný...
+469	Uložiť zmeny?
+470	stopy
+471	Aktuálna akcia...
+472	Neuzatvárať
+473	  Dĺž
+474	Prevrátiť všetko
+475	Pokračovať tu
+476	Jednotky
+477	Titulný pruh
+478	Súbor Topo (.top)|*.top|Všetky|*.*
+479	Uzavrieť všetky
+480	Prevrátiť
+481	Nová jaskyňa
+482	Kresba...
+483	Spätne
+484	 Dekl
+485	Deklinácia odtiaľto...
+486	  Dátum
+487	Nová akcia v nový deň
+488	hľadám Cavway...
+489	pripájam k {0}...
+490	{0} odpojený
+491	{0}: pripojenie zlyhalo
+492	Bluetooth je vypnutý
+493	{0}: prístup zamietnutý (spárovanie?)
+494	Bluetooth LE potrebuje Windows 10
+495	Pridať do existujúceho súboru
+496	Číslo akcie:
+497	Automatická deklinácia
+498	Zahrnúť čiary priečnych rezov
+499	Kódové číslo:
+500	Ručná deklinácia
+501	Akcia
+502	Dátum:
+503	Oprava dekl.:
+504	Ďalšie číslo:
+505	Automaticky
+506	Pripínať nové čiary k zámere
+507	Odomknúť zámeru
+508	Nové čiary pripnuté k

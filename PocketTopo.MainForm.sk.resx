@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>  <data name="cavway.Connecting" xml:space="preserve">
+    <value>pripájam k {0}...</value>
+  </data>
+  <data name="cavway.Denied" xml:space="preserve">
+    <value>{0}: prístup zamietnutý (spárovanie?)</value>
+  </data>
+  <data name="cavway.Failed" xml:space="preserve">
+    <value>{0}: pripojenie zlyhalo</value>
+  </data>
+  <data name="cavway.Lost" xml:space="preserve">
+    <value>{0} odpojený</value>
+  </data>
+  <data name="cavway.NoBluetooth" xml:space="preserve">
+    <value>Bluetooth je vypnutý</value>
+  </data>
+  <data name="cavway.NotFound" xml:space="preserve">
+    <value>Cavway sa nenašiel</value>
+  </data>
+  <data name="cavway.Searching" xml:space="preserve">
+    <value>hľadám Cavway...</value>
+  </data>
+  <data name="cavway.Unsupported" xml:space="preserve">
+    <value>Bluetooth LE potrebuje Windows 10</value>
+  </data>
+  <data name="dataGridTextBoxColumn1.HeaderText" xml:space="preserve">
+    <value>  Od</value>
+  </data>
+  <data name="dataGridTextBoxColumn2.HeaderText" xml:space="preserve">
+    <value>    Do</value>
+  </data>
+  <data name="dataGridTextBoxColumn3.HeaderText" xml:space="preserve">
+    <value>  Dĺž</value>
+  </data>
+  <data name="dataGridTextBoxColumn4.HeaderText" xml:space="preserve">
+    <value>  Azi</value>
+  </data>
+  <data name="dataGridTextBoxColumn5.HeaderText" xml:space="preserve">
+    <value>  Sklon</value>
+  </data>
+  <data name="dataGridTextBoxColumn7.HeaderText" xml:space="preserve">
+    <value> Dekl</value>
+  </data>
+  <data name="dataGridTextBoxColumn8.HeaderText" xml:space="preserve">
+    <value>  Dátum</value>
+  </data>
+  <data name="dataGridTextBoxColumnR2.HeaderText" xml:space="preserve">
+    <value>Východ</value>
+  </data>
+  <data name="dataGridTextBoxColumnR3.HeaderText" xml:space="preserve">
+    <value>Sever</value>
+  </data>
+  <data name="dataGridTextBoxColumnR4.HeaderText" xml:space="preserve">
+    <value>Výška</value>
+  </data>
+  <data name="fileError.Text" xml:space="preserve">
+    <value>Chyba čítania v </value>
+  </data>
+  <data name="menuAll.Text" xml:space="preserve">
+    <value>Ukázať všetko</value>
+  </data>
+  <data name="menuAuto.Text" xml:space="preserve">
+    <value>Automaticky</value>
+  </data>
+  <data name="menuAutoDate.Text" xml:space="preserve">
+    <value>Nová akcia v nový deň</value>
+  </data>
+  <data name="menuCalib.Text" xml:space="preserve">
+    <value>Kalibrácia...</value>
+  </data>
+  <data name="menuCloseAct.Text" xml:space="preserve">
+    <value>Uzavrieť aktuálnu</value>
+  </data>
+  <data name="menuCloseAll.Text" xml:space="preserve">
+    <value>Uzavrieť všetky</value>
+  </data>
+  <data name="menuCloseNone.Text" xml:space="preserve">
+    <value>Neuzatvárať</value>
+  </data>
+  <data name="menuComX.Text" xml:space="preserve">
+    <value>Iný...</value>
+  </data>
+  <data name="menuComment.Text" xml:space="preserve">
+    <value>Komentár</value>
+  </data>
+  <data name="menuConnect.Text" xml:space="preserve">
+    <value>Pripojiť</value>
+  </data>
+  <data name="menuCont.Text" xml:space="preserve">
+    <value>Pokračovať tu</value>
+  </data>
+  <data name="menuCopy.Text" xml:space="preserve">
+    <value>Kopírovať</value>
+  </data>
+  <data name="menuD2M.Text" xml:space="preserve">
+    <value>-&gt; Mapa</value>
+  </data>
+  <data name="menuD2O.Text" xml:space="preserve">
+    <value>-&gt; Pôdorys</value>
+  </data>
+  <data name="menuD2S.Text" xml:space="preserve">
+    <value>-&gt; Rez</value>
+  </data>
+  <data name="menuDelete.Text" xml:space="preserve">
+    <value>Zmazať riadok</value>
+  </data>
+  <data name="menuDisconn.Text" xml:space="preserve">
+    <value>Odpojiť</value>
+  </data>
+  <data name="menuDumpM.Text" xml:space="preserve">
+    <value>Snímka obrazovky...</value>
+  </data>
+  <data name="menuDumpP.Text" xml:space="preserve">
+    <value>Snímka obrazovky...</value>
+  </data>
+  <data name="menuDumpS.Text" xml:space="preserve">
+    <value>Snímka obrazovky...</value>
+  </data>
+  <data name="menuEnd.Text" xml:space="preserve">
+    <value>Pripojiť tu</value>
+  </data>
+  <data name="menuExit.Text" xml:space="preserve">
+    <value>Koniec</value>
+  </data>
+  <data name="menuExpDXF.Text" xml:space="preserve">
+    <value>Kresba...</value>
+  </data>
+  <data name="menuExpText.Text" xml:space="preserve">
+    <value>Text...</value>
+  </data>
+  <data name="menuExport.Text" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="menuFeet.Text" xml:space="preserve">
+    <value>stopy</value>
+  </data>
+  <data name="menuFile.Text" xml:space="preserve">
+    <value>Súbor</value>
+  </data>
+  <data name="menuFlip.Text" xml:space="preserve">
+    <value>Prevrátiť</value>
+  </data>
+  <data name="menuFlipAll.Text" xml:space="preserve">
+    <value>Prevrátiť všetko</value>
+  </data>
+  <data name="menuIds.Text" xml:space="preserve">
+    <value>Ukázať čísla</value>
+  </data>
+  <data name="menuIdsP.Text" xml:space="preserve">
+    <value>Ukázať čísla</value>
+  </data>
+  <data name="menuIdsS.Text" xml:space="preserve">
+    <value>Ukázať čísla</value>
+  </data>
+  <data name="menuImport.Text" xml:space="preserve">
+    <value>Importovať</value>
+  </data>
+  <data name="menuInfo.Text" xml:space="preserve">
+    <value>Info...</value>
+  </data>
+  <data name="menuInsert.Text" xml:space="preserve">
+    <value>Nový riadok</value>
+  </data>
+  <data name="menuLoops.Text" xml:space="preserve">
+    <value>Slučky</value>
+  </data>
+  <data name="menuM2D.Text" xml:space="preserve">
+    <value>-&gt; Dáta</value>
+  </data>
+  <data name="menuM2O.Text" xml:space="preserve">
+    <value>-&gt; Pôdorys</value>
+  </data>
+  <data name="menuM2S.Text" xml:space="preserve">
+    <value>-&gt; Rez</value>
+  </data>
+  <data name="menuMenu.Text" xml:space="preserve">
+    <value>Ponuka</value>
+  </data>
+  <data name="menuNew.Text" xml:space="preserve">
+    <value>Nový</value>
+  </data>
+  <data name="menuNewCave.Text" xml:space="preserve">
+    <value>Nová jaskyňa</value>
+  </data>
+  <data name="menuNone.Text" xml:space="preserve">
+    <value>Žiadny</value>
+  </data>
+  <data name="menuO2D.Text" xml:space="preserve">
+    <value>-&gt; Dáta</value>
+  </data>
+  <data name="menuO2M.Text" xml:space="preserve">
+    <value>-&gt; Mapa</value>
+  </data>
+  <data name="menuO2S.Text" xml:space="preserve">
+    <value>-&gt; Rez</value>
+  </data>
+  <data name="menuOpen.Text" xml:space="preserve">
+    <value>Otvoriť...</value>
+  </data>
+  <data name="menuOpt.Text" xml:space="preserve">
+    <value>Možnosti</value>
+  </data>
+  <data name="menuOptM.Text" xml:space="preserve">
+    <value>Možnosti</value>
+  </data>
+  <data name="menuOptP.Text" xml:space="preserve">
+    <value>Možnosti</value>
+  </data>
+  <data name="menuOptS.Text" xml:space="preserve">
+    <value>Možnosti</value>
+  </data>
+  <data name="menuPaste.Text" xml:space="preserve">
+    <value>Vložiť</value>
+  </data>
+  <data name="menuR2M.Text" xml:space="preserve">
+    <value>-&gt; Mapa</value>
+  </data>
+  <data name="menuR2O.Text" xml:space="preserve">
+    <value>-&gt; Pôdorys</value>
+  </data>
+  <data name="menuR2S.Text" xml:space="preserve">
+    <value>-&gt; Rez</value>
+  </data>
+  <data name="menuRComm.Text" xml:space="preserve">
+    <value>Komentár</value>
+  </data>
+  <data name="menuRCopy.Text" xml:space="preserve">
+    <value>Kopírovať</value>
+  </data>
+  <data name="menuRDelete.Text" xml:space="preserve">
+    <value>Zmazať riadok</value>
+  </data>
+  <data name="menuRInsert.Text" xml:space="preserve">
+    <value>Nový riadok</value>
+  </data>
+  <data name="menuRPaste.Text" xml:space="preserve">
+    <value>Vložiť</value>
+  </data>
+  <data name="menuRStart.Text" xml:space="preserve">
+    <value>Začať tu</value>
+  </data>
+  <data name="menuRaster.Text" xml:space="preserve">
+    <value>Ukázať mriežku</value>
+  </data>
+  <data name="menuRasterS.Text" xml:space="preserve">
+    <value>Ukázať mriežku</value>
+  </data>
+  <data name="menuRedo.Text" xml:space="preserve">
+    <value>Znova</value>
+  </data>
+  <data name="menuRenum.Text" xml:space="preserve">
+    <value>Prečíslovať</value>
+  </data>
+  <data name="menuReverse.Text" xml:space="preserve">
+    <value>Spätne</value>
+  </data>
+  <data name="menuS2D.Text" xml:space="preserve">
+    <value>-&gt; Dáta</value>
+  </data>
+  <data name="menuS2M.Text" xml:space="preserve">
+    <value>-&gt; Mapa</value>
+  </data>
+  <data name="menuS2O.Text" xml:space="preserve">
+    <value>-&gt; Pôdorys</value>
+  </data>
+  <data name="menuSTrip.Text" xml:space="preserve">
+    <value>Akcia...</value>
+  </data>
+  <data name="menuSave.Text" xml:space="preserve">
+    <value>Uložiť</value>
+  </data>
+  <data name="menuSaveAs.Text" xml:space="preserve">
+    <value>Uložiť ako...</value>
+  </data>
+  <data name="menuSmart.Text" xml:space="preserve">
+    <value>Inteligentne</value>
+  </data>
+  <data name="menuSplitTrip.Text" xml:space="preserve">
+    <value>Deklinácia odtiaľto...</value>
+  </data>
+  <data name="menuStart.Text" xml:space="preserve">
+    <value>Začať tu</value>
+  </data>
+  <data name="menuThick.Text" xml:space="preserve">
+    <value>Hrubé čiary</value>
+  </data>
+  <data name="menuThickP.Text" xml:space="preserve">
+    <value>Hrubé čiary</value>
+  </data>
+  <data name="menuThickS.Text" xml:space="preserve">
+    <value>Hrubé čiary</value>
+  </data>
+  <data name="menuTitle.Text" xml:space="preserve">
+    <value>Titulný pruh</value>
+  </data>
+  <data name="menuToBranch.Text" xml:space="preserve">
+    <value>Meranie -&gt;</value>
+  </data>
+  <data name="menuTrip.Text" xml:space="preserve">
+    <value>Aktuálna akcia...</value>
+  </data>
+  <data name="menuUndo.Text" xml:space="preserve">
+    <value>Späť</value>
+  </data>
+  <data name="menuUnit.Text" xml:space="preserve">
+    <value>Jednotky</value>
+  </data>
+  <data name="menuXSect.Text" xml:space="preserve">
+    <value>Priečny rez |</value>
+  </data>
+  <data name="menuXSectH.Text" xml:space="preserve">
+    <value>Priečny rez –</value>
+  </data>
+  <data name="menuXSectV.Text" xml:space="preserve">
+    <value>Priečny rez |</value>
+  </data>
+  <data name="openFileDialog.Filter" xml:space="preserve">
+    <value>Súbor Topo (.top)|*.top|Všetky|*.*</value>
+  </data>
+  <data name="saveChanges.Text" xml:space="preserve">
+    <value>Uložiť zmeny?</value>
+  </data>
+  <data name="saveFileDialog.Filter" xml:space="preserve">
+    <value>Súbor Topo (.top)|*.top</value>
+  </data>
+  <data name="txtFileDialog.Filter" xml:space="preserve">
+    <value>Textový súbor (.txt)|*.txt</value>
+  </data>
+</root>
