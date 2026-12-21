@@ -1,5 +1,5 @@
-// .NET Compact Framework nie ma tego atrybutu, wiec program definiowal go sam.
-// Na PC atrybut jest w systemie - wlasna kopia bylaby bledem (okna nie dzialalyby w trybie STA).
+// .NET Compact Framework has no such attribute, so the program defined it itself.
+// On the PC the attribute is in the system - an own copy would be a bug (windows would not work in STA mode).
 #if POCKETPC
 using System.Runtime.InteropServices;
 

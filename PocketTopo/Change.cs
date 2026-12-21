@@ -4,8 +4,8 @@ using System.Drawing;
 namespace PocketTopo;
 
 /// <summary>
-/// Poprawka kresek lub napisow (ksztalt, kolor, tekst, polaczenie) jako jeden krok, ktory mozna cofnac.
-/// Zamienia stan kazdej kreski z zapamietanym.
+/// Edit of lines or text labels (shape, colour, text, joining) as one step that can be undone.
+/// Swaps the state of each line with the remembered one.
 /// </summary>
 internal class Change : Step
 {
@@ -38,7 +38,7 @@ internal class Change : Step
 		AddNew(list, new List<Polygon> { target }, new List<State> { state });
 	}
 
-	/// <summary>Nowy ksztalt kreski, przypiety do tego samego odcinka co dotad.</summary>
+	/// <summary>New line shape, pinned to the same leg as before.</summary>
 	internal static State Shape(Drawing list, Polygon line, Point[] points)
 	{
 		State state = line.GetState();

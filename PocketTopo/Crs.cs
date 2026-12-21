@@ -4,12 +4,12 @@ using System.Collections.Generic;
 namespace PocketTopo;
 
 /// <summary>
-/// Uklad wspolrzednych tabeli punktow odniesienia: PL-1992, PL-2000 albo UTM (odwzorowania Gaussa-Krugera
-/// na elipsoidzie GRS80, od WGS84 rozni sie o ulamek milimetra). Wzory Krugera, blad ponizej 1 mm.
+/// Coordinate system of the reference point table: PL-1992, PL-2000 or UTM (Gauss-Krueger projections
+/// on the GRS80 ellipsoid, which differs from WGS84 by a fraction of a millimetre). Krueger formulas, error below 1 mm.
 /// </summary>
 internal class Crs
 {
-	/// <summary>Numer EPSG; pod nim uklad jest zapisany w ustawieniach.</summary>
+	/// <summary>EPSG number; the coordinate system is stored under it in the settings.</summary>
 	internal readonly int epsg;
 
 	internal readonly string name;
@@ -49,7 +49,7 @@ internal class Crs
 		return name;
 	}
 
-	/// <summary>Uklad wybrany w ustawieniach albo null.</summary>
+	/// <summary>Coordinate system chosen in the settings, or null.</summary>
 	internal static Crs Current => ByEpsg(Config.crs);
 
 	internal static Crs Utm(int zone, bool south)
@@ -83,7 +83,7 @@ internal class Crs
 		return null;
 	}
 
-	/// <summary>Wszystkie uklady do wyboru; polskie na poczatku.</summary>
+	/// <summary>All coordinate systems to choose from; Polish ones first.</summary>
 	internal static List<Crs> All()
 	{
 		List<Crs> list = new List<Crs>();
@@ -103,7 +103,7 @@ internal class Crs
 		return list;
 	}
 
-	/// <summary>Uklady pasujace do miejsca na Ziemi, najpierw lokalne.</summary>
+	/// <summary>Coordinate systems matching a place on Earth, local ones first.</summary>
 	internal static List<Crs> For(double lat, double lon)
 	{
 		List<Crs> list = new List<Crs>();
@@ -116,7 +116,7 @@ internal class Crs
 		return list;
 	}
 
-	/// <summary>Uklad rozpoznany po samych liczbach [m] albo null; UTM nie da sie rozpoznac, bo nie widac strefy.</summary>
+	/// <summary>Coordinate system recognised from the numbers alone [m], or null; UTM cannot be recognised because the zone is unknown.</summary>
 	internal static Crs Guess(double e, double n)
 	{
 		int zone = (int)(e / 1000000.0);
@@ -176,19 +176,19 @@ internal class Crs
 		lon = lon0 + Math.Atan2(Math.Sinh(eta), Math.Cos(xi)) * 180.0 / Math.PI;
 	}
 
-	/// <summary>Zbieznosc poludnikow [stopnie]: o tyle polnoc siatki mapy jest odchylona na wschod od geograficznej.</summary>
+	/// <summary>Meridian convergence [degrees]: map grid north is turned this much east of true north.</summary>
 	internal double Convergence(double lat, double lon)
 	{
 		return Math.Atan(Math.Tan((lon - lon0) * Math.PI / 180.0) * Math.Sin(lat * Math.PI / 180.0)) * 180.0 / Math.PI;
 	}
 
-	/// <summary>Punkt odniesienia z wpisanymi wspolrzednymi; wiersz z samymi zerami to tylko poczatek ukladu.</summary>
+	/// <summary>Reference point with coordinates entered; a row of zeros only is just the origin of the system.</summary>
 	internal static bool IsReal(Reference r)
 	{
 		return r != null && r.loc.e != long.MinValue && r.loc.n != long.MinValue && (r.loc.e != 0L || r.loc.n != 0L);
 	}
 
-	/// <summary>Pierwszy punkt odniesienia z wpisanymi wspolrzednymi: najpierw z aktualnego pliku.</summary>
+	/// <summary>First reference point with coordinates entered: from the current file first.</summary>
 	internal static Reference FindReference(Survey survey)
 	{
 		Reference other = null;
@@ -207,7 +207,7 @@ internal class Crs
 		return other;
 	}
 
-	/// <summary>Polozenie do obliczen: z punktu odniesienia (gdy uklad jest znany lub rozpoznany) albo ostatnio podane.</summary>
+	/// <summary>Position for calculations: from the reference point (when the system is known or recognised) or the last given one.</summary>
 	internal static bool StartPosition(Survey survey, out double lat, out double lon)
 	{
 		survey.Update();
@@ -225,7 +225,7 @@ internal class Crs
 		return SavedPosition(out lat, out lon);
 	}
 
-	/// <summary>Szerokosc i dlugosc geograficzna z ustawien, np. "49.25 19.93".</summary>
+	/// <summary>Latitude and longitude from the settings, e.g. "49.25 19.93".</summary>
 	internal static bool SavedPosition(out double lat, out double lon)
 	{
 		lat = (lon = 0.0);
@@ -238,7 +238,7 @@ internal class Crs
 		Config.geoPosition = lat.ToString("f5", Exporter.inv) + " " + lon.ToString("f5", Exporter.inv);
 	}
 
-	/// <summary>Stopnie dziesietne z kropka albo przecinkiem.</summary>
+	/// <summary>Decimal degrees with a point or a comma.</summary>
 	internal static bool ParseGeo(string s, double limit, out double value)
 	{
 		return double.TryParse(s.Trim().Replace(',', '.'), System.Globalization.NumberStyles.Float, Exporter.inv, out value) && Math.Abs(value) <= limit;

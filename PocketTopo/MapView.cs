@@ -141,7 +141,7 @@ internal class MapView : Control
 #if !MOBILE
 	private bool rightMoved;
 
-	/// <summary>Po przesunieciu widoku prawym przyciskiem menu sie nie pokazuje.</summary>
+	/// <summary>After panning with the right button the menu is not shown.</summary>
 	protected override void WndProc(ref Message m)
 	{
 		if (m.Msg == 0x007B && rightMoved && m.LParam.ToInt64() != -1)
@@ -172,7 +172,7 @@ internal class MapView : Control
 #if !MOBILE
 			if (a.Button == MouseButtons.Right)
 			{
-				// Drobne drgniecie przy kliknieciu nie zabiera menu.
+				// A small jitter during the click does not cancel the menu.
 				if (!moved && System.Math.Abs(a.X - mX) + System.Math.Abs(a.Y - mY) < 4)
 				{
 					return;
@@ -202,7 +202,7 @@ internal class MapView : Control
 	{
 	}
 
-	/// <summary>Podwojne klikniecie: wszystkie pliki na srodku ekranu.</summary>
+	/// <summary>Double click: all files in the middle of the screen.</summary>
 	internal void FitAll()
 	{
 		if (survey.Bounds(side: false, all: true, out var r))

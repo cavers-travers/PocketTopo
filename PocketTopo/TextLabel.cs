@@ -6,14 +6,14 @@ using System.IO;
 namespace PocketTopo;
 
 /// <summary>
-/// Napis na szkicu. Porusza sie z ciagiem jak kreska z jednego punktu. PocketTopo 1.372 napisow nie zna,
-/// wiec sa zapisywane w dopisku na koncu pliku .top (DataSet), a nie na liscie elementow szkicu.
+/// Text label on the sketch. Moves with the survey like a one-point line. PocketTopo 1.372 does not know text labels,
+/// so they are saved in the extension at the end of the .top file (DataSet), not in the sketch element list.
 /// </summary>
 internal class TextLabel : Polygon
 {
 	private string text = "";
 
-	/// <summary>Ostatnio zmierzona wielkosc napisu na ekranie.</summary>
+	/// <summary>Last measured size of the text on the screen.</summary>
 	private SizeF size = new SizeF(40f, 12f);
 
 	private static readonly Dictionary<Color, Brush> brushes = new Dictionary<Color, Brush>();
@@ -52,7 +52,7 @@ internal class TextLabel : Polygon
 		return label;
 	}
 
-	/// <summary>Nowy napis w miejscu ekranu (x, y).</summary>
+	/// <summary>New text label at the screen place (x, y).</summary>
 	internal static void AddNew(Drawing list, int x, int y, Pen pen, string text)
 	{
 		list.mapping.Screen2AltWorld(x, y, out x, out y);
@@ -60,8 +60,8 @@ internal class TextLabel : Polygon
 	}
 
 	/// <summary>
-	/// Nowy napis w miejscu szkicu (wx, wy). Miejsce liczy sie w chwili klikniecia: okienko z klawiatura
-	/// moze w tym czasie zmienic wielkosc i polozenie widoku.
+	/// New text label at the sketch place (wx, wy). The place is computed at the moment of the click: the keyboard window
+	/// may change the size and position of the view meanwhile.
 	/// </summary>
 	internal static void AddAt(Drawing list, int wx, int wy, Pen pen, string text)
 	{
@@ -69,7 +69,7 @@ internal class TextLabel : Polygon
 		list.mapping.ctrl.Invalidate();
 	}
 
-	/// <summary>Prostokat napisu w terenie.</summary>
+	/// <summary>Rectangle of the text label in the field.</summary>
 	private Rectangle Area()
 	{
 		int s = list.mapping.ScaleFactor();

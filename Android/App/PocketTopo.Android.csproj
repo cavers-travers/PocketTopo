@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android36.1</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>PocketTopo</RootNamespace>
+    <AssemblyName>PocketTopo.Android</AssemblyName>
+    <ApplicationId>pl.pockettopo.android</ApplicationId>
+    <ApplicationDisplayVersion>2.000</ApplicationDisplayVersion>
+    <ApplicationVersion>2000</ApplicationVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'">
+    <RuntimeIdentifiers Condition="'$(RuntimeIdentifiers)'==''">android-arm64;android-arm</RuntimeIdentifiers>
+    <!-- The AOT compiler cannot handle the ^ character in folder names such as D:\^CLAUDE. -->
+    <RunAOTCompilation>false</RunAOTCompilation>
+  </PropertyGroup>
+  <!-- The signing key is outside git (../../../android-key/signing.props); without it the APK is signed with a debug key. -->
+  <Import Project="..\..\..\android-key\signing.props" Condition="Exists('..\..\..\android-key\signing.props')" />
+  <Import Project="..\Core\Core.props" />
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);CA1422;XA4301</NoWarn>
+  </PropertyGroup>
+</Project>

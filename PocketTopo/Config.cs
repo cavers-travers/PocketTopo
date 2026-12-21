@@ -57,7 +57,7 @@ public class Config
 
 	private static string lang = "";
 
-	/// <summary>Jezyk systemu, zapamietany przy uruchomieniu.</summary>
+	/// <summary>System language, remembered at startup.</summary>
 	private static readonly CultureInfo system = CultureInfo.CurrentUICulture;
 
 	private static bool warn = true;
@@ -132,7 +132,7 @@ public class Config
 		}
 	}
 
-	/// <summary>Nowa tura, gdy pomiar z przyrzadu przychodzi innego dnia niz data biezacej tury.</summary>
+	/// <summary>New trip when a shot from the instrument arrives on a different day than the current trip date.</summary>
 	public static bool autoDate
 	{
 		get
@@ -217,7 +217,7 @@ public class Config
 		}
 	}
 
-	/// <summary>Metoda zamykania petli (LoopSolver.Twist, Disturbed, Classic).</summary>
+	/// <summary>Loop closure method (LoopSolver.Twist, Disturbed, Classic).</summary>
 	public static int loopMethod
 	{
 		get
@@ -233,7 +233,7 @@ public class Config
 
 	public static int LineWidth => (!thick) ? 1 : 2;
 
-	/// <summary>Grubosc ciagu tam, gdzie widac go razem z domiarami.</summary>
+	/// <summary>Width of the survey line where it is shown together with splays.</summary>
 	public static int LegWidth => 2 * LineWidth;
 
 	public static bool metricUnits
@@ -312,7 +312,7 @@ public class Config
 		}
 	}
 
-	/// <summary>Najwieksza roznica dlugosci [mm] pomiarow tego samego ciagu.</summary>
+	/// <summary>Largest length difference [mm] between shots of the same leg.</summary>
 	public static int tolDist
 	{
 		get
@@ -326,7 +326,7 @@ public class Config
 		}
 	}
 
-	/// <summary>Najwiekszy kat [0,1 stopnia] miedzy pomiarami tego samego ciagu.</summary>
+	/// <summary>Largest angle [0.1 degree] between shots of the same leg.</summary>
 	public static int tolAngle
 	{
 		get
@@ -340,7 +340,7 @@ public class Config
 		}
 	}
 
-	/// <summary>Dodatkowa granica roznicy dlugosci w 0,1% dlugosci pomiaru (duze jaskinie); 0 = wylaczona.</summary>
+	/// <summary>Additional length difference limit in 0.1% of the shot length (large caves); 0 = off.</summary>
 	public static int tolPercent
 	{
 		get
@@ -354,7 +354,7 @@ public class Config
 		}
 	}
 
-	/// <summary>Jezyk programu: "" = jak w systemie, inaczej kod, np. "pl". Dziala po ponownym uruchomieniu.</summary>
+	/// <summary>Program language: "" = as in the system, otherwise a code, e.g. "pl". Takes effect after a restart.</summary>
 	public static string language
 	{
 		get
@@ -369,7 +369,7 @@ public class Config
 		}
 	}
 
-	/// <summary>Odczyt jezyka zaraz po uruchomieniu, zanim powstana okna.</summary>
+	/// <summary>Reads the language right after startup, before any window is created.</summary>
 	internal static void ApplyLanguage()
 	{
 		try
@@ -404,16 +404,16 @@ public class Config
 		CultureInfo.DefaultThreadCurrentUICulture = culture;
 	}
 
-	/// <summary>Dopuszczalna roznica dlugosci [mm] dla pomiaru o dlugosci dist [mm]: wieksza z dwoch granic.</summary>
+	/// <summary>Allowed length difference [mm] for a shot of length dist [mm]: the larger of two limits.</summary>
 	internal static int DistLimit(int dist)
 	{
 		return Math.Max(tolD, (int)Math.Min(int.MaxValue, (long)Math.Abs(dist) * tolP / 1000));
 	}
 
-	/// <summary>To samo co tolAngle: odleglosc koncow dwoch kierunkow o dlugosci 1000.</summary>
+	/// <summary>The same as tolAngle: distance between the ends of two directions of length 1000.</summary>
 	internal static int AngleChord => (int)Math.Round(2000.0 * Math.Sin(tolA * Math.PI / 3600.0));
 
-	/// <summary>Czerwone komorki przy pomiarach niezgodnych z pozostalymi.</summary>
+	/// <summary>Red cells for shots that disagree with the others.</summary>
 	public static bool warnings
 	{
 		get
@@ -426,7 +426,7 @@ public class Config
 		}
 	}
 
-	/// <summary>Domiary na szkicach: 0 wszystkie, 1 biezacego punktu, 2 ostatnie, 3 zadne.</summary>
+	/// <summary>Splays on sketches: 0 all, 1 of the current station, 2 last ones, 3 none.</summary>
 	public static int splayMode
 	{
 		get
@@ -440,7 +440,7 @@ public class Config
 		}
 	}
 
-	/// <summary>Uklad wspolrzednych punktow odniesienia (numer EPSG); 0 = nie wybrano.</summary>
+	/// <summary>Coordinate system of the reference points (EPSG number); 0 = not chosen.</summary>
 	public static int crs
 	{
 		get
@@ -454,7 +454,7 @@ public class Config
 		}
 	}
 
-	/// <summary>Ostatnio podane polozenie geograficzne do obliczania deklinacji.</summary>
+	/// <summary>Last given geographic position for computing declination.</summary>
 	public static string geoPosition
 	{
 		get
@@ -467,7 +467,7 @@ public class Config
 		}
 	}
 
-	/// <summary>Rysuje tylko rysik, palec przesuwa szkic (Android).</summary>
+	/// <summary>Only the stylus draws, a finger pans the sketch (Android).</summary>
 	public static bool stylusOnly
 	{
 		get
@@ -480,7 +480,7 @@ public class Config
 		}
 	}
 
-	/// <summary>Zmiana skali dwoma palcami (Android).</summary>
+	/// <summary>Two-finger zoom (Android).</summary>
 	public static bool pinchZoom
 	{
 		get

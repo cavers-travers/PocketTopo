@@ -2,14 +2,14 @@ using System.Collections.Generic;
 
 namespace PocketTopo;
 
-/// <summary>Zmiana przypiecia jako krok na liscie szkicu, dzieki czemu mozna ja cofnac. Niczego nie rysuje.</summary>
+/// <summary>Pin change as a step in the sketch list, so it can be undone. Draws nothing.</summary>
 internal class Repin : Step
 {
 	private readonly List<Element> targets = new List<Element>();
 
 	private readonly List<SketchPin> pins = new List<SketchPin>();
 
-	/// <summary>Przypina kreske do odcinka wskazanego przez uzytkownika; kreska zostaje na miejscu.</summary>
+	/// <summary>Pins the line to the leg chosen by the user; the line stays in place.</summary>
 	internal static void AddNew(Drawing list, Polygon line, int leg)
 	{
 		Repin repin = new Repin();
@@ -20,8 +20,8 @@ internal class Repin : Step
 	}
 
 	/// <summary>
-	/// Caly szkic wraca do ksztaltu sprzed zmian pomiarow i jest przypinany od nowa do obecnego ciagu.
-	/// Potrzebne, gdy stary szkic pasowal juz do ciagu po zmianie, np. po wyrownaniu petli.
+	/// The whole sketch returns to its shape before the data changes and is pinned again to the current survey.
+	/// Needed when an old sketch already matched the survey after a change, e.g. after loop adjustment.
 	/// </summary>
 	internal static void AddAll(Drawing list)
 	{

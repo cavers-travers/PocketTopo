@@ -21,7 +21,7 @@ internal class DXFWriter
 		GEO = 0x200,
 		ENG = 0x400,
 		SEPG = 0x800,
-		/// <summary>Bez deklinacji (polnoc magnetyczna).</summary>
+		/// <summary>Without declination (magnetic north).</summary>
 		NODECL = 0x1000
 	}
 
@@ -33,7 +33,7 @@ internal class DXFWriter
 
 	private Survey survey;
 
-	/// <summary>Null, gdy deklinacja ma byc uwzgledniona (przekroj od niej nie zalezy).</summary>
+	/// <summary>Null when declination is to be included (the side view does not depend on it).</summary>
 	private NoDeclination noDecl;
 
 	internal Point StationPoint(Station s)
@@ -41,7 +41,7 @@ internal class DXFWriter
 		return (noDecl == null) ? new Point(s.x, s.y) : noDecl.GetStation(s);
 	}
 
-	/// <summary>Punkt szkicu; x0, y0 to polozenie poczatku szkicu.</summary>
+	/// <summary>Sketch point; x0, y0 is the position of the sketch origin.</summary>
 	internal Point SketchPoint(Point p, int x0, int y0)
 	{
 		if (noDecl == null)

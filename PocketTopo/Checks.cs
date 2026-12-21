@@ -5,8 +5,8 @@ using System.Windows.Forms;
 namespace PocketTopo;
 
 /// <summary>
-/// Wyszukuje pomiary niezgodne z pozostalymi pomiarami tego samego ciagu (powtorzonymi lub wstecz).
-/// Granice sa te same, co przy laczeniu trzech pomiarow w ciag: Config.DistLimit i Config.tolAngle.
+/// Finds shots that disagree with other shots of the same leg (repeated or backsights).
+/// The limits are the same as when combining three shots into a leg: Config.DistLimit and Config.tolAngle.
 /// </summary>
 internal static class Checks
 {
@@ -19,7 +19,7 @@ internal static class Checks
 		Incl = 4
 	}
 
-	/// <summary>Dalsze powtorzenia nie maja juz znaczenia, a tabela musi sie szybko rysowac.</summary>
+	/// <summary>Further repeats no longer matter, and the table must draw quickly.</summary>
 	private const int MaxGroup = 20;
 
 	private static bool SameLeg(Station a, Station b)
@@ -38,7 +38,7 @@ internal static class Checks
 		double az = ((Angle)((short)(a.azimuth - b.azimuth + (back ? 32768 : 0)))).ToRad();
 		double incl1 = ((Angle)a.incl).ToRad();
 		double incl2 = ((Angle)b.incl).ToRad() * (back ? (-1.0) : 1.0);
-		// Przy stromych pomiarach azymut znaczy coraz mniej.
+		// For steep shots the azimuth means less and less.
 		double h = 2.0 * Math.Sin(az / 2.0) * Math.Sqrt(Math.Max(0.0, Math.Cos(incl1) * Math.Cos(incl2)));
 		double v = 2.0 * Math.Sin((incl1 - incl2) / 2.0);
 		double limit = Config.AngleChord / 1000.0;
@@ -61,7 +61,7 @@ internal static class Checks
 		return wrong;
 	}
 
-	/// <summary>Ktore wartosci w wierszu tabeli nie zgadzaja sie z reszta pomiarow tego ciagu.</summary>
+	/// <summary>Which values in a table row disagree with the other shots of this leg.</summary>
 	internal static Wrong Get(BindingSource data, int row)
 	{
 		if (!Config.warnings || row < 0 || row >= data.Count)
@@ -91,7 +91,7 @@ internal static class Checks
 		{
 			return Wrong.None;
 		}
-		// Zly jest ten pomiar, ktory zgadza sie z mniejsza liczba pozostalych. Gdy nie wiadomo ktory - wszystkie.
+		// The wrong shot is the one that agrees with fewer of the others. When it is unclear which - all of them.
 		int[] good = new int[count];
 		int best = 0;
 		int worst = count;
@@ -123,7 +123,7 @@ internal static class Checks
 		return wrong;
 	}
 
-	/// <summary>Nastepny podejrzany wiersz po podanym (od konca wraca na poczatek) albo -1.</summary>
+	/// <summary>Next suspicious row after the given one (wraps from the end to the start), or -1.</summary>
 	internal static int Next(BindingSource data, int row)
 	{
 		for (int i = 1; i <= data.Count; i++)

@@ -150,7 +150,7 @@ internal class ThreeD
 
 	private Vector prev;
 
-	/// <summary>Null, gdy deklinacja ma byc uwzgledniona.</summary>
+	/// <summary>Null when declination is to be included.</summary>
 	private NoDeclination noDecl;
 
 	internal ThreeD(TextWriter wr)

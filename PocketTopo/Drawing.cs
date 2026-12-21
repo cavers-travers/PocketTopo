@@ -18,10 +18,10 @@ internal class Drawing
 
 	internal bool side;
 
-	/// <summary>Uklad odcinkow, do ktorego dopasowany jest teraz szkic.</summary>
+	/// <summary>Leg frame the sketch is now fitted to.</summary>
 	internal SketchFrame frame;
 
-	/// <summary>Trwa rysowanie kreski: szkic nie moze sie w tym czasie poruszyc.</summary>
+	/// <summary>A line is being drawn: the sketch must not move meanwhile.</summary>
 	internal bool busy;
 
 	private readonly Dictionary<SketchFrame, FrameMap> maps = new Dictionary<SketchFrame, FrameMap>();
@@ -48,7 +48,7 @@ internal class Drawing
 		busy = false;
 	}
 
-	/// <summary>Po zmianie pomiarow przesuwa szkic razem z ciagiem. Gdy nic sie nie zmienilo, od razu wraca.</summary>
+	/// <summary>After data changes moves the sketch together with the survey. When nothing changed, returns at once.</summary>
 	internal void Sync()
 	{
 		Survey survey = Station.survey;
@@ -104,13 +104,13 @@ internal class Drawing
 		return map;
 	}
 
-	/// <summary>Polozenie punktu pomiarowego wzgledem poczatku szkicu.</summary>
+	/// <summary>Position of a survey station relative to the sketch origin.</summary>
 	internal Point Position(Station s)
 	{
 		return side ? new Point(s.d - refX, s.h - refY) : new Point(s.x - refX, s.y - refY);
 	}
 
-	/// <summary>Elementy bez skasowanych, w tej samej kolejnosci co w pliku.</summary>
+	/// <summary>Elements without deleted ones, in the same order as in the file.</summary>
 	internal List<Element> Visible()
 	{
 		List<Element> list = new List<Element>();
@@ -129,7 +129,7 @@ internal class Drawing
 		return list;
 	}
 
-	/// <summary>Elementy zapisywane na liscie czytanej przez PocketTopo 1.372 (bez napisow).</summary>
+	/// <summary>Elements saved in the list read by PocketTopo 1.372 (without text labels).</summary>
 	internal List<Element> Stored()
 	{
 		return Visible().FindAll((Element e) => !e.Extra);
@@ -140,7 +140,7 @@ internal class Drawing
 		return Visible().FindAll((Element e) => e is TextLabel).ConvertAll((Element e) => (TextLabel)e);
 	}
 
-	/// <summary>Napis z dopisku do pliku; dochodzi przed granica cofania.</summary>
+	/// <summary>Text label from the file extension; added before the undo boundary.</summary>
 	internal void AddLoaded(Element e)
 	{
 		e.next = elems;
@@ -157,7 +157,7 @@ internal class Drawing
 		}
 	}
 
-	/// <summary>Czy plik musi zawierac przypiecia. Nieruszany stary szkic zapisuje sie dokladnie tak jak dawniej.</summary>
+	/// <summary>Whether the file must contain pins. An untouched old sketch is saved exactly as before.</summary>
 	internal bool HasPins()
 	{
 		return Stored().Exists((Element e) => e.pinned || e.Moved);
@@ -188,7 +188,7 @@ internal class Drawing
 		}
 	}
 
-	/// <summary>Czyta przypiecia, ale jeszcze ich nie uzywa. Niezgodnosc ze szkicem konczy sie wyjatkiem.</summary>
+	/// <summary>Reads the pins but does not use them yet. A mismatch with the sketch ends with an exception.</summary>
 	internal SketchPin[] ReadPins(FileReader r, Survey survey)
 	{
 		int count = r.r.ReadInt32();
@@ -245,7 +245,7 @@ internal class Drawing
 		}
 	}
 
-	/// <summary>Element najblizszy wskazanemu miejscu, w zasiegu trafiania w linie.</summary>
+	/// <summary>Element nearest to the given place, within the line hit range.</summary>
 	internal Element Search(int x, int y)
 	{
 		int num = mapping.PickReach;

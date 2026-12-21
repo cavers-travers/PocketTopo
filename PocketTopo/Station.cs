@@ -151,7 +151,7 @@ public class Station : IComparable
 		}
 	}
 
-	/// <summary>Deklinacja tury, do ktorej nalezy ten pomiar (kolumna tabeli).</summary>
+	/// <summary>Declination of the trip this shot belongs to (table column).</summary>
 	public string Decl
 	{
 		get
@@ -164,7 +164,7 @@ public class Station : IComparable
 		}
 	}
 
-	/// <summary>Data tury, do ktorej nalezy ten pomiar (kolumna tabeli).</summary>
+	/// <summary>Date of the trip this shot belongs to (table column).</summary>
 	public string Date
 	{
 		get
@@ -353,7 +353,7 @@ public class Station : IComparable
 		}
 	}
 
-	/// <summary>Liczba wpisana z kropka albo z przecinkiem, niezaleznie od ustawien regionalnych Windows.</summary>
+	/// <summary>Number typed with a point or a comma, regardless of the Windows regional settings.</summary>
 	internal static string Decimal(string s)
 	{
 		string sep = System.Globalization.NumberFormatInfo.CurrentInfo.NumberDecimalSeparator;

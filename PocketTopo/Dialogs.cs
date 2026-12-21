@@ -7,7 +7,7 @@ using System.Windows.Forms;
 
 namespace PocketTopo;
 
-/// <summary>Proste okienka nowych funkcji (tylko PC): tekst, zgodnosc pomiarow, deklinacja, uklad, znaczniki.</summary>
+/// <summary>Simple dialogs of the new functions (PC only): text, shot agreement, declination, coordinate system, markers.</summary>
 internal static class Dialogs
 {
 	internal static string L(string pl, string en)
@@ -15,7 +15,7 @@ internal static class Dialogs
 		return Note.L(pl, en);
 	}
 
-	/// <summary>Okno z przyciskami OK i Anuluj na dole; zwraca polozenie y nastepnego wiersza.</summary>
+	/// <summary>Window with OK and Cancel buttons at the bottom; returns the y position of the next row.</summary>
 	private static Form NewForm(string title, int width)
 	{
 		Form form = new Form();
@@ -58,7 +58,7 @@ internal static class Dialogs
 		return label;
 	}
 
-	/// <summary>W polu liczbowym przecinek wpisuje sie jako kropka.</summary>
+	/// <summary>In a number field a comma is entered as a point.</summary>
 	internal static void DecimalPoint(TextBox box)
 	{
 		box.KeyPress += delegate(object sender, KeyPressEventArgs e)
@@ -79,7 +79,7 @@ internal static class Dialogs
 		return box;
 	}
 
-	/// <summary>Pytanie o jeden wiersz tekstu; null = anulowano.</summary>
+	/// <summary>Asks for one line of text; null = cancelled.</summary>
 	internal static string InputText(IWin32Window owner, string title, string prompt, string initial)
 	{
 		using Form form = NewForm(title, 380);
@@ -95,7 +95,7 @@ internal static class Dialogs
 		return double.TryParse(s.Trim().Replace(',', '.'), System.Globalization.NumberStyles.Float, Exporter.inv, out value);
 	}
 
-	/// <summary>Granice zgodnosci pomiarow tego samego ciagu.</summary>
+	/// <summary>Agreement limits for shots of the same leg.</summary>
 	internal static void Tolerance(IWin32Window owner)
 	{
 		using Form form = NewForm(L("Zgodność pomiarów", "Shot agreement"), 380);
@@ -139,13 +139,13 @@ internal static class Dialogs
 		}
 	}
 
-	/// <summary>Opis granicy dlugosci dla pomiaru o dlugosci meters, np. "10 cm".</summary>
+	/// <summary>Description of the length limit for a shot of length meters, e.g. "10 cm".</summary>
 	internal static string ToleranceAt(double cm, double percent, double meters)
 	{
 		return Math.Max(cm, meters * percent).ToString("0.#", Exporter.inv) + " cm";
 	}
 
-	/// <summary>Wybor ukladu wspolrzednych punktow odniesienia. Pasujace do polozenia sa na poczatku listy.</summary>
+	/// <summary>Choice of the coordinate system of the reference points. Those matching the position are at the top of the list.</summary>
 	internal static bool ChooseCrs(IWin32Window owner, double lat, double lon, bool known)
 	{
 		using Form form = NewForm(L("Układ współrzędnych", "Coordinate system"), 380);
@@ -177,7 +177,7 @@ internal static class Dialogs
 		return true;
 	}
 
-	/// <summary>Obliczenie deklinacji z modelu IGRF. Zwraca stopnie do wpisania w turze albo null.</summary>
+	/// <summary>Declination from the IGRF model. Returns degrees to enter in the trip, or null.</summary>
 	internal static double? Declination(IWin32Window owner, Survey survey, DateTime date)
 	{
 		bool known = Crs.StartPosition(survey, out var lat0, out var lon0);
@@ -253,7 +253,7 @@ internal static class Dialogs
 	}
 }
 
-/// <summary>Znacznik i zdjecia jednego punktu.</summary>
+/// <summary>Marker and photos of one station.</summary>
 internal class NoteForm : Form
 {
 	private readonly ComboBox kind = new ComboBox();
@@ -396,7 +396,7 @@ internal class NoteForm : Form
 	}
 }
 
-/// <summary>Lista znacznikow aktualnego pliku; dwuklik przechodzi do punktu.</summary>
+/// <summary>List of markers of the current file; a double click goes to the station.</summary>
 internal class NotesListForm : Form
 {
 	internal Station chosen;

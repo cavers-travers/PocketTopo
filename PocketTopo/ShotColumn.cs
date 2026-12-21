@@ -4,8 +4,8 @@ using System.Windows.Forms;
 namespace PocketTopo;
 
 /// <summary>
-/// Kolumna tabeli z pomiarem. Domiary maja szare litery, a wartosci niezgodne z innymi
-/// pomiarami tego samego ciagu - jasnoczerwone tlo.
+/// Table column with a shot value. Splays have grey letters, and values that disagree with other
+/// shots of the same leg - a light red background.
 /// </summary>
 internal class ShotColumn : DataGridTextBoxColumn
 {

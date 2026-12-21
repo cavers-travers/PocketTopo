@@ -28,12 +28,12 @@ internal class DataSet
 
 	private static string hiddenBack2 = Path.Combine("backup", back2);
 
-	/// <summary>"PIN1" - znacznik przypiec szkicu za koncem danych, ktore czyta PocketTopo 1.372.</summary>
+	/// <summary>"PIN1" - tag of the sketch pins after the end of the data read by PocketTopo 1.372.</summary>
 	private const int PinMark = 0x314E4950;
 
 	/// <summary>
-	/// "EXT1" - dopisek z napisami na szkicu, znacznikami i zdjeciami. Stoi na samym koncu pliku,
-	/// otoczony znacznikiem i dlugoscia z obu stron, wiec znajduje sie go od konca pliku.
+	/// "EXT1" - extension with sketch text labels, markers and photos. It is at the very end of the file,
+	/// surrounded by a tag and the length on both sides, so it is found from the end of the file.
 	/// </summary>
 	private const int ExtraMark = 0x31545845;
 
@@ -106,7 +106,7 @@ internal class DataSet
 
 	internal void Write(string name)
 	{
-		// Najpierw calosc w pamieci: blad w trakcie nie moze zniszczyc istniejacego pliku.
+		// Everything in memory first: an error on the way must not destroy the existing file.
 		using MemoryStream output = new MemoryStream();
 		using BinaryWriter binaryWriter = new BinaryWriter(output);
 		binaryWriter.Write((byte)84);
@@ -141,7 +141,7 @@ internal class DataSet
 		file.Write(output.GetBuffer(), 0, (int)output.Length);
 	}
 
-	/// <summary>Dopisek albo null, gdy nie ma czego zapisac (plik wyglada wtedy dokladnie jak dawniej).</summary>
+	/// <summary>Extension, or null when there is nothing to save (the file then looks exactly as before).</summary>
 	private byte[] WriteExtras()
 	{
 		System.Collections.Generic.List<TextLabel> labels = outline.Labels();
@@ -207,7 +207,7 @@ internal class DataSet
 		}
 	}
 
-	/// <summary>Plik z innej wersji programu nie ma przypiec; szkic przypina sie wtedy sam do najblizszych odcinkow.</summary>
+	/// <summary>A file from another program version has no pins; the sketch then pins itself to the nearest legs.</summary>
 	private void ReadPins(FileReader r)
 	{
 		try
@@ -258,7 +258,7 @@ internal class DataSet
 				{
 					ReadPins(r);
 					ReadExtras(binaryReader.BaseStream);
-					// Zanim uzytkownik zmieni pomiary, trzeba zapamietac, jak lezal szkic.
+					// Before the user changes the data, we must remember how the sketch lay.
 					outline.Sync();
 					sideview.Sync();
 				}
@@ -305,7 +305,7 @@ internal class DataSet
 		return result;
 	}
 
-	/// <summary>Zapis kopii bez czekania na zegar (Android moze zamknac program w tle w kazdej chwili).</summary>
+	/// <summary>Saves a backup without waiting for the timer (Android may close a background program at any time).</summary>
 	internal void BackupNow()
 	{
 		if (dirty > 1)

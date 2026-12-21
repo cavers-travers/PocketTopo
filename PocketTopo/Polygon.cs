@@ -15,10 +15,10 @@ internal class Polygon : Element
 
 	internal Rectangle box;
 
-	/// <summary>Odcinek, z ktorym kreska teraz sie porusza (numer w list.frame).</summary>
+	/// <summary>Leg the line now moves with (index in list.frame).</summary>
 	internal int leg = -1;
 
-	/// <summary>Zastepcze przypiecie na czas, gdy wlasciwego odcinka nie ma w ciagu.</summary>
+	/// <summary>Substitute pin while the proper leg is missing from the survey.</summary>
 	private SketchPin spare;
 
 	internal Point[] Points => points;
@@ -47,7 +47,7 @@ internal class Polygon : Element
 	{
 		if (pin == null || (pin.leg < 0 && list.frame.legs.Length > 0))
 		{
-			// Stary szkic albo rysunek starszy niz pierwszy odcinek: zostaje na miejscu.
+			// An old sketch, or a drawing older than the first leg: stays in place.
 			pin = new SketchPin(points, list.frame, list.frame.Nearest(points), manual: false);
 		}
 		FrameMap map = list.GetMap(pin.frame);
@@ -58,7 +58,7 @@ internal class Polygon : Element
 			SetPoints(map.Apply(pin.points, pin.leg, pin.manual));
 			return;
 		}
-		// Odcinek usunieto lub odlaczono. Wlasciwe przypiecie zostaje, bo zmiana moze byc cofnieta.
+		// The leg was removed or disconnected. The proper pin stays, because the change may be undone.
 		if (spare != null)
 		{
 			map = list.GetMap(spare.frame);
@@ -106,7 +106,7 @@ internal class Polygon : Element
 
 	internal override void WritePin(FileWriter w, List<SketchFrame> frames)
 	{
-		// Uklad 0 to obecny: ksztalt jest wtedy taki, jak w zwyklej czesci pliku.
+		// Frame 0 is the current one: the shape is then the same as in the ordinary part of the file.
 		SketchFrame own = OwnFrame;
 		w.w.Write((own != null) ? frames.IndexOf(own) : 0);
 		w.w.Write((own != null) ? pin.leg : leg);
@@ -144,7 +144,7 @@ internal class Polygon : Element
 		return new SketchPin(shape, frames[index], num, manual);
 	}
 
-	/// <summary>Kolor w pliku .top: 1 czarny, 2 szary, 3 brazowy, 4 niebieski, 5 czerwony, 6 zielony, 7 pomaranczowy.</summary>
+	/// <summary>Colour in the .top file: 1 black, 2 grey, 3 brown, 4 blue, 5 red, 6 green, 7 orange.</summary>
 	internal static byte PenCode(Pen pen)
 	{
 		if (pen == MainForm.black)
@@ -184,10 +184,10 @@ internal class Polygon : Element
 		};
 	}
 
-	/// <summary>Kolory szkicu w kolejnosci przyciskow.</summary>
+	/// <summary>Sketch colours in button order.</summary>
 	internal static Pen[] Pens => new Pen[7] { MainForm.black, MainForm.gray, MainForm.brown, MainForm.blue, MainForm.red, MainForm.orange, MainForm.green };
 
-	/// <summary>Tekst napisu; zwykla kreska go nie ma.</summary>
+	/// <summary>Text of the label; an ordinary line has none.</summary>
 	internal virtual string Text
 	{
 		get
@@ -223,14 +223,14 @@ internal class Polygon : Element
 		Sync(list);
 	}
 
-	/// <summary>Ksztalt w trakcie poprawiania (jeszcze nie przypiety).</summary>
+	/// <summary>Shape being edited (not pinned yet).</summary>
 	internal void Preview(Point[] value)
 	{
 		SetPoints(value);
 		list.mapping.ctrl.Invalidate();
 	}
 
-	/// <summary>Kreska w kolorze zaznaczenia.</summary>
+	/// <summary>Line in the selection colour.</summary>
 	internal void PaintMarked(Graphics g, Pen mark)
 	{
 		Pen old = pen;
@@ -349,7 +349,7 @@ internal class Polygon : Element
 
 	internal override int Distance(int x, int y)
 	{
-		// Odleglosc od calej linii: prosta kreska ma punkty tylko na koncach.
+		// Distance from the whole line: a straight line has points only at its ends.
 		double num = double.MaxValue;
 		for (int i = 0; i < points.Length; i++)
 		{
@@ -398,7 +398,7 @@ internal class Polygon : Element
 
 	internal override void Offset(int dx, int dy)
 	{
-		// Nowa tablica, bo stara moze byc zapamietanym ksztaltem przypiecia.
+		// A new array, because the old one may be a remembered pin shape.
 		Point[] array = new Point[points.Length];
 		for (int i = 0; i < points.Length; i++)
 		{

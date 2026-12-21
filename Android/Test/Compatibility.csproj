@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The same test on the PC code (net48) and on the Android core (net10.0). -->
+  <PropertyGroup>
+    <TargetFrameworks>net48;net10.0</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <StartupObject>PocketTopo.Compatibility</StartupObject>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <Prefer32Bit>false</Prefer32Bit>
+    <UseWindowsForms Condition="'$(TargetFramework)'=='net48'">true</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)'=='net48'">
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.19041.1" />
+    <Compile Include="..\..\PocketTopo\*.cs" Link="Shared\%(Filename).cs" />
+    <EmbeddedResource Include="..\..\PocketTopo\Languages\lang-*.txt" LogicalName="Lang.$([System.String]::Copy('%(Filename)').Substring(5)).txt" WithCulture="false" />
+  </ItemGroup>
+  <Import Project="..\Core\Core.props" Condition="'$(TargetFramework)'!='net48'" />
+</Project>

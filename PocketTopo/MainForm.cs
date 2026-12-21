@@ -262,10 +262,10 @@ internal partial class MainForm : Form
 
 	private ToolBarButton toolBarMap;
 
-	/// <summary>Podglad 3D samego ciagu.</summary>
+	/// <summary>3D preview of the survey only.</summary>
 	private ToolBarButton toolBarMap3D;
 
-	/// <summary>Podglad 3D ciagu z domiarami.</summary>
+	/// <summary>3D preview of the survey with splays.</summary>
 	private ToolBarButton toolBarSketch3D;
 
 	private readonly ToolTip toolTip = new ToolTip();
@@ -1425,7 +1425,7 @@ internal partial class MainForm : Form
 		Controls.Add(view3D);
 	}
 
-	/// <summary>Przyciski 3D maja ikony mapy i planu z dopisanym "3D".</summary>
+	/// <summary>3D buttons have the map and plan icons with "3D" added.</summary>
 	private void Add3DButtons()
 	{
 		imageList.Images.Add(Icon3D(imageList.Images[2]));
@@ -1439,7 +1439,7 @@ internal partial class MainForm : Form
 		toolBar.Buttons.Insert(num + 1, toolBarSketch3D);
 	}
 
-	/// <summary>Narzedzie "Przypnij" obok gumki oraz polecenie w menu planu i przekroju.</summary>
+	/// <summary>"Pin" tool next to the eraser, and the command in the plan and side view menus.</summary>
 	private void AddPinTool()
 	{
 		int step = pictDelete.Left - pictGreen.Left;
@@ -1578,7 +1578,7 @@ internal partial class MainForm : Form
 		if ((object)eventInfo != null)
 		{
 			pcLayout = true;
-			// Miejsce na dodatkowe kolumny deklinacji i daty.
+			// Room for the extra declination and date columns.
 			ClientSize = new Size(ClientSize.Width + dataGridTextBoxColumn7.Width + dataGridTextBoxColumn8.Width + 20, ClientSize.Height);
 			eventInfo.AddEventHandler(mapView, new MouseEventHandler(MouseWheel));
 			eventInfo.AddEventHandler(sketchView, new MouseEventHandler(MouseWheel));
@@ -1602,7 +1602,7 @@ internal partial class MainForm : Form
 		PropertyInfo property = typeFromHandle.GetProperty("Delta");
 		int inc = (int)property.GetValue(e, null);
 #if !POCKETPC
-		// Rolka w mapie i szkicu: skala zmienia sie wokol kursora (jak w programach CAD).
+		// Wheel in the map and sketch: the scale changes around the cursor (as in CAD programs).
 		if ((sender == mapView || sender == sketchView) && inc != 0 && !panelData.Visible && !view3D.Visible)
 		{
 			actualMap.ZoomAt(inc > 0, e.X, e.Y);
@@ -1622,7 +1622,7 @@ internal partial class MainForm : Form
 #if !POCKETPC
 		catch (ReflectionTypeLoadException ex)
 		{
-			// Np. typy Bluetooth LE na Windows 7.
+			// E.g. Bluetooth LE types on Windows 7.
 			types = Array.FindAll(ex.Types, t => (object)t != null);
 		}
 #endif
@@ -1780,7 +1780,7 @@ internal partial class MainForm : Form
 		panelMap.Visible = false;
 		panelPaint.Visible = false;
 		activeGrid = null;
-		// W tym widoku nie ma czego cofac.
+		// There is nothing to undo in this view.
 		actualList = dummy;
 		actualMap = null;
 		toolBarMap3D.Pushed = !splays;
@@ -1911,7 +1911,7 @@ internal partial class MainForm : Form
 		dataSet.CheckBackup();
 	}
 
-	/// <summary>Dopisuje pomiar odebrany z przyrzadu.</summary>
+	/// <summary>Appends a shot received from the instrument.</summary>
 	private void AddMeasurement(int dist, short azimuth, short incl, byte roll, DateTime today, string comment)
 	{
 		Trip.CheckDay(today);
@@ -2185,8 +2185,8 @@ internal partial class MainForm : Form
 			}
 			if (num3 <= 0)
 			{
-				// PC: brak klawiatury ekranowej, ogranicza nas tylko wysokosc panelu.
-				// (W oryginale pole edycji trafialo wtedy poza okno i nie bylo go widac.)
+				// PC: no on-screen keyboard, we are limited only by the panel height.
+				// (In the original the edit box then landed outside the window and could not be seen.)
 				num3 = textData.Parent.ClientSize.Height;
 			}
 			if (num2 + num > num3)
@@ -2500,7 +2500,7 @@ internal partial class MainForm : Form
 		}
 		if (this.sketchView.pen != null)
 		{
-			// Nowe napisy maja kolor ostatnio wybranego olowka.
+			// New text labels have the colour of the last selected pencil.
 			this.sketchView.textPen = this.sketchView.pen;
 		}
 		SketchView sketchView = this.sketchView;
@@ -2566,7 +2566,7 @@ internal partial class MainForm : Form
 		ShowCavway();
 	}
 
-	/// <summary>Stan polaczenia z Cavway w tytule okna.</summary>
+	/// <summary>Cavway connection state in the window title.</summary>
 	private void ShowCavway()
 	{
 		string text = "PocketTopo";

@@ -266,8 +266,8 @@ public class Survey
 	}
 
 	/// <summary>
-	/// Przenosi pomiary od wiersza "first" w dol z ich dotychczasowej tury
-	/// (orig; null = pomiary bez tury) do nowej tury "trip".
+	/// Moves shots from row "first" down from their previous trip
+	/// (orig; null = shots without a trip) to the new trip "trip".
 	/// </summary>
 	private class NewTripOp : Undoable
 	{
@@ -337,7 +337,7 @@ public class Survey
 					orig.MakeCurrent();
 				}
 				Move((short)((orig != null) ? orig.Idx() : (-1)));
-				// W miedzyczasie mogly dojsc nowe pomiary z przyrzadu.
+				// New shots from the instrument may have arrived meanwhile.
 				if (!InUse(num))
 				{
 					Trip.RemoveLast(trip);
@@ -384,7 +384,7 @@ public class Survey
 			{
 				if (current)
 				{
-					// Nowe pomiary maja trafiac do tej samej, poprawionej tury.
+					// New shots should go to the same, corrected trip.
 					trip.MakeCurrent();
 				}
 				data.ResetBindings(metadataChanged: false);
@@ -414,10 +414,10 @@ public class Survey
 
 	private Station actual;
 
-	/// <summary>Ciag aktualnego pliku i ciagi z innych plikow (do eksportu SVG).</summary>
+	/// <summary>Survey of the current file and surveys from other files (for SVG export).</summary>
 	internal Station Actual => actual;
 
-	/// <summary>Prostokat obejmujacy punkty aktualnego pliku (all - takze pozostalych) na planie albo przekroju.</summary>
+	/// <summary>Rectangle covering the stations of the current file (all - also of the others) on the plan or side view.</summary>
 	internal bool Bounds(bool side, bool all, out System.Drawing.Rectangle r)
 	{
 		Update();
@@ -496,7 +496,7 @@ public class Survey
 
 	private static int evaluations;
 
-	/// <summary>Zmienia sie po kazdym przeliczeniu wspolrzednych.</summary>
+	/// <summary>Changes after every recalculation of coordinates.</summary>
 	internal int evaluation;
 
 	internal int TotLength => tLength + aLength;
@@ -1067,7 +1067,7 @@ public class Survey
 		}
 	}
 
-	/// <summary>Odcinki aktualnego pliku wzgledem punktu odniesienia szkicu.</summary>
+	/// <summary>Legs of the current file relative to the sketch reference point.</summary>
 	internal SketchFrame GetFrame(bool side, out int x0, out int y0)
 	{
 		GetRef(out x0, out y0, out var h, out var d);
@@ -1083,7 +1083,7 @@ public class Survey
 			{
 				continue;
 			}
-			// Zawsze od "from" do "to", niezaleznie od kierunku obliczen.
+			// Always from "from" to "to", regardless of the calculation direction.
 			Station a = (next.num == next.from) ? next : next.start;
 			Station b = (next.num == next.from) ? next.start : next;
 			SketchFrame.Leg leg = default(SketchFrame.Leg);
@@ -1098,7 +1098,7 @@ public class Survey
 			leg.usable = !next.invisible && next.dist > 0;
 			list.Add(leg);
 		}
-		// Lista w programie jest od konca; nowe odcinki maja dochodzic na koncu.
+		// The list in the program runs from the end; new legs are to be added at the end.
 		list.Reverse();
 		return new SketchFrame(list.ToArray());
 	}
@@ -1138,10 +1138,10 @@ public class Survey
 		}
 	}
 
-	/// <summary>Odcinki wskazane przez uzytkownika jako zaklocone magnetycznie.</summary>
+	/// <summary>Legs marked by the user as magnetically disturbed.</summary>
 	internal readonly HashSet<Station> disturbed = new HashSet<Station>();
 
-	/// <summary>Petle gotowe do obliczen; "all" = takze z innych plikow z folderu.</summary>
+	/// <summary>Loops ready for calculation; "all" = also from other files in the folder.</summary>
 	internal List<Loop> GetLoops(bool all)
 	{
 		Update();
@@ -1185,7 +1185,7 @@ public class Survey
 				LoopSolver solver = new LoopSolver(GetLoops(all), (Config.loopMethod == LoopSolver.Disturbed) ? disturbed : null);
 				solver.Solve();
 				solver.Apply();
-				// Gdy skrecanie nie wystarcza (np. gruba pomylka w dlugosci), reszte rozklada stara metoda.
+				// When twisting is not enough (e.g. a gross length mistake), the old method distributes the rest.
 				rest = solver.Residual > 10.0;
 			}
 			if (rest)
@@ -1383,10 +1383,10 @@ public class Survey
 
 	private ID splayId2;
 
-	/// <summary>Ile ostatnich domiarow widac w trybie "ostatnie".</summary>
+	/// <summary>How many last splays are visible in "last" mode.</summary>
 	internal const int LastSplays = 10;
 
-	/// <summary>Przygotowuje wybor domiarow do pokazania na szkicu (Config.splayMode); "act" - wskazany punkt.</summary>
+	/// <summary>Prepares the choice of splays to show on the sketch (Config.splayMode); "act" - the picked station.</summary>
 	internal void SetupSplays(Station act)
 	{
 		splayFrom = dataBoundary;
@@ -1425,7 +1425,7 @@ public class Survey
 		}
 	}
 
-	/// <summary>Czy domiar widac na szkicu; wybrany wiersz tabeli widac zawsze.</summary>
+	/// <summary>Whether the splay is visible on the sketch; the selected table row is always visible.</summary>
 	internal bool SplayVisible(Station s)
 	{
 		switch (Config.splayMode)
@@ -1767,7 +1767,7 @@ public class Survey
 			}
 			if ((w.opt & DXFWriter.Options.NODECL) != 0)
 			{
-				// Obrocony plan zajmuje inny prostokat.
+				// A rotated plan occupies a different rectangle.
 				num2 = (num4 = int.MaxValue);
 				num3 = (num5 = int.MinValue);
 				Station[] stations = GetStations((w.opt & DXFWriter.Options.ENA) != 0);
@@ -2026,8 +2026,8 @@ public class Survey
 	}
 
 	/// <summary>
-	/// Zmiana deklinacji lub daty z tabeli. Naleza one do tury, wiec zmiana
-	/// dotyczy wszystkich pomiarow tej samej tury.
+	/// Change of declination or date from the table. They belong to the trip, so the change
+	/// applies to all shots of the same trip.
 	/// </summary>
 	private void ChangeTripCell(int row, int col, string text)
 	{
@@ -2067,8 +2067,8 @@ public class Survey
 	}
 
 	/// <summary>
-	/// Zmienia dane tury (w tym deklinacje) tylko od podanego wiersza w dol:
-	/// dalsze pomiary tej samej tury trafiaja do nowej.
+	/// Changes trip data (including declination) only from the given row down:
+	/// further shots of the same trip go to the new one.
 	/// </summary>
 	internal void SplitTrip(int row, DateTime date, bool auto, Angle decl, string comment)
 	{
@@ -2076,7 +2076,7 @@ public class Survey
 		{
 			return;
 		}
-		// Nie rozdzielamy powtorzonych pomiarow tego samego ciagu.
+		// We do not split repeated shots of the same leg.
 		row = Math.Max(First(database, row, rev: true), dataBoundary);
 		short idx = ((Station)database[row]).trip;
 		Trip orig = Trip.ByIndex(idx);
@@ -2134,7 +2134,7 @@ public class Survey
 		}
 	}
 
-	/// <summary>Nowe wspolrzedne punktu odniesienia (np. z GPS) jako jeden krok do cofniecia.</summary>
+	/// <summary>New coordinates of the reference point (e.g. from GPS) as one undo step.</summary>
 	internal void SetLocation(int row, MetricLocation loc)
 	{
 		if (Writable(references, row))

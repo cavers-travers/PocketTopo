@@ -260,7 +260,7 @@ internal static class Link
 
 	internal static bool StartCalib()
 	{
-		// Cavway kalibruje sie sam, bez udzialu programu.
+		// The Cavway calibrates itself, without the program.
 		if (Cavway.Selected)
 		{
 			return false;
@@ -270,7 +270,7 @@ internal static class Link
 
 	internal static bool StopCalib()
 	{
-		// Cavway kalibruje sie sam, bez udzialu programu.
+		// The Cavway calibrates itself, without the program.
 		if (Cavway.Selected)
 		{
 			return false;

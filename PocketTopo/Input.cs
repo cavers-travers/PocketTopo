@@ -5,9 +5,9 @@ using Microsoft.WindowsCE.Forms;
 namespace PocketTopo;
 
 /// <summary>
-/// Klawiatura ekranowa (SIP) na Pocket PC.
-/// Na PC nic nie robi - tak jak w oryginale, gdzie wywolania i tak byly
-/// otoczone try/catch i na PC konczyly sie wyjatkiem.
+/// On-screen keyboard (SIP) on the Pocket PC.
+/// Does nothing on the PC - as in the original, where the calls were anyway
+/// wrapped in try/catch and ended with an exception on the PC.
 /// </summary>
 internal class Input
 {

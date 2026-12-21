@@ -13,7 +13,7 @@ internal class TripForm : Form
 
 	private bool canceled;
 
-	/// <summary>Wiersz, od ktorego zmieniamy ture; -1 = cala tura.</summary>
+	/// <summary>Row from which the trip is changed; -1 = the whole trip.</summary>
 	private int splitRow = -1;
 
 	private Angle decl;
@@ -58,7 +58,7 @@ internal class TripForm : Form
 			double? value = Dialogs.Declination(this, survey, dateTimePicker.Value);
 			if (value.HasValue)
 			{
-				// Zwykla deklinacja wpisana recznie, a nie "automatyczna".
+				// An ordinary declination entered by hand, not an "automatic" one.
 				checkBoxAuto.Checked = false;
 				textDecl.ReadOnly = false;
 				textDecl.Text = Trip.GetAng(new Angle(value.Value, 360));
@@ -119,8 +119,8 @@ internal class TripForm : Form
 		{
 			checkBoxAuto.Checked = false;
 		}
-		// W oryginale pole "auto" bylo zawsze zablokowane, wiec deklinacji tury
-		// oznaczonej jako automatyczna nie dalo sie zmienic.
+		// In the original the "auto" field was always locked, so the declination of a trip
+		// marked as automatic could not be changed.
 		checkBoxAuto.Enabled = writable && auto;
 		if (writable)
 		{
@@ -134,7 +134,7 @@ internal class TripForm : Form
 		}
 	}
 
-	/// <summary>Zmiana danych tury tylko od podanego wiersza w dol.</summary>
+	/// <summary>Changes trip data only from the given row down.</summary>
 	internal TripForm(Trip trip, Survey survey, int splitRow, string title)
 		: this(trip, survey, writable: true)
 	{
@@ -151,7 +151,7 @@ internal class TripForm : Form
 			auto = checkBoxAuto.Checked;
 			if (!Trip.SetAng(ref val, textDecl.Text))
 			{
-				// Niepoprawna liczba: okno zostaje otwarte ("Anuluj" zamyka bez zmian).
+				// Invalid number: the window stays open ("Cancel" closes without changes).
 				e.Cancel = true;
 				textDecl.Focus();
 				textDecl.SelectAll();

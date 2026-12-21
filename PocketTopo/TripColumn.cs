@@ -4,9 +4,9 @@ using System.Windows.Forms;
 namespace PocketTopo;
 
 /// <summary>
-/// Kolumna tabeli z danymi tury, do ktorej nalezy pomiar (deklinacja, data).
-/// Pierwszy wiersz kazdej tury jest wyrozniony kolorem, a w kolejnych wierszach
-/// tej samej tury wartosc jest szara - od razu widac, gdzie zaczyna sie nowa tura.
+/// Table column with the data of the trip the shot belongs to (declination, date).
+/// The first row of each trip is highlighted in colour, and in the following rows
+/// of the same trip the value is grey - you can see at once where a new trip begins.
 /// </summary>
 internal class TripColumn : DataGridTextBoxColumn
 {

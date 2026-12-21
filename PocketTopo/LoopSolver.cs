@@ -4,9 +4,9 @@ using System.Collections.Generic;
 namespace PocketTopo;
 
 /// <summary>
-/// Zamykanie petli przez poprawianie samych odczytow: azymut moze sie zmienic najlatwiej (zaklocenia
-/// magnetyczne), nachylenie mniej, a dlugosc prawie wcale. Wszystkie petle liczone sa razem (najmniejsze
-/// kwadraty z warunkami), wiec wspolny odcinek dostaje jedna poprawke. Zmierzonych wartosci nie zmienia.
+/// Loop closure by correcting only the readings: the azimuth may change most easily (magnetic
+/// disturbances), the inclination less, and the length hardly at all. All loops are computed together (least
+/// squares with conditions), so a shared leg gets one correction. Measured values are not changed.
 /// </summary>
 internal class LoopSolver
 {
@@ -18,15 +18,15 @@ internal class LoopSolver
 
 	private const double Deg = Math.PI / 180.0;
 
-	// Typowe bledy odczytow; licza sie proporcje miedzy nimi.
+	// Typical reading errors; only the ratios between them matter.
 	private const double SigmaAzimuth = 1.0 * Deg;
 
 	private const double SigmaIncl = 0.3 * Deg;
 
-	/// <summary>Razem z niedokladnym trafieniem w punkt pomiarowy [mm].</summary>
+	/// <summary>Together with an inexact hit on a survey station [mm].</summary>
 	private const double SigmaDist = 20.0;
 
-	/// <summary>Odcinek wskazany jako zaklocony moze sie skrecic prawie dowolnie.</summary>
+	/// <summary>A leg marked as disturbed may twist almost freely.</summary>
 	private const double SigmaDisturbed = 60.0 * Deg;
 
 	private const double Limit = 1.0;
@@ -35,7 +35,7 @@ internal class LoopSolver
 	{
 		internal Station station;
 
-		/// <summary>Azymut, nachylenie i dlugosc: zmierzone i poprawione.</summary>
+		/// <summary>Azimuth, inclination and length: measured and corrected.</summary>
 		internal readonly double[] old = new double[3];
 
 		internal readonly double[] now = new double[3];
@@ -48,7 +48,7 @@ internal class LoopSolver
 
 		internal readonly double[] v = new double[3];
 
-		/// <summary>Zmiana wektora (wiersze E, N, Z) przy zmianie odczytu (kolumny).</summary>
+		/// <summary>Change of the vector (rows E, N, Z) when a reading (column) changes.</summary>
 		internal readonly double[,] j = new double[3, 3];
 
 		internal readonly double[,] m = new double[3, 3];
@@ -97,15 +97,15 @@ internal class LoopSolver
 	{
 		internal Station station;
 
-		/// <summary>Potrzebne skrecenie [stopnie].</summary>
+		/// <summary>Required twist [degrees].</summary>
 		internal double twist;
 
-		/// <summary>Jaka czesc bledu znika po skreceniu samego tego odcinka (0..1).</summary>
+		/// <summary>Part of the error that disappears after twisting only this leg (0..1).</summary>
 		internal double explained;
 
 		internal bool Likely => explained >= 0.7;
 
-		/// <summary>Ile poprawek zostaje pozostalym odczytom; im mniej, tym bardziej prawdopodobny winowajca.</summary>
+		/// <summary>How much correction is left for the other readings; the less, the more likely the culprit.</summary>
 		internal double cost;
 	}
 
@@ -115,7 +115,7 @@ internal class LoopSolver
 
 	private readonly double[][] fixedPart;
 
-	/// <summary>Niedomkniecie, ktore zostalo po poprawkach [mm].</summary>
+	/// <summary>Misclosure left after the corrections [mm].</summary>
 	internal double Residual { get; private set; }
 
 	internal LoopSolver(List<Loop> loops, ICollection<Station> disturbed)
@@ -174,7 +174,7 @@ internal class LoopSolver
 		return res;
 	}
 
-	/// <summary>Suma sil wszystkich petli dzialajacych na odcinek.</summary>
+	/// <summary>Sum of the forces of all loops acting on the leg.</summary>
 	private static void Gather(Leg leg, double[] q, double[] t)
 	{
 		t[0] = (t[1] = (t[2] = 0.0));
@@ -205,7 +205,7 @@ internal class LoopSolver
 		}
 		for (int i = 0; i < q.Length; i++)
 		{
-			// Petla bez swobody (np. powtorzona) nie moze zepsuc rachunku.
+			// A loop without freedom (e.g. a repeated one) must not spoil the calculation.
 			result[i] += 1E-06 * q[i];
 		}
 	}
@@ -220,7 +220,7 @@ internal class LoopSolver
 		return sum;
 	}
 
-	/// <summary>Metoda gradientow sprzezonych: nie wymaga duzej tablicy nawet przy setkach petli.</summary>
+	/// <summary>Conjugate gradient method: no large matrix is needed even with hundreds of loops.</summary>
 	private double[] SolveLinear(double[] b)
 	{
 		int n = b.Length;
@@ -266,7 +266,7 @@ internal class LoopSolver
 		return x;
 	}
 
-	/// <summary>Szuka najmniejszych poprawek odczytow, ktore domykaja petle.</summary>
+	/// <summary>Finds the smallest reading corrections that close the loops.</summary>
 	internal void Solve()
 	{
 		double[] t = new double[3];
@@ -311,7 +311,7 @@ internal class LoopSolver
 			{
 				break;
 			}
-			// Przy duzych katach pelny krok moglby przeskoczyc rozwiazanie.
+			// At large angles a full step could jump over the solution.
 			double part = (step > 0.3) ? (0.3 / step) : 1.0;
 			for (int i = 0; i < legs.Count; i++)
 			{
@@ -359,7 +359,7 @@ internal class LoopSolver
 		return max;
 	}
 
-	/// <summary>Wpisuje poprawki polozenia; punkty przesuna sie przy najblizszym przeliczeniu.</summary>
+	/// <summary>Writes position corrections; the stations move at the next recalculation.</summary>
 	internal void Apply()
 	{
 		const double unit = 1073741824.0;
@@ -377,7 +377,7 @@ internal class LoopSolver
 		Leg result = null;
 		foreach (Leg leg in legs)
 		{
-			// Na prawie pionowym odcinku azymut nic nie znaczy.
+			// On an almost vertical leg the azimuth means nothing.
 			if (leg.Horizontal >= 200.0 && (result == null || Math.Abs(leg.TwistDegrees) > Math.Abs(result.TwistDegrees)))
 			{
 				result = leg;
@@ -396,7 +396,7 @@ internal class LoopSolver
 		return max;
 	}
 
-	/// <summary>Suma kwadratow poprawek w jednostkach ich typowego bledu, bez azymutow odcinkow zakloconych.</summary>
+	/// <summary>Sum of squared corrections in units of their typical error, without the azimuths of disturbed legs.</summary>
 	private double Cost()
 	{
 		double sum = 0.0;
@@ -415,8 +415,8 @@ internal class LoopSolver
 	}
 
 	/// <summary>
-	/// Sprawdza po kolei kazdy odcinek petli: czy samo jego skrecenie tlumaczy blad, takze w petlach sasiednich.
-	/// Od najbardziej podejrzanego.
+	/// Checks each leg of the loop in turn: whether its twist alone explains the error, also in neighbouring loops.
+	/// Most suspicious first.
 	/// </summary>
 	internal static List<Suspect> FindSuspects(Loop loop, List<Loop> all, ICollection<Station> disturbed)
 	{
@@ -433,7 +433,7 @@ internal class LoopSolver
 				near.Add(other);
 			}
 		}
-		// Punkt odniesienia: zaden odcinek tej petli nie jest zaklocony.
+		// Reference point: no leg of this loop is disturbed.
 		HashSet<Station> rest = new HashSet<Station>(disturbed);
 		rest.ExceptWith(own);
 		LoopSolver plain = new LoopSolver(near, rest);
@@ -463,8 +463,8 @@ internal class LoopSolver
 	}
 
 	/// <summary>
-	/// Ile razy blad petli jest wiekszy, niz wynikaloby z typowych bledow odczytow.
-	/// Ponad 2 oznacza, ze ktorys pomiar jest raczej bledny.
+	/// How many times the loop error is larger than typical reading errors would explain.
+	/// Over 2 means that some shot is probably wrong.
 	/// </summary>
 	internal static double Ratio(Loop loop)
 	{
@@ -473,7 +473,7 @@ internal class LoopSolver
 		return Math.Sqrt(solver.Cost() / 3.0);
 	}
 
-	/// <summary>Blad tak duzy, ze to raczej zle numery punktow albo pomylka w danych niz zaklocenie.</summary>
+	/// <summary>The error is so large that wrong station names or a data mistake are more likely than a disturbance.</summary>
 	internal static bool IsGross(Loop loop)
 	{
 		return loop.Misclosure > 0.25 * loop.Length;

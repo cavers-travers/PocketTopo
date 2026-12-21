@@ -8,8 +8,8 @@ using System.Text;
 namespace PocketTopo;
 
 /// <summary>
-/// Plan albo przekroj rozwiniety jako rysunek SVG w skali 1:N (jednostka: milimetr papieru).
-/// Warstwy (grupy z nazwami jak w Inkscape): siatka, domiary, ciag, szkic, napisy, punkty, znaczniki, opis.
+/// Plan or extended side view as an SVG drawing at scale 1:N (unit: millimetre of paper).
+/// Layers (named groups as in Inkscape): grid, splays, survey, sketch, text, stations, markers, description.
 /// </summary>
 internal class SvgWriter
 {
@@ -100,7 +100,7 @@ internal class SvgWriter
 		body.Append("<polyline fill=\"none\" stroke=\"").Append(color).Append("\" stroke-width=\"").Append(F(width)).Append("\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"");
 		if (points.Count == 1)
 		{
-			// Kropka: bardzo krotka kreska.
+			// Dot: a very short line.
 			body.Append(F(PX(points[0].X + x0))).Append(',').Append(F(PY(points[0].Y + y0))).Append(' ');
 			body.Append(F(PX(points[0].X + x0) + 0.01)).Append(',').Append(F(PY(points[0].Y + y0)));
 		}
@@ -111,7 +111,7 @@ internal class SvgWriter
 		body.Append("\"/>\n");
 	}
 
-	/// <summary>Kreska szkicu (wywolywane przez Polygon.WriteSvg).</summary>
+	/// <summary>Sketch line (called by Polygon.WriteSvg).</summary>
 	internal void Line(Point[] points, int x0, int y0, Pen pen)
 	{
 		Polyline(points, x0, y0, Rgb(pen), 0.25);
@@ -128,7 +128,7 @@ internal class SvgWriter
 		body.Append(SecurityElement.Escape(text)).Append("</text>\n");
 	}
 
-	/// <summary>Napis na szkicu (wywolywane przez TextLabel.WriteSvg); punkt to lewy gorny rog napisu.</summary>
+	/// <summary>Sketch text label (called by TextLabel.WriteSvg); the point is the top left corner of the text.</summary>
 	internal void Text(Point p, int x0, int y0, string text, Pen pen)
 	{
 		TextAt(p.X + x0, p.Y + y0, text, Rgb(pen), 3.0, " dominant-baseline=\"hanging\"");
@@ -210,7 +210,7 @@ internal class SvgWriter
 		EndLayer();
 	}
 
-	/// <summary>Pinezka znacznika wbita w punkt p; wymiary w milimetrach na papierze.</summary>
+	/// <summary>Marker pin stuck into point p; sizes in millimetres on paper.</summary>
 	private void Pin(Point p, Note note)
 	{
 		const double r = 1.6;
@@ -242,7 +242,7 @@ internal class SvgWriter
 		}
 	}
 
-	/// <summary>Krok siatki i podzialki: okolo 2-5 cm na papierze.</summary>
+	/// <summary>Grid and scale bar step: about 2-5 cm on paper.</summary>
 	private int Step()
 	{
 		int[] steps = new int[10] { 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000 };
@@ -292,7 +292,7 @@ internal class SvgWriter
 		w.Content(survey, list);
 		string content = b.ToString();
 		b.Clear();
-		// Opis, podzialka i polnoc.
+		// Description, scale bar and north.
 		w.Layer(Note.L("Opis", "Legend"));
 		string title = (Config.actualFile == "") ? "PocketTopo" : Path.GetFileNameWithoutExtension(Config.actualFile);
 		title += " - " + (side ? Note.L("przekrój rozwinięty", "extended section") : Note.L("plan", "plan")) + "   1:" + w.scale;
@@ -324,7 +324,7 @@ internal class SvgWriter
 		s.WriteLine("</svg>");
 	}
 
-	/// <summary>Nazwy plikow: plan i przekroj obok wybranej nazwy.</summary>
+	/// <summary>File names: plan and side view next to the chosen name.</summary>
 	internal static void WriteBoth(string name, Survey survey, Drawing outline, Drawing sideview, int scale)
 	{
 		string stem = Path.Combine(Path.GetDirectoryName(name) ?? "", Path.GetFileNameWithoutExtension(name));

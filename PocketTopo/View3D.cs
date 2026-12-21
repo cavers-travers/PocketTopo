@@ -9,8 +9,8 @@ using System.Windows.Forms;
 namespace PocketTopo;
 
 /// <summary>
-/// Podglad przestrzenny ciagu (rzut rownolegly), tylko do ogladania. Ekran obraca sie wokol punktu,
-/// ktory jest w jego srodku. Wspolny dla PC i Androida; osie: X - wschod, Y - polnoc, Z - gora.
+/// Spatial preview of the survey (parallel projection), for viewing only. The view rotates around the point
+/// in its middle. Common for the PC and Android; axes: X - east, Y - north, Z - up.
 /// </summary>
 internal class View3D : Control
 {
@@ -73,25 +73,25 @@ internal class View3D : Control
 
 	internal Survey survey;
 
-	/// <summary>True: ciag z domiarami, false: sam ciag.</summary>
+	/// <summary>True: survey with splays, false: survey only.</summary>
 	private bool splays;
 
-	/// <summary>Kierunek patrzenia (azymut) i pochylenie w radianach; pochylenie 90 stopni to plan.</summary>
+	/// <summary>Viewing direction (azimuth) and tilt in radians; a tilt of 90 degrees is the plan.</summary>
 	private double yaw = StartYaw;
 
 	private double pitch = StartPitch;
 
-	/// <summary>Punkt w srodku ekranu [mm].</summary>
+	/// <summary>Point in the middle of the screen [mm].</summary>
 	private double cx;
 
 	private double cy;
 
 	private double cz;
 
-	/// <summary>Milimetry w terenie na jeden punkt ekranu.</summary>
+	/// <summary>Millimetres in the field per screen point.</summary>
 	private double scale = 100.0;
 
-	/// <summary>Plik, do ktorego dopasowano widok; null - trzeba dopasowac.</summary>
+	/// <summary>File the view was fitted to; null - needs fitting.</summary>
 	private string fitted;
 
 	private double sinYaw;
@@ -104,19 +104,19 @@ internal class View3D : Control
 
 	private int lines;
 
-	/// <summary>Klikniety punkt, ktorego opis jest na dole; null - zaden.</summary>
+	/// <summary>Tapped station whose description is at the bottom; null - none.</summary>
 	private Station tapped;
 
-	/// <summary>Wysokosc kraty (os Z) [mm]; NaN - pod najnizszym punktem jaskini.</summary>
+	/// <summary>Grid height (Z axis) [mm]; NaN - below the lowest point of the cave.</summary>
 	private double gridZ = double.NaN;
 
-	/// <summary>Plik, dla ktorego ustawiono wysokosc kraty.</summary>
+	/// <summary>File for which the grid height was set.</summary>
 	private string gridFile;
 
-	/// <summary>Najnizszy punkt jaskini przy ostatnim rysowaniu [mm].</summary>
+	/// <summary>Lowest point of the cave at the last drawing [mm].</summary>
 	private double gridBase;
 
-	/// <summary>Rogi kraty w terenie [mm] i na ekranie, z ostatniego rysowania.</summary>
+	/// <summary>Grid corners in the field [mm] and on the screen, from the last drawing.</summary>
 	private readonly double[] cornerWX = new double[4];
 
 	private readonly double[] cornerWY = new double[4];
@@ -127,21 +127,21 @@ internal class View3D : Control
 
 	private bool cornersKnown;
 
-	/// <summary>Rog, za ktory przesuwa sie krate; -1 - zaden.</summary>
+	/// <summary>Corner by which the grid is moved; -1 - none.</summary>
 	private int activeCorner = -1;
 
-	/// <summary>Okienko z wysokoscia kraty jest pokazane.</summary>
+	/// <summary>The grid height box is shown.</summary>
 	internal bool gridEditing;
 
-	/// <summary>Miejsce okienka wysokosci (lewy gorny rog) w punktach widoku.</summary>
+	/// <summary>Position of the height box (top left corner) in view points.</summary>
 	internal int gridBoxX;
 
 	internal int gridBoxY;
 
-	/// <summary>Menu punktu (prawy przycisk, przytrzymanie palca): punkt i miejsce na ekranie.</summary>
+	/// <summary>Station menu (right button, long press): the station and the place on the screen.</summary>
 	internal Action<Station, int, int> StationMenu;
 
-	/// <summary>Punkt najblizszy miejscu (x, y) w zasiegu trafiania; null - zaden. Wybrany punkt dostaje opis na dole.</summary>
+	/// <summary>Station nearest to (x, y) within the hit range; null - none. The selected station gets a description at the bottom.</summary>
 	internal Station StationAt(double x, double y)
 	{
 		Prepare();
@@ -170,7 +170,7 @@ internal class View3D : Control
 		return result;
 	}
 
-	/// <summary>Pokazuje lub odswieza (true) albo chowa (false) okienko wysokosci kraty; dostarcza je PC lub Android.</summary>
+	/// <summary>Shows or refreshes (true) or hides (false) the grid height box; provided by the PC or Android.</summary>
 	internal Action<bool> GridBox;
 
 	internal void Setup(bool splays)
@@ -181,10 +181,10 @@ internal class View3D : Control
 		Invalidate();
 	}
 
-	/// <summary>Polowa boku uchwytu w rogu kraty.</summary>
+	/// <summary>Half the side of the handle at a grid corner.</summary>
 	private static int HandleSize => Math.Max(5, Mapping.TapRadius / 2);
 
-	/// <summary>Uchwyt kraty w miejscu (x, y); -1 - brak.</summary>
+	/// <summary>Grid handle at (x, y); -1 - none.</summary>
 	internal int HandleAt(double x, double y)
 	{
 		if (!cornersKnown)
@@ -205,7 +205,7 @@ internal class View3D : Control
 		return result;
 	}
 
-	/// <summary>Chwyta krate za uchwyt w miejscu (x, y) i pokazuje okienko wysokosci; false - tam nie ma uchwytu.</summary>
+	/// <summary>Grabs the grid by the handle at (x, y) and shows the height box; false - no handle there.</summary>
 	internal bool GrabGrid(double x, double y)
 	{
 		int i = HandleAt(x, y);
@@ -224,7 +224,7 @@ internal class View3D : Control
 		return true;
 	}
 
-	/// <summary>Przesuwa chwycona krate: ruch o dy punktow w dol ekranu ja obniza.</summary>
+	/// <summary>Moves the grabbed grid: a movement of dy points down the screen lowers it.</summary>
 	internal void DragGrid(double dy)
 	{
 		if (!gridEditing || dy == 0.0)
@@ -232,13 +232,13 @@ internal class View3D : Control
 			return;
 		}
 		Prepare();
-		// Pionowy odcinek na ekranie jest skrocony o cos(pochylenia); z gory krata prawie stoi w miejscu.
+		// A vertical leg on the screen is shortened by cos(tilt); from above the grid almost stands still.
 		gridZ -= dy * scale / Math.Max(0.15, cosPitch);
 		MoveGridBox();
 		Invalidate();
 	}
 
-	/// <summary>Chowa okienko wysokosci; krata zostaje tam, gdzie jest.</summary>
+	/// <summary>Hides the height box; the grid stays where it is.</summary>
 	internal void EndGridEdit()
 	{
 		if (gridEditing)
@@ -250,7 +250,7 @@ internal class View3D : Control
 		}
 	}
 
-	/// <summary>Wysokosc odniesienia: nad poziomem morza, gdy pomiar ma punkt o znanych wspolrzednych.</summary>
+	/// <summary>Reference height: above sea level when the survey has a station with known coordinates.</summary>
 	private double HeightBase => (survey.refBase != null) ? survey.refBase.loc.alt : 0.0;
 
 	internal string GridHeightLabel => ((survey.refBase != null) ? Note.L("Wysokość kraty", "Grid altitude") : Note.L("Wysokość kraty od startu", "Grid height from start")) + " [" + Config.unitCh + "]:";
@@ -261,7 +261,7 @@ internal class View3D : Control
 		return ((HeightBase + z) / Config.unit).ToString("0.##", CultureInfo.InvariantCulture);
 	}
 
-	/// <summary>Wysokosc wpisana recznie (kropka lub przecinek); false - to nie jest liczba.</summary>
+	/// <summary>Height entered by hand (point or comma); false - it is not a number.</summary>
 	internal bool SetGridHeight(string text)
 	{
 		if (!double.TryParse(text.Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var value) || Math.Abs(value) > 100000.0)
@@ -273,7 +273,7 @@ internal class View3D : Control
 		return true;
 	}
 
-	/// <summary>Okienko wysokosci obok chwyconego rogu.</summary>
+	/// <summary>Height box next to the grabbed corner.</summary>
 	private void MoveGridBox()
 	{
 		if (!gridEditing)
@@ -287,7 +287,7 @@ internal class View3D : Control
 		GridBox?.Invoke(obj: true);
 	}
 
-	/// <summary>Widok poczatkowy z calym pomiarem na ekranie.</summary>
+	/// <summary>Initial view with the whole survey on the screen.</summary>
 	internal void ResetView()
 	{
 		yaw = StartYaw;
@@ -296,7 +296,7 @@ internal class View3D : Control
 		Invalidate();
 	}
 
-	/// <summary>Obrot; przeciagniecie przez caly ekran to pol obrotu.</summary>
+	/// <summary>Rotation; dragging across the whole screen is half a turn.</summary>
 	internal void Rotate(double dx, double dy)
 	{
 		double k = Math.PI / Math.Max(1, Math.Min(Width, Height));
@@ -314,7 +314,7 @@ internal class View3D : Control
 		Invalidate();
 	}
 
-	/// <summary>Przyblizenie (factor wiekszy od 1) lub oddalenie; punkt (sx, sy) zostaje w miejscu.</summary>
+	/// <summary>Zoom in (factor greater than 1) or out; the point (sx, sy) stays in place.</summary>
 	internal void Zoom(double factor, double sx, double sy)
 	{
 		Prepare();
@@ -330,19 +330,19 @@ internal class View3D : Control
 		Zoom((inc > 0) ? 1.25 : 0.8, Width / 2.0, Height / 2.0);
 	}
 
-	/// <summary>Punkty pokazywane w tym widoku.</summary>
+	/// <summary>Stations shown in this view.</summary>
 	private Station[] GetVisible()
 	{
 		return survey.GetStations(inclTemplate: !splays || Config.paintAll);
 	}
 
 	/// <summary>
-	/// Wybiera punkt najblizszy miejscu klikniecia, a klikniecie obok odwoluje wybor. Punkty, ktore
-	/// na ekranie leza jeden na drugim (np. w studni widzianej z gory), wybiera sie kolejnymi kliknieciami.
+	/// Selects the station nearest to the click, and a click beside it cancels the selection. Stations that
+	/// lie on top of each other on the screen (e.g. in a shaft seen from above) are selected by successive clicks.
 	/// </summary>
 	internal void Tap(double x, double y)
 	{
-		// Klikniecie w inny punkt albo w puste miejsce konczy ustawianie kraty.
+		// Clicking another station or an empty place ends the grid adjustment.
 		EndGridEdit();
 		Prepare();
 		Station result = null;
@@ -373,7 +373,7 @@ internal class View3D : Control
 		cosPitch = Math.Cos(pitch);
 	}
 
-	/// <summary>Przesuwa srodek o u w prawo i v w gore ekranu [mm].</summary>
+	/// <summary>Moves the centre by u to the right and v up the screen [mm].</summary>
 	private void MoveCenter(double u, double v)
 	{
 		cx += u * cosYaw + v * sinYaw * sinPitch;
@@ -414,7 +414,7 @@ internal class View3D : Control
 		return t0 <= t1;
 	}
 
-	/// <summary>Rysuje tylko widoczna czesc linii: przy duzym powiekszeniu konce sa bardzo daleko.</summary>
+	/// <summary>Draws only the visible part of a line: at high zoom the ends are very far away.</summary>
 	private void DrawLine(Graphics g, Pen pen, double x1, double y1, double x2, double y2, bool wide = false)
 	{
 		const double margin = 10.0;
@@ -444,7 +444,7 @@ internal class View3D : Control
 		DrawLine(g, pen, x1, y1, x2, y2, wide);
 	}
 
-	/// <summary>Zakres aktualnego pliku, a gdy jest pusty albo all - wszystkich wczytanych plikow.</summary>
+	/// <summary>Extent of the current file, or of all loaded files when it is empty or all is set.</summary>
 	private Box GetBounds(Station[] stations, bool all = false)
 	{
 		for (int pass = all ? 1 : 0; pass < 2; pass++)
@@ -490,13 +490,13 @@ internal class View3D : Control
 		cz = (box.minZ + box.maxZ) / 2.0;
 		double size = Math.Sqrt(dx * dx + dy * dy + dz * dz);
 		scale = Math.Max(size, 1000.0) / (0.85 * Math.Max(1, Math.Min(Width, Height)));
-		// Bez pomiarow dopasujemy ponownie, gdy sie pojawia.
+		// Without shots we fit again when they appear.
 		fitted = (size > 0.0) ? Config.actualFile : null;
 	}
 
 	/// <summary>
-	/// Pozioma krata pod cala wczytana jaskinia: na wysokosci najnizszego punktu albo tam, gdzie ja
-	/// przesunieto. Zwraca wielkosc oczka w jednostkach programu.
+	/// Horizontal grid under the whole loaded cave: at the height of the lowest point, or where it
+	/// was moved. Returns the mesh size in program units.
 	/// </summary>
 	private int DrawGrid(Graphics g, Box box)
 	{
@@ -536,7 +536,7 @@ internal class View3D : Control
 		return step;
 	}
 
-	/// <summary>Uchwyty w rogach kraty, na wierzchu, zeby dalo sie je zawsze chwycic.</summary>
+	/// <summary>Handles at the grid corners, on top, so they can always be grabbed.</summary>
 	private void DrawHandles(Graphics g)
 	{
 		int a = HandleSize;
@@ -555,7 +555,7 @@ internal class View3D : Control
 		}
 	}
 
-	/// <summary>Wskaznik osi w lewym dolnym rogu.</summary>
+	/// <summary>Axis indicator in the bottom left corner.</summary>
 	private void DrawAxes(Graphics g, int bottom)
 	{
 		float text = g.MeasureString("X", MainForm.textFont).Height;
@@ -566,7 +566,7 @@ internal class View3D : Control
 		double[] v = new double[3] { sinYaw * sinPitch, cosYaw * sinPitch, cosPitch };
 		double[] depth = new double[3] { sinYaw * cosPitch, cosYaw * cosPitch, -sinPitch };
 		int[] order = new int[3] { 0, 1, 2 };
-		// Najpierw osie skierowane od patrzacego.
+		// Axes pointing away from the viewer first.
 		Array.Sort(order, (int a, int b) => depth[b].CompareTo(depth[a]));
 		foreach (int i in order)
 		{
@@ -584,7 +584,7 @@ internal class View3D : Control
 		Station[] stations = GetVisible();
 		if (tapped != null && Array.IndexOf(stations, tapped) < 0)
 		{
-			// Punkt usunieto albo otwarto inny plik.
+			// The station was removed or another file was opened.
 			tapped = null;
 		}
 		Box box = GetBounds(stations);
@@ -594,7 +594,7 @@ internal class View3D : Control
 		}
 		if (gridFile != Config.actualFile)
 		{
-			// Inny plik: krata wraca pod najnizszy punkt.
+			// Another file: the grid returns below the lowest point.
 			gridFile = Config.actualFile;
 			gridZ = double.NaN;
 			EndGridEdit();
@@ -617,7 +617,7 @@ internal class View3D : Control
 		}
 		for (int pass = 0; pass < 2; pass++)
 		{
-			// Aktualny plik na wierzchu.
+			// Current file on top.
 			foreach (Station s in stations)
 			{
 				if (s.readOnly == (pass == 0))
@@ -652,13 +652,13 @@ internal class View3D : Control
 			{
 				g.DrawEllipse(MainForm.selected, (int)tx - 6, (int)ty - 6, 12, 12);
 			}
-			// Opis punktu, taki sam jak na mapie, pod danymi widoku.
+			// Station description, the same as on the map, under the view data.
 			string text = survey.StationInfo(tapped);
 			SizeF textSize = g.MeasureString(text, MainForm.textFont);
 			bottom -= (int)textSize.Height + 1;
 			g.DrawString(text, MainForm.textFont, MainForm.grayBrush, (Width - textSize.Width) / 2f, bottom);
 		}
-		// Wielkosc oczka kraty, azymut patrzenia i pochylenie widoku.
+		// Grid mesh size, viewing azimuth and view tilt.
 		int azimuth = (int)Math.Round(yaw * 180.0 / Math.PI);
 		azimuth = (azimuth % 360 + 360) % 360;
 		string info = "# " + step + " " + Config.unitCh + "    " + azimuth + "° / " + (int)Math.Round(pitch * 180.0 / Math.PI) + "°";
@@ -680,10 +680,10 @@ internal class View3D : Control
 
 	private MouseButtons button;
 
-	/// <summary>Mysz przesunieto, wiec to nie jest klikniecie.</summary>
+	/// <summary>The mouse moved, so this is not a click.</summary>
 	private bool moved;
 
-	/// <summary>Lewy przycisk wcisnieto na uchwycie kraty.</summary>
+	/// <summary>The left button was pressed on a grid handle.</summary>
 	private bool dragGrid;
 
 	private readonly Panel heightPanel = new Panel();
@@ -692,7 +692,7 @@ internal class View3D : Control
 
 	private readonly TextBox heightText = new TextBox();
 
-	/// <summary>Tekst zmienia program, nie uzytkownik.</summary>
+	/// <summary>The text is changed by the program, not by the user.</summary>
 	private bool updatingText;
 
 	internal View3D()
@@ -751,7 +751,7 @@ internal class View3D : Control
 
 	protected override void OnPaint(PaintEventArgs a)
 	{
-		// Wygladzanie tysiecy linii spowalnialoby obracanie; decyduje liczba z poprzedniego razu.
+		// Smoothing thousands of lines would slow down rotation; the count from the previous time decides.
 		a.Graphics.SmoothingMode = (lines < 3000) ? SmoothingMode.AntiAlias : SmoothingMode.HighSpeed;
 		PaintAll(a.Graphics);
 	}
@@ -787,7 +787,7 @@ internal class View3D : Control
 		}
 		if (!moved && Math.Abs(a.X - mX) + Math.Abs(a.Y - mY) < 4)
 		{
-			// Drobne drgniecie reki przy klikaniu.
+			// A small hand jitter while clicking.
 			return;
 		}
 		moved = true;
@@ -807,7 +807,7 @@ internal class View3D : Control
 	{
 		if (dragGrid)
 		{
-			// Okienko wysokosci zostaje, az do klikniecia gdzie indziej.
+			// The height box stays until a click elsewhere.
 			dragGrid = false;
 			button = MouseButtons.None;
 			return;
@@ -831,7 +831,7 @@ internal class View3D : Control
 	{
 		if (a.Button == MouseButtons.Left && !dragGrid)
 		{
-			// To zdarzenie jest przed OnMouseUp: drugie klikniecie nie wybiera juz punktu.
+			// This event comes before OnMouseUp: the second click no longer selects a station.
 			moved = true;
 			ResetView();
 		}

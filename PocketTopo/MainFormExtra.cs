@@ -6,7 +6,7 @@ using System.Windows.Forms;
 
 namespace PocketTopo;
 
-/// <summary>Menu i narzedzia nowych funkcji (PC).</summary>
+/// <summary>Menus and tools of the new functions (PC).</summary>
 internal partial class MainForm
 {
 	private PictureBox pictText;
@@ -19,7 +19,7 @@ internal partial class MainForm
 
 	private MenuItem[] editItems;
 
-	/// <summary>Polecenia wybranej pinezki (narzedzie "Popraw").</summary>
+	/// <summary>Commands of the selected pin ("Edit" tool).</summary>
 	private MenuItem[] noteItems;
 
 	private static string L(string pl, string en)
@@ -39,7 +39,7 @@ internal partial class MainForm
 		};
 		AddSketchTools();
 		Application.AddMessageFilter(new MouseBack(this));
-		// Przyrzady Bluetooth LE (poza Cavway eksperymentalnie), zaraz po Cavway w menu "Port".
+		// Bluetooth LE instruments (apart from Cavway experimental), right after Cavway in the "Port" menu.
 		for (int i = Cavway.PortNames.Length - 1; i >= 1; i--)
 		{
 			string portName = Cavway.PortNames[i];
@@ -54,7 +54,7 @@ internal partial class MainForm
 			menuPort.MenuItems.Add(menuPort.MenuItems.IndexOf(menuCavway) + 1, item);
 		}
 		view3D.StationMenu = Station3DMenu;
-		// Eksport.
+		// Export.
 		AddItem(menuExport, "Survex (.svx)...", delegate
 		{
 			Export("Survex|*.svx", ".svx", delegate(string f)
@@ -71,7 +71,7 @@ internal partial class MainForm
 		});
 		AddItem(menuExport, "Google Earth (.kml)...", ExportKml);
 		AddItem(menuExport, L("Rysunek SVG (plan i przekrój)...", "SVG drawing (plan and section)..."), ExportSvg);
-		// Opcje.
+		// Options.
 		Menu options = menuTitle.Parent;
 		options.MenuItems.Add(new MenuItem("-"));
 		AddItem(options, L("Zgodność pomiarów...", "Shot agreement..."), delegate
@@ -118,7 +118,7 @@ internal partial class MainForm
 			bool known = Crs.StartPosition(survey, out var lat, out var lon);
 			Dialogs.ChooseCrs(this, lat, lon, known);
 		});
-		// Lista znacznikow w menu glownym, po "Petlach".
+		// List of markers in the main menu, after "Loops".
 		MenuItem list = new MenuItem(L("Znaczniki i zdjęcia...", "Markers and photos..."));
 		list.Click += delegate
 		{
@@ -129,7 +129,7 @@ internal partial class MainForm
 			}
 		};
 		menuMenu.MenuItems.Add(menuMenu.MenuItems.IndexOf(menuLoops) + 1, list);
-		// Tabela.
+		// Table.
 		dataContextMenu.MenuItems.Add(new MenuItem("-"));
 		AddItem(dataContextMenu, L("Następne ostrzeżenie", "Next warning"), delegate
 		{
@@ -152,7 +152,7 @@ internal partial class MainForm
 				EditNote(survey.SearchById((dataGrid.CurrentCell.ColumnNumber == 1 && s.to != ID.UNDEF) ? s.to : s.from));
 			}
 		});
-		// Mapa, plan i przekroj.
+		// Map, plan and side view.
 		mapContextMenu.MenuItems.Add(new MenuItem("-"));
 		AddItem(mapContextMenu, L("Znacznik i zdjęcia punktu...", "Station marker and photos..."), delegate
 		{
@@ -169,7 +169,7 @@ internal partial class MainForm
 			{
 				EditPlacedNote(null, survey.notes.NewAt(sketchView.Map, sketchView.Side, sketchView.menuX, sketchView.menuY));
 			});
-			// Blokada odcinka: nowe kreski przypinaja sie do niego (tekst ustawia SketchMenu_Popup).
+			// Leg lock: new lines are pinned to it (the text is set by SketchMenu_Popup).
 			MenuItem lockItem = AddItem(menu, "", delegate
 			{
 				if (sketchView.LockChoice(sketchView.menuX, sketchView.menuY, out Station target, out _))
@@ -208,7 +208,7 @@ internal partial class MainForm
 			menu.MenuItems.Add(splays);
 			menu.Popup += SketchMenu_Popup;
 		}
-		// Przecinek wpisany w tabeli (liczby, numery punktow, data) staje sie kropka.
+		// A comma typed in the table (numbers, station names, date) becomes a point.
 		foreach (DataGrid grid in new DataGrid[2] { dataGrid, dataGridRef })
 		{
 			foreach (DataGridTableStyle style in grid.TableStyles)
@@ -232,18 +232,18 @@ internal partial class MainForm
 		return item;
 	}
 
-	/// <summary>Narzedzia "Napis" i "Popraw" obok "Przypnij", polecenia poprawiania w menu szkicu.</summary>
+	/// <summary>"Text" and "Edit" tools next to "Pin", editing commands in the sketch menu.</summary>
 	private void AddSketchTools()
 	{
 		int step = pictPin.Left - pictDelete.Left;
 		string[] text = new string[10] { "...##.....", "...##.....", ".######...", "...##.....", "...##.....", "...##.....", "...##.....", "...##..#..", "....###...", ".........." };
-		// Usuwanie (gumka): kosz na smieci.
+		// Delete (eraser): trash can.
 		string[] trash = new string[10] { "...####...", "##########", ".#......#.", ".#.#..#.#.", ".#.#..#.#.", ".#.#..#.#.", ".#.#..#.#.", ".#.#..#.#.", ".#......#.", "..######.." };
 		pictDelete.Image = ToolIcon(trash, Color.FromArgb(70, 70, 70), pictDelete.Width, pictDelete.Height, selected: false);
 		pictSelDelete.Image = ToolIcon(trash, Color.FromArgb(70, 70, 70), pictSelDelete.Width, pictSelDelete.Height, selected: true);
-		// Poprawianie i przesuwanie elementow: strzalka w cztery strony.
+		// Editing and moving elements: four-way arrow.
 		string[] edit = new string[10] { "....##....", "...####...", "....##....", ".#..##..#.", "##########", "##########", ".#..##..#.", "....##....", "...####...", "....##...." };
-		// Przesuwanie widoku: dlon.
+		// View panning: hand.
 		string[] hand = new string[10] { "....#.#...", "..#.#.#...", "..#.#.#.#.", "..#.#.#.#.", "#.#######.", "##.######.", ".########.", "..#######.", "..######..", "...####..." };
 		pictMove.Image = ToolIcon(hand, Color.FromArgb(38, 50, 56), pictMove.Width, pictMove.Height, selected: false);
 		pictSelMove.Image = ToolIcon(hand, Color.FromArgb(38, 50, 56), pictSelMove.Width, pictSelMove.Height, selected: true);
@@ -364,7 +364,7 @@ internal partial class MainForm
 		return result;
 	}
 
-	/// <summary>Polecenia poprawiania kreski sa w menu tylko z narzedziem "Popraw" i wybrana kreska.</summary>
+	/// <summary>Line editing commands are in the menu only with the "Edit" tool and a selected line.</summary>
 	private void SketchMenu_Popup(object sender, EventArgs e)
 	{
 		ContextMenu menu = (ContextMenu)sender;
@@ -413,7 +413,7 @@ internal partial class MainForm
 		editItems[6].Visible = !(chosen is TextLabel);
 	}
 
-	/// <summary>Menu punktu w widoku 3D (prawy przycisk).</summary>
+	/// <summary>Station menu in the 3D view (right button).</summary>
 	private void Station3DMenu(Station s, int x, int y)
 	{
 		ContextMenu menu = new ContextMenu();
@@ -447,7 +447,7 @@ internal partial class MainForm
 		menu.Show(view3D, new Point(x, y));
 	}
 
-	/// <summary>Boczne przyciski myszy: "wstecz" cofa zmiane, "dalej" ja przywraca.</summary>
+	/// <summary>Side mouse buttons: "back" undoes a change, "forward" redoes it.</summary>
 	private class MouseBack : IMessageFilter
 	{
 		private readonly MainForm form;
@@ -459,7 +459,7 @@ internal partial class MainForm
 
 		public bool PreFilterMessage(ref Message m)
 		{
-			// WM_XBUTTONUP; numer przycisku w starszym slowie wParam.
+			// WM_XBUTTONUP; the button number is in the high word of wParam.
 			if (m.Msg != 0x020C || Form.ActiveForm != form)
 			{
 				return false;
@@ -485,7 +485,7 @@ internal partial class MainForm
 		}
 	}
 
-	/// <summary>Znacznik przy odcinku: original - zmieniany (null - nowy), draft - jego miejsce i tresc.</summary>
+	/// <summary>Marker at a leg: original - being changed (null - new), draft - its place and content.</summary>
 	private void EditPlacedNote(Note original, Note draft)
 	{
 		if (draft == null)

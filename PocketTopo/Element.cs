@@ -12,27 +12,27 @@ internal abstract class Element
 
 	internal bool hidden;
 
-	/// <summary>Usuniety przez polaczenie z inna kreska (krok "Change"); nie rysuje sie i nie zapisuje.</summary>
+	/// <summary>Removed by joining with another line ("Change" step); it is neither drawn nor saved.</summary>
 	internal bool gone;
 
-	/// <summary>Element zapisywany w dopisku do pliku (napis), a nie na liscie czytanej przez PocketTopo 1.372.</summary>
+	/// <summary>Element saved in the file extension (text label), not in the list read by PocketTopo 1.372.</summary>
 	internal virtual bool Extra => false;
 
-	/// <summary>Przypiecie do ciagu; null, dopoki szkic nie zostal dopasowany do pomiarow.</summary>
+	/// <summary>Pin to the survey; null until the sketch has been fitted to the data.</summary>
 	internal SketchPin pin;
 
-	/// <summary>Przypiecie pochodzi z tej wersji programu, wiec trzeba je zapisac w pliku.</summary>
+	/// <summary>The pin comes from this program version, so it must be saved in the file.</summary>
 	internal bool pinned;
 
-	/// <summary>Czy zmiany pomiarow przesunely element.</summary>
+	/// <summary>Whether data changes have moved the element.</summary>
 	internal virtual bool Moved => false;
 
-	/// <summary>Dopasowuje polozenie do aktualnego ukladu odcinkow (list.frame).</summary>
+	/// <summary>Fits the position to the current leg frame (list.frame).</summary>
 	internal virtual void Sync(Drawing list)
 	{
 	}
 
-	/// <summary>Przypiecie pierwotnego ksztaltu do obecnego ciagu; null, gdy elementu sie nie przypina.</summary>
+	/// <summary>Pin of the original shape to the current survey; null when the element is not pinned.</summary>
 	internal virtual SketchPin NewPin(Drawing list)
 	{
 		return null;
@@ -44,10 +44,10 @@ internal abstract class Element
 		pinned = true;
 	}
 
-	/// <summary>Uklad odcinkow, ktory trzeba zapisac w pliku razem z pierwotnym ksztaltem; null, gdy wystarczy obecny.</summary>
+	/// <summary>Leg frame to save in the file together with the original shape; null when the current one is enough.</summary>
 	internal virtual SketchFrame OwnFrame => null;
 
-	/// <summary>Do ciagu tylko doszly odcinki: przypiecie przechodzi na nowy uklad, stary nie jest juz potrzebny.</summary>
+	/// <summary>Legs were only added: the pin moves to the new frame, the old one is no longer needed.</summary>
 	internal virtual void Rebase(SketchFrame old, SketchFrame now, FrameMap map)
 	{
 	}
@@ -61,7 +61,7 @@ internal abstract class Element
 		return null;
 	}
 
-	/// <summary>Element zostal cofniety albo ponowiony.</summary>
+	/// <summary>The element was undone or redone.</summary>
 	internal virtual void Undone()
 	{
 	}

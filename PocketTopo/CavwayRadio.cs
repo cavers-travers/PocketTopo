@@ -11,9 +11,9 @@ using Windows.Storage.Streams;
 namespace PocketTopo;
 
 /// <summary>
-/// Polaczenie Bluetooth Low Energy z Cavway X1 (Windows 10 i 11).
-/// Tej klasy wolno uzywac tylko przez klase Cavway: na Windows 7 typy WinRT nie istnieja.
-/// Przyrzad jest wyszukiwany po nazwie "Cavway...", bez parowania w Windows.
+/// Bluetooth Low Energy connection to the Cavway X1 (Windows 10 and 11).
+/// This class may be used only through the Cavway class: WinRT types do not exist on Windows 7.
+/// The instrument is found by the name "Cavway...", without pairing in Windows.
 /// </summary>
 internal static class CavwayRadio
 {
@@ -32,7 +32,7 @@ internal static class CavwayRadio
 
 	private static GattCharacteristic writer;
 
-	/// <summary>Numer proby polaczenia; zmiana uniewaznia watki poprzednich prob.</summary>
+	/// <summary>Connection attempt number; a change invalidates the threads of previous attempts.</summary>
 	private static int session;
 
 	internal static void Start()
@@ -178,7 +178,7 @@ internal static class CavwayRadio
 			{
 				throw new InvalidOperationException();
 			}
-			// Przyrzad moze miec kilka uslug (BRIC: pomiary i sterowanie; SAP5 lub SAP6).
+			// An instrument may have several services (BRIC: measurement and control; SAP5 or SAP6).
 			foreach (string serviceId in Cavway.Services())
 			{
 				GattDeviceServicesResult result = Wait(d.GetGattServicesForUuidAsync(new Guid(serviceId), BluetoothCacheMode.Uncached));
@@ -223,7 +223,7 @@ internal static class CavwayRadio
 				writer = wr;
 				Cavway.sender = Write;
 			}
-			// Najpierw odbiornik, potem zgoda na wysylanie: przyrzad od razu oddaje zalegle pomiary.
+			// Receiver first, then permission to send: the instrument immediately delivers pending shots.
 			d.ConnectionStatusChanged += ConnectionChanged;
 			foreach (GattCharacteristic r in notify)
 			{
@@ -317,7 +317,7 @@ internal static class CavwayRadio
 		try
 		{
 			bool response = (c.CharacteristicProperties & GattCharacteristicProperties.Write) != 0;
-			// Nie czekamy: gdy potwierdzenie nie dotrze, przyrzad powtorzy pomiar.
+			// We do not wait: if the acknowledgement does not arrive, the instrument repeats the shot.
 			IAsyncOperation<GattCommunicationStatus> op = c.WriteValueAsync(data.AsBuffer(), response ? GattWriteOption.WriteWithResponse : GattWriteOption.WriteWithoutResponse);
 			op.AsTask().ContinueWith(t => t.Exception);
 		}

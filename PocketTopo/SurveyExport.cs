@@ -8,9 +8,9 @@ using System.Text;
 namespace PocketTopo;
 
 /// <summary>
-/// Eksport do Survexa (.svx), Walls (.srv) i Google Earth (.kml). Liczby zawsze z kropka, daty RRRR-MM-DD,
-/// odleglosci w metrach, katy w stopniach. Ciagi mierzone kilka razy (takze wstecz) sa usrednione,
-/// a azymuty sa magnetyczne - deklinacja jest podana osobno dla kazdej tury.
+/// Export to Survex (.svx), Walls (.srv) and Google Earth (.kml). Numbers always with a point, dates YYYY-MM-DD,
+/// distances in metres, angles in degrees. Legs measured several times (also backsights) are averaged,
+/// and the azimuths are magnetic - the declination is given separately for each trip.
 /// </summary>
 internal static class SurveyExport
 {
@@ -34,7 +34,7 @@ internal static class SurveyExport
 		return v.ToString(format, Exporter.inv);
 	}
 
-	/// <summary>Pomiary aktualnego pliku z tury o numerze "trip" (-1 = bez tury), usrednione jak w Therionie.</summary>
+	/// <summary>Shots of the current file from trip number "trip" (-1 = no trip), averaged as in Therion.</summary>
 	private static List<Shot> Shots(Survey survey, int trip)
 	{
 		List<Shot> list = new List<Shot>();
@@ -62,7 +62,7 @@ internal static class SurveyExport
 		return list;
 	}
 
-	/// <summary>Tury aktualnego pliku; na koncu -1 dla pomiarow bez tury.</summary>
+	/// <summary>Trips of the current file; at the end -1 for shots without a trip.</summary>
 	private static IEnumerable<int> Trips()
 	{
 		for (int i = Trip.First; i < Trip.Count; i++)
@@ -77,7 +77,7 @@ internal static class SurveyExport
 		return (Config.actualFile == "") ? "PocketTopo" : Path.GetFileNameWithoutExtension(Config.actualFile);
 	}
 
-	/// <summary>Nazwa bez spacji i znakow specjalnych (Survex: *begin).</summary>
+	/// <summary>Name without spaces and special characters (Survex: *begin).</summary>
 	private static string Plain(string s)
 	{
 		StringBuilder b = new StringBuilder();
@@ -109,7 +109,7 @@ internal static class SurveyExport
 		return list;
 	}
 
-	/// <summary>W Survexie kropka oddziela czesci nazwy, wiec punkt 1.0 zapisuje sie jako 1_0.</summary>
+	/// <summary>In Survex a dot separates name parts, so station 1.0 is written as 1_0.</summary>
 	private static string Sx(ID id)
 	{
 		return id.ToString().Replace('.', '_');
@@ -209,14 +209,14 @@ internal static class SurveyExport
 			}
 			foreach (Shot s in shots)
 			{
-				// Domiar: zamiast punktu docelowego "-".
+				// Splay: "-" instead of the target station.
 				w.Write(s.from + "\t" + ((s.to == ID.UNDEF) ? "-" : s.to.ToString()) + "\t" + F(s.dist, "f3") + "\t" + F(s.azimuth, "f2") + "\t" + F(s.incl, "f2"));
 				w.WriteLine((s.comment != null) ? ("\t;" + s.comment) : "");
 			}
 		}
 	}
 
-	/// <summary>Czy da sie policzyc wspolrzedne geograficzne (potrzebny punkt odniesienia i uklad).</summary>
+	/// <summary>Whether geographic coordinates can be computed (needs a reference point and a coordinate system).</summary>
 	internal static bool CanWriteKml(Survey survey)
 	{
 		survey.Update();

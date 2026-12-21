@@ -10,7 +10,7 @@ public abstract class Exporter : Extension
 	internal static CultureInfo inv = CultureInfo.InvariantCulture;
 
 #if MOBILE
-	/// <summary>Strona kodowa Windows dla tekstow ANSI (Encoding.Default to na Androidzie UTF-8).</summary>
+	/// <summary>Windows code page for ANSI texts (Encoding.Default is UTF-8 on Android).</summary>
 	internal static Encoding Ansi => CodePagesEncodingProvider.Instance.GetEncoding(1250);
 #else
 	internal static Encoding Ansi => Encoding.Default;

@@ -80,12 +80,12 @@ internal class Loop
 		}
 	}
 
-	/// <summary>Suma dlugosci odcinkow [mm].</summary>
+	/// <summary>Sum of leg lengths [mm].</summary>
 	internal int Length => wSum;
 
 	internal string Name => end1.num.ToString();
 
-	/// <summary>Odcinki petli i kierunek, w ktorym wchodza do sumy. Najpierw trzeba wywolac Setup.</summary>
+	/// <summary>Legs of the loop and the direction in which they enter the sum. Setup must be called first.</summary>
 	internal List<KeyValuePair<Station, int>> Legs()
 	{
 		List<KeyValuePair<Station, int>> list = new List<KeyValuePair<Station, int>>();
@@ -106,13 +106,13 @@ internal class Loop
 		return list;
 	}
 
-	/// <summary>Roznica poczatkow obu galezi (E, N, w gore); rozna od zera tylko miedzy dwoma stalymi punktami.</summary>
+	/// <summary>Difference between the starts of both branches (E, N, up); non-zero only between two fixed points.</summary>
 	internal double[] FixedPart()
 	{
 		return new double[3] { (double)st1.x - st2.x, (double)st2.y - st1.y, (double)st2.h - st1.h };
 	}
 
-	/// <summary>Niedomkniecie zmierzone, niezaleznie od obecnego wyrownania [mm].</summary>
+	/// <summary>Measured misclosure, regardless of the current adjustment [mm].</summary>
 	internal double Misclosure
 	{
 		get

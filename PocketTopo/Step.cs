@@ -3,7 +3,7 @@ using System.IO;
 
 namespace PocketTopo;
 
-/// <summary>Krok na liscie szkicu, ktory sam niczego nie rysuje, ale mozna go cofnac (przypiecie, poprawka kreski).</summary>
+/// <summary>Step in the sketch list that draws nothing itself but can be undone (pin, line edit).</summary>
 internal abstract class Step : Element
 {
 	internal override int Distance(int x, int y)

@@ -6,8 +6,8 @@ using System.IO;
 namespace PocketTopo;
 
 /// <summary>
-/// Znacznik (np. "niezbadane") z opisem i zdjeciami. Stoi w punkcie pomiarowym albo w dowolnym miejscu
-/// przy odcinku ciagu: pamieta odcinek, miejsce na nim i przesuniecie w bok, osobno na planie i przekroju.
+/// Marker (e.g. "unexplored") with a description and photos. It stands at a survey station or anywhere
+/// at a survey leg: remembers the leg, the place on it and the sideways offset, separately on the plan and side view.
 /// </summary>
 internal class Note
 {
@@ -19,33 +19,33 @@ internal class Note
 
 	internal const int Info = 3;
 
-	/// <summary>Kolejnosc rodzajow w okienkach: informacja pierwsza (domyslna).</summary>
+	/// <summary>Order of kinds in dialogs: information first (default).</summary>
 	internal static readonly int[] Order = new int[4] { Info, Unexplored, Check, None };
 
 	internal ID id;
 
-	/// <summary>Punkt z ostatniego odszukania; po przenumerowaniu ma juz nowy numer.</summary>
+	/// <summary>Station from the last search; after renumbering it already has the new name.</summary>
 	internal Station station;
 
 	internal int kind;
 
 	internal string text = "";
 
-	/// <summary>Nazwy plikow w podfolderze Pictures obok pliku .top.</summary>
+	/// <summary>File names in the Pictures subfolder next to the .top file.</summary>
 	internal List<string> photos = new List<string>();
 
 	internal ID Id => (station != null && station.num != ID.UNDEF) ? station.num : id;
 
-	/// <summary>Poczatek odcinka, na ktorym stoi znacznik (koniec to id); UNDEF - znacznik stoi w punkcie id.</summary>
+	/// <summary>Start of the leg the marker stands on (the end is id); UNDEF - the marker stands at station id.</summary>
 	internal ID fromId = ID.UNDEF;
 
-	/// <summary>Punkt poczatkowy z ostatniego odszukania.</summary>
+	/// <summary>Start station from the last search.</summary>
 	internal Station from;
 
-	/// <summary>Miejsce na odcinku: 0 - poczatek, 1 - koniec.</summary>
+	/// <summary>Place on the leg: 0 - start, 1 - end.</summary>
 	internal float t = 1f;
 
-	/// <summary>Przesuniecie od miejsca na odcinku [mm]: na planie (x, y) i na przekroju (d, h).</summary>
+	/// <summary>Offset from the place on the leg [mm]: on the plan (x, y) and on the side view (d, h).</summary>
 	internal int planDx;
 
 	internal int planDy;
@@ -56,10 +56,10 @@ internal class Note
 
 	internal ID FromId => (from != null && from.num != ID.UNDEF) ? from.num : fromId;
 
-	/// <summary>Znacznik stoi na odcinku, a nie w punkcie.</summary>
+	/// <summary>The marker stands on a leg, not at a station.</summary>
 	internal bool OnLeg => FromId != ID.UNDEF;
 
-	/// <summary>Znacznik nie stoi dokladnie w punkcie (trzeba zapisac jego miejsce).</summary>
+	/// <summary>The marker does not stand exactly at a station (its place must be saved).</summary>
 	internal bool Placed => OnLeg || planDx != 0 || planDy != 0 || sideDx != 0 || sideDy != 0;
 
 	internal bool Empty => kind == None && text.Trim() == "" && photos.Count == 0;
@@ -73,7 +73,7 @@ internal class Note
 		return note;
 	}
 
-	/// <summary>Kopia w tym samym miejscu, z rodzajem, opisem i zdjeciami z content.</summary>
+	/// <summary>Copy in the same place, with the kind, description and photos from content.</summary>
 	internal Note WithContent(Note content)
 	{
 		Note note = Copy();
@@ -83,7 +83,7 @@ internal class Note
 		return note;
 	}
 
-	/// <summary>Gdzie stoi: "1.5" albo "1.4 - 1.5" (na odcinku).</summary>
+	/// <summary>Where it stands: "1.5" or "1.4 - 1.5" (on a leg).</summary>
 	internal string Where => OnLeg ? (FromId + " - " + Id) : Id.ToString();
 
 	internal static string Name(int kind)
@@ -124,7 +124,7 @@ internal class Note
 		return Lang.T(pl, en);
 	}
 
-	/// <summary>Krotki opis, np. do wiersza informacji pod szkicem.</summary>
+	/// <summary>Short description, e.g. for the info line under the sketch.</summary>
 	internal string Describe()
 	{
 		string s = (kind != None) ? ("[" + Sign(kind) + "] ") : "";
@@ -137,10 +137,10 @@ internal class Note
 	}
 }
 
-/// <summary>Znaczniki i zdjecia punktow aktualnego pliku.</summary>
+/// <summary>Station markers and photos of the current file.</summary>
 internal class Notes
 {
-	/// <summary>Podfolder na zdjecia, obok pliku .top.</summary>
+	/// <summary>Photo subfolder next to the .top file.</summary>
 	internal const string Folder = "Pictures";
 
 	internal static readonly Pen orange = new Pen(Color.FromArgb(255, 140, 0));
@@ -171,10 +171,10 @@ internal class Notes
 		}
 	}
 
-	/// <summary>"NPL1" - miejsca znacznikow (odcinek i przesuniecie), za lista znacznikow w dopisku EXT1.</summary>
+	/// <summary>"NPL1" - marker places (leg and offset), after the marker list in the EXT1 extension.</summary>
 	private const int PlaceMark = 0x314C504E;
 
-	/// <summary>Wielkosc pinezki z ostatniego rysowania (do trafiania kliknieciem).</summary>
+	/// <summary>Pin size from the last drawing (for hitting with a click).</summary>
 	private int pinR = 9;
 
 	private int pinLen = 22;
@@ -184,7 +184,7 @@ internal class Notes
 		this.survey = survey;
 	}
 
-	/// <summary>Odcinek znacznika: a - poczatek, b - koniec (punkt id). False - znacznik stoi w punkcie albo odcinka nie ma.</summary>
+	/// <summary>Leg of the marker: a - start, b - end (station id). False - the marker stands at a station or there is no leg.</summary>
 	internal bool Leg(Note note, out Station a, out Station b)
 	{
 		a = (b = null);
@@ -215,7 +215,7 @@ internal class Notes
 		}
 		if (a == null)
 		{
-			// Pomiar odcinka zmieniono: wystarcza oba punkty.
+			// The leg shot was changed: both stations are enough.
 			a = survey.SearchById(from);
 			b = survey.SearchById(to);
 			if (a == null || b == null)
@@ -234,7 +234,7 @@ internal class Notes
 		y = side ? s.h : s.y;
 	}
 
-	/// <summary>Miejsce ostrza pinezki w terenie [mm]; side - na przekroju. False - znacznika nie ma gdzie pokazac.</summary>
+	/// <summary>Place of the pin tip in the field [mm]; side - on the side view. False - the marker cannot be shown.</summary>
 	internal bool Position(Note note, bool side, out int x, out int y)
 	{
 		x = (y = 0);
@@ -264,7 +264,7 @@ internal class Notes
 		return true;
 	}
 
-	/// <summary>Wysokosc miejsca znacznika (h jak w punktach) - do eksportu.</summary>
+	/// <summary>Height of the marker place (h as for stations) - for export.</summary>
 	internal int Height(Note note)
 	{
 		if (Leg(note, out var a, out var b))
@@ -274,7 +274,7 @@ internal class Notes
 		return Locate(note)?.h ?? 0;
 	}
 
-	/// <summary>Najblizszy odcinek ciagu aktualnego pliku i miejsce na nim (0 - punkt a, 1 - punkt b).</summary>
+	/// <summary>Nearest leg of the current file's survey and the place on it (0 - point a, 1 - point b).</summary>
 	private bool NearestLeg(bool side, int wx, int wy, out Station a, out Station b, out double t)
 	{
 		a = (b = null);
@@ -308,8 +308,8 @@ internal class Notes
 	}
 
 	/// <summary>
-	/// Kopia znacznika z ostrzem w miejscu ekranu (sx, sy), przypieta do najblizszego odcinka; null - nie ma
-	/// odcinkow. Na drugim widoku przesuniecie zostaje, gdy odcinek sie nie zmienil.
+	/// Copy of the marker with the tip at the screen place (sx, sy), pinned to the nearest leg; null - there are no
+	/// of legs. On the other view the offset stays when the leg has not changed.
 	/// </summary>
 	internal Note PlaceAt(Note note, Mapping m, bool side, int sx, int sy)
 	{
@@ -322,7 +322,7 @@ internal class Notes
 		bool same = note.OnLeg && ((note.FromId == a.num && note.Id == b.num) || (note.FromId == b.num && note.Id == a.num));
 		if (same && note.FromId == b.num)
 		{
-			// Ten sam odcinek zapisany w druga strone.
+			// The same leg saved in the opposite direction.
 			Station c = a;
 			a = b;
 			b = c;
@@ -362,7 +362,7 @@ internal class Notes
 		return n;
 	}
 
-	/// <summary>Nowy znacznik w miejscu ekranu (sx, sy), jeszcze nie dodany; null - nie ma odcinkow.</summary>
+	/// <summary>New marker at the screen place (sx, sy), not added yet; null - there are no legs.</summary>
 	internal Note NewAt(Mapping m, bool side, int sx, int sy)
 	{
 		return PlaceAt(new Note
@@ -371,7 +371,7 @@ internal class Notes
 		}, m, side, sx, sy);
 	}
 
-	/// <summary>Pinezka pod wskaznikiem (najwyzej narysowana); null - zadna.</summary>
+	/// <summary>Pin under the pointer (the topmost drawn); null - none.</summary>
 	internal Note NoteAt(Mapping m, bool side, int sx, int sy)
 	{
 		m.Prepare();
@@ -394,7 +394,7 @@ internal class Notes
 		return null;
 	}
 
-	/// <summary>Zamiana znacznika (old null - nowy, now null lub pusty - usuniecie); mozna cofnac.</summary>
+	/// <summary>Replaces a marker (old null - new, now null or empty - removal); can be undone.</summary>
 	internal void Replace(Note old, Note now)
 	{
 		List<Note> next = new List<Note>(list);
@@ -440,7 +440,7 @@ internal class Notes
 		return null;
 	}
 
-	/// <summary>Nowy stan znacznika punktu (null albo pusty = usuniecie); mozna cofnac.</summary>
+	/// <summary>New state of a station marker (null or empty = removal); can be undone.</summary>
 	internal void Set(Station s, Note note)
 	{
 		List<Note> next = new List<Note>(list);
@@ -459,14 +459,14 @@ internal class Notes
 		survey.undo.DoOp(new NotesOp(this, next));
 	}
 
-	/// <summary>Folder zdjec aktualnego pliku albo null, gdy plik nie ma jeszcze nazwy.</summary>
+	/// <summary>Photo folder of the current file, or null when the file has no name yet.</summary>
 	internal static string PhotoFolder()
 	{
 		string dir = DataSet.ActualDirectory();
 		return string.IsNullOrEmpty(dir) || !Path.HasExtension(Config.actualFile) ? null : Path.Combine(dir, Folder);
 	}
 
-	/// <summary>Wolna nazwa zdjecia: plik_punkt_numer.jpg.</summary>
+	/// <summary>Free photo name: file_station_number.jpg.</summary>
 	internal static string NewPhotoName(Station s, string extension)
 	{
 		string dir = PhotoFolder();
@@ -486,8 +486,8 @@ internal class Notes
 	}
 
 	/// <summary>
-	/// Pinezki znacznikow; side - na przekroju (tylko aktualny plik). Wybrany znacznik (chosen) jest
-	/// podswietlony razem ze swoim odcinkiem, a w czasie przeciagania stoi w miejscu ekranu (dragX, dragY).
+	/// Marker pins; side - on the side view (current file only). The selected marker (chosen) is
+	/// highlighted together with its leg, and while dragging it stays at the screen place (dragX, dragY).
 	/// </summary>
 	internal void Paint(Graphics g, Mapping m, bool side, Note chosen = null, int dragX = int.MinValue, int dragY = 0)
 	{
@@ -527,7 +527,7 @@ internal class Notes
 		}
 	}
 
-	/// <summary>Okrag wokol glowki wybranej pinezki.</summary>
+	/// <summary>Circle around the head of the selected pin.</summary>
 	private static void Ring(Graphics g, int x, int y, int r)
 	{
 		Point[] points = new Point[25];
@@ -542,7 +542,7 @@ internal class Notes
 		MainForm.selected.Width = width;
 	}
 
-	/// <summary>Kolor pinezki: fioletowy, ktorego nie ma wsrod olowkow szkicu.</summary>
+	/// <summary>Pin colour: violet, which is not among the sketch pencils.</summary>
 	internal static readonly Color PinColor = Color.FromArgb(142, 36, 170);
 
 	internal static readonly Color PinEdgeColor = Color.FromArgb(74, 13, 94);
@@ -559,8 +559,8 @@ internal class Notes
 	};
 
 	/// <summary>
-	/// Obrys pinezki wbitej ostrzem w punkt (x, y): okragla glowka o promieniu r, ktorej srodek
-	/// jest len nad ostrzem, i dwa boki styczne do glowki. Ostatni punkt powtarza pierwszy.
+	/// Outline of a pin stuck with its tip into point (x, y): a round head of radius r whose centre
+	/// is len above the tip, and two sides tangent to the head. The last point repeats the first.
 	/// </summary>
 	internal static Point[] PinOutline(int x, int y, int r, int len)
 	{
@@ -570,7 +570,7 @@ internal class Notes
 		points[0] = new Point(x, y);
 		for (int i = 0; i <= steps; i++)
 		{
-			// Kat liczony od kierunku w dol; luk idzie gora od lewego do prawego boku.
+			// Angle measured from the downward direction; the arc goes over the top from the left side to the right.
 			double t = -a - (2.0 * Math.PI - 2.0 * a) * i / steps;
 			points[i + 1] = new Point((int)Math.Round(x + r * Math.Sin(t)), (int)Math.Round(y - len + r * Math.Cos(t)));
 		}
@@ -593,7 +593,7 @@ internal class Notes
 		}
 		if (note.photos.Count > 0)
 		{
-			// Aparat fotograficzny z prawej strony glowki: fioletowy prostokat z bialym obiektywem.
+			// Camera to the right of the head: a violet rectangle with a white lens.
 			int w = Math.Max(4, h * 4 / 5);
 			int px = x + r + Math.Max(2, r / 3);
 			int py = y - len - w / 3;
@@ -623,7 +623,7 @@ internal class Notes
 		}
 		if (list.Exists((Note n) => n.Placed))
 		{
-			// Starsze wersje tu konczyly czytanie: miejsca sa osobnym blokiem na koncu.
+			// Older versions stopped reading here: the places are a separate block at the end.
 			w.Write(PlaceMark);
 			foreach (Note note in list)
 			{
@@ -637,7 +637,7 @@ internal class Notes
 		}
 	}
 
-	/// <summary>Czyta znaczniki; end - koniec dopisku (za nim moga byc miejsca znacznikow).</summary>
+	/// <summary>Reads the markers; end - end of the extension (marker places may follow).</summary>
 	internal void Read(BinaryReader r, long end)
 	{
 		list.Clear();

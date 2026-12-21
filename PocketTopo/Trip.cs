@@ -137,7 +137,7 @@ internal class Trip
 		return null;
 	}
 
-	/// <summary>Czy we wczytanych danych jest jakas deklinacja rozna od zera.</summary>
+	/// <summary>Whether the loaded data contain any non-zero declination.</summary>
 	internal static bool AnyDeclination()
 	{
 		foreach (Trip trip in list)
@@ -159,7 +159,7 @@ internal class Trip
 		return 0;
 	}
 
-	/// <summary>Nowa tura (poza lista) z danymi "Aktualnej tury".</summary>
+	/// <summary>New trip (outside the list) with the "Current trip" data.</summary>
 	internal static Trip FromConfig()
 	{
 		Trip trip = new Trip();
@@ -181,7 +181,7 @@ internal class Trip
 	internal static short NewIdx()
 	{
 		Trip trip = FromConfig();
-		// Szukamy wsrod wszystkich tur pliku, bo po podziale biezaca nie musi byc ostatnia.
+		// We search all trips of the file, because after a split the current one need not be the last.
 		for (int num = list.Count - 1; num >= boundary; num--)
 		{
 			if (trip.Equals((Trip)list[num]))
@@ -292,7 +292,7 @@ internal class Trip
 		w.WriteLine();
 	}
 
-	/// <summary>Numery tur aktualnego pliku (bez tur z innych plikow folderu).</summary>
+	/// <summary>Trip numbers of the current file (without trips from other files in the folder).</summary>
 	internal static int First => boundary;
 
 	internal static int Count => list.Count;
@@ -302,7 +302,7 @@ internal class Trip
 		return list.Add(t);
 	}
 
-	/// <summary>Usuwa ture, o ile jest ostatnia (numery pozostalych tur nie moga sie zmienic).</summary>
+	/// <summary>Removes the trip if it is the last one (the numbers of the other trips must not change).</summary>
 	internal static void RemoveLast(Trip t)
 	{
 		int num = list.Count - 1;
@@ -312,7 +312,7 @@ internal class Trip
 		}
 	}
 
-	/// <summary>Tekst do kolumny deklinacji: wartosc, "auto" albo pusty, gdy pomiar nie ma tury.</summary>
+	/// <summary>Text for the declination column: value, "auto", or empty when the shot has no trip.</summary>
 	internal static string DeclText(int idx)
 	{
 		Trip trip = ByIndex(idx);
@@ -323,7 +323,7 @@ internal class Trip
 		return trip.automatic ? "auto" : GetAng(trip.declCorr);
 	}
 
-	/// <summary>Tekst do kolumny daty (RRRR.MM.DD) albo pusty, gdy pomiar nie ma tury.</summary>
+	/// <summary>Text for the date column (YYYY.MM.DD), or empty when the shot has no trip.</summary>
 	internal static string DateText(int idx)
 	{
 		Trip trip = ByIndex(idx);
@@ -331,8 +331,8 @@ internal class Trip
 	}
 
 	/// <summary>
-	/// Zamienia tekst RRRR.MM.DD (tez z "-" lub "/") na date.
-	/// Gdy tekst nie jest poprawna data, zwraca false.
+	/// Converts text YYYY.MM.DD (also with "-" or "/") to a date.
+	/// When the text is not a valid date, returns false.
 	/// </summary>
 	internal static bool ParseDate(string s, out DateTime val)
 	{
@@ -354,8 +354,8 @@ internal class Trip
 	}
 
 	/// <summary>
-	/// Przed zapisaniem pomiaru z przyrzadu: gdy zaczal sie nowy dzien, biezaca tura
-	/// dostaje dzisiejsza date. Deklinacja i komentarz zostaja, a NewIdx zaklada nowa ture.
+	/// Before saving a shot from the instrument: when a new day has started, the current trip
+	/// gets today's date. Declination and comment stay, and NewIdx creates a new trip.
 	/// </summary>
 	internal static void CheckDay(DateTime today)
 	{
@@ -365,7 +365,7 @@ internal class Trip
 		}
 	}
 
-	/// <summary>Czy tura ma te same dane, co ustawienia "Aktualnej tury" dla nowych pomiarow.</summary>
+	/// <summary>Whether the trip has the same data as the "Current trip" settings for new shots.</summary>
 	internal bool IsCurrent()
 	{
 		Angle angle = Config.declCorr;
@@ -394,8 +394,8 @@ internal class Trip
 	}
 
 	/// <summary>
-	/// Zamienia tekst na kat. Przyjmuje przecinek i kropke dziesietna.
-	/// Gdy tekst nie jest liczba, zwraca false i nie zmienia wartosci.
+	/// Converts text to an angle. Accepts a decimal comma and point.
+	/// When the text is not a number, returns false and leaves the value unchanged.
 	/// </summary>
 	internal static bool SetAng(ref Angle val, string s)
 	{

@@ -4,10 +4,10 @@ using System.Drawing;
 
 namespace PocketTopo;
 
-/// <summary>Obliczenia do poprawiania kresek: wyginanie fragmentu i laczenie.</summary>
+/// <summary>Calculations for line editing: bending a part and joining.</summary>
 internal static class Strokes
 {
-	/// <summary>Polozenie wzdluz kreski [mm od poczatku] miejsca najblizszego punktowi (x, y).</summary>
+	/// <summary>Position along the line [mm from the start] of the place nearest to point (x, y).</summary>
 	internal static double ArcAt(Point[] points, int x, int y)
 	{
 		double best = double.MaxValue;
@@ -34,7 +34,7 @@ internal static class Strokes
 		return result;
 	}
 
-	/// <summary>Dodaje punkty na odcinkach w poblizu miejsca s0, zeby prosta kreske dalo sie wygiac.</summary>
+	/// <summary>Adds points on segments near s0, so that a straight line can be bent.</summary>
 	internal static Point[] Densify(Point[] points, double s0, double radius, double step)
 	{
 		if (step < 1.0 || points.Length < 2)
@@ -62,7 +62,7 @@ internal static class Strokes
 		return list.ToArray();
 	}
 
-	/// <summary>Przesuwa miejsce s0 o (dx, dy); dalsze punkty coraz mniej, poza promieniem wcale.</summary>
+	/// <summary>Moves place s0 by (dx, dy); farther points less and less, beyond the radius not at all.</summary>
 	internal static Point[] Bend(Point[] points, double s0, double radius, int dx, int dy)
 	{
 		Point[] result = new Point[points.Length];
@@ -85,7 +85,7 @@ internal static class Strokes
 		return (double)(a.X - b.X) * (a.X - b.X) + (double)(a.Y - b.Y) * (a.Y - b.Y);
 	}
 
-	/// <summary>Jedna kreska z dwoch, polaczonych najblizszymi koncami.</summary>
+	/// <summary>One line made of two, joined at their nearest ends.</summary>
 	internal static Point[] Join(Point[] a, Point[] b)
 	{
 		Point a0 = a[0];
@@ -112,7 +112,7 @@ internal static class Strokes
 		return first.ToArray();
 	}
 
-	/// <summary>Czy odcinki a1-a2 i b1-b2 sie przecinaja; x - punkt przeciecia.</summary>
+	/// <summary>Whether segments a1-a2 and b1-b2 intersect; x - the intersection point.</summary>
 	private static bool Cross(Point a1, Point a2, Point b1, Point b2, out Point x)
 	{
 		x = a1;
@@ -150,8 +150,8 @@ internal static class Strokes
 	}
 
 	/// <summary>
-	/// Uproszczenie kreski: usuwa male petle (kreska przecina sama siebie, a petla ma mniej niz
-	/// 1/3 dlugosci calej kreski), potem drobne zawijasy - punkty blizsze niz tolerance od uproszczonej linii.
+	/// Line simplification: removes small loops (the line crosses itself, and the loop is shorter than
+	/// 1/3 of the whole line length), then small wiggles - points closer than tolerance to the simplified line.
 	/// </summary>
 	internal static Point[] Simplify(Point[] points, double tolerance)
 	{

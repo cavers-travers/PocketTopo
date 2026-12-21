@@ -3,12 +3,12 @@ using System.Collections;
 
 namespace PocketTopo;
 
-/// <summary>Pomiar odebrany z Cavway X1, przeliczony na jednostki PocketTopo.</summary>
+/// <summary>Shot received from the Cavway X1, converted to PocketTopo units.</summary>
 internal class CavwayShot
 {
 	internal byte[] packet;
 
-	/// <summary>Odleglosc w mm.</summary>
+	/// <summary>Distance in mm.</summary>
 	internal int dist;
 
 	internal short azimuth;
@@ -17,19 +17,19 @@ internal class CavwayShot
 
 	internal byte roll;
 
-	/// <summary>Data i godzina pomiaru wedlug zegara przyrzadu.</summary>
+	/// <summary>Date and time of the shot by the instrument clock.</summary>
 	internal DateTime time;
 
-	/// <summary>Pomiar kalibracyjny - potwierdzamy odbior, ale nie trafia do tabeli.</summary>
+	/// <summary>Calibration shot - we acknowledge it, but it does not go to the table.</summary>
 	internal bool calibration;
 
-	/// <summary>Przyrzad zglosil przekroczenie dokladnosci ("ACC ERR").</summary>
+	/// <summary>The instrument reported exceeded accuracy ("ACC ERR").</summary>
 	internal bool error;
 
-	/// <summary>Znacznik nadany w przyrzadzie: 0 brak, 1 Generic, 2 Backsight, 3 Ridge, 4 Feature.</summary>
+	/// <summary>Mark set in the instrument: 0 none, 1 Generic, 2 Backsight, 3 Ridge, 4 Feature.</summary>
 	internal int mark;
 
-	/// <summary>Data pomiaru; gdy zegar przyrzadu nie jest ustawiony - podana data dzisiejsza.</summary>
+	/// <summary>Shot date; when the instrument clock is not set - today's date.</summary>
 	internal DateTime Day(DateTime today)
 	{
 		return (time.Year >= 2024 && time.Date <= today.Date.AddDays(1.0)) ? time.Date : today.Date;
@@ -54,10 +54,10 @@ internal class CavwayShot
 }
 
 /// <summary>
-/// Obsluga Cavway X1 wedlug dokumentu producenta "Cavway X1 Communication Protocol" 1.0.
-/// Przyrzad wysyla gotowe wartosci po korekcie kalibracyjnej. Kazdy pakiet ma 64 bajty
-/// i musi byc potwierdzony, inaczej przyrzad wysyla go ponownie.
-/// Sama lacznosc radiowa jest w klasie CavwayRadio.
+/// Cavway X1 support according to the manufacturer's document "Cavway X1 Communication Protocol" 1.0.
+/// The instrument sends final values after the calibration correction. Each packet has 64 bytes
+/// and must be acknowledged, otherwise the instrument sends it again.
+/// The radio communication itself is in the CavwayRadio class.
 /// </summary>
 internal static class Cavway
 {
@@ -77,7 +77,7 @@ internal static class Cavway
 
 	internal delegate void Sender(byte[] data);
 
-	/// <summary>Nazwa w menu "Port" i w ustawieniach.</summary>
+	/// <summary>Name in the "Port" menu and in the settings.</summary>
 	internal const string PortName = "Cavway X1 (BLE)";
 
 	internal const int PacketSize = 64;
@@ -86,10 +86,10 @@ internal static class Cavway
 
 	internal static volatile State state;
 
-	/// <summary>Nazwa polaczonego przyrzadu, np. CavwayX1-1234.</summary>
+	/// <summary>Name of the connected instrument, e.g. CavwayX1-1234.</summary>
 	internal static volatile string deviceName = "";
 
-	/// <summary>Wysylanie do przyrzadu; null, gdy nie ma polaczenia.</summary>
+	/// <summary>Sending to the instrument; null when not connected.</summary>
 	internal static volatile Sender sender;
 
 	private static Queue queue = new Queue();
@@ -100,10 +100,10 @@ internal static class Cavway
 
 	private static int seconds;
 
-	/// <summary>Przyszedl nowy pomiar (wywolywane z watku lacznosci).</summary>
+	/// <summary>A new shot arrived (called from the communication thread).</summary>
 	internal static event EventHandler DataReady;
 
-	/// <summary>Przyrzady Bluetooth LE. Poza Cavway obsluga eksperymentalna (wedlug kodu TopoDroid, GPL).</summary>
+	/// <summary>Bluetooth LE instruments. Apart from Cavway the support is experimental (based on TopoDroid code, GPL).</summary>
 	internal enum Model
 	{
 		Cavway,
@@ -112,7 +112,7 @@ internal static class Cavway
 		Sap
 	}
 
-	/// <summary>Nazwy w menu "Port", w kolejnosci Model.</summary>
+	/// <summary>Names in the "Port" menu, in Model order.</summary>
 	internal static readonly string[] PortNames = new string[4]
 	{
 		PortName,
@@ -121,7 +121,7 @@ internal static class Cavway
 		"SAP5/SAP6 (BLE, experimental)"
 	};
 
-	/// <summary>Usluga "Nordic UART": Cavway, DistoX-BLE i SAP5.</summary>
+	/// <summary>"Nordic UART" service: Cavway, DistoX-BLE and SAP5.</summary>
 	internal const string UartService = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
 
 	internal const string UartWrite = "6e400002-b5a3-f393-e0a9-e50e24dcca9e";
@@ -132,7 +132,7 @@ internal static class Cavway
 
 	internal const string BricService = "000058d0-0000-1000-8000-00805f9b34fb";
 
-	/// <summary>BRIC: glowny pomiar (czas, odleglosc, azymut, nachylenie).</summary>
+	/// <summary>BRIC: main measurement (time, distance, azimuth, inclination).</summary>
 	internal const string BricPrimary = "000058d1-0000-1000-8000-00805f9b34fb";
 
 	internal const string BricControlService = "000058e0-0000-1000-8000-00805f9b34fb";
@@ -150,7 +150,7 @@ internal static class Cavway
 
 	internal static bool Selected => Array.IndexOf(PortNames, Config.portName) >= 0;
 
-	/// <summary>Czy rozglaszana nazwa nalezy do wybranego przyrzadu.</summary>
+	/// <summary>Whether the advertised name belongs to the selected instrument.</summary>
 	internal static bool Matches(string name)
 	{
 		if (string.IsNullOrEmpty(name))
@@ -174,7 +174,7 @@ internal static class Cavway
 		return false;
 	}
 
-	/// <summary>Uslugi przyrzadu: uslugi danych i charakterystyka do wysylania (moze jej nie byc).</summary>
+	/// <summary>Instrument services: data services and the characteristic for sending (may be missing).</summary>
 	internal static string[] Services()
 	{
 		return model switch
@@ -191,7 +191,7 @@ internal static class Cavway
 		return id == UartWrite || id == Sap6Write || id == BricControl;
 	}
 
-	/// <summary>Pakiet DistoX (8 bajtow) od miejsca o: tylko pomiar (typ 1).</summary>
+	/// <summary>DistoX packet (8 bytes) at offset o: shot only (type 1).</summary>
 	private static CavwayShot DistoXPacket(byte[] p, int o)
 	{
 		CavwayShot shot = new CavwayShot();
@@ -208,7 +208,7 @@ internal static class Cavway
 		return shot;
 	}
 
-	/// <summary>Pomiar w metrach i stopniach (BRIC, SAP6).</summary>
+	/// <summary>Shot in metres and degrees (BRIC, SAP6).</summary>
 	internal static CavwayShot FromDegrees(double meters, double azimuth, double clino, double roll)
 	{
 		if (double.IsNaN(meters) || double.IsNaN(azimuth) || double.IsNaN(clino) || meters < 0.0 || meters > 2000.0)
@@ -229,7 +229,7 @@ internal static class Cavway
 		return BitConverter.ToSingle(BitConverter.IsLittleEndian ? p : new byte[4] { p[o + 3], p[o + 2], p[o + 1], p[o] }, BitConverter.IsLittleEndian ? o : 0);
 	}
 
-	/// <summary>Rozpoznanie pakietu wybranego przyrzadu; source = charakterystyka, z ktorej przyszedl.</summary>
+	/// <summary>Decodes a packet of the selected instrument; source = the characteristic it came from.</summary>
 	internal static CavwayShot ParseAny(byte[] p, string source)
 	{
 		if (p == null)
@@ -242,7 +242,7 @@ internal static class Cavway
 		case Model.Cavway:
 			return Parse(p);
 		case Model.DistoXBle:
-			// 17 bajtow: rodzaj, pakiet danych DistoX, pakiet wektora DistoX.
+			// 17 bytes: kind, DistoX data packet, DistoX vector packet.
 			if (p.Length == 17)
 			{
 				shot = DistoXPacket(p, 1);
@@ -255,7 +255,7 @@ internal static class Cavway
 			}
 			else if (p.Length == 17)
 			{
-				// SAP6: numer pakietu, potem azymut, nachylenie, przechyl [stopnie], odleglosc [m].
+				// SAP6: packet number, then azimuth, inclination, roll [degrees], distance [m].
 				shot = FromDegrees(Float(p, 13), Float(p, 1), Float(p, 5), Float(p, 9));
 			}
 			break;
@@ -294,22 +294,22 @@ internal static class Cavway
 		CavwayShot shot = new CavwayShot();
 		shot.packet = p;
 		shot.dist = (p[2] << 16) | (p[4] << 8) | p[3];
-		// Pelny obrot = 2^16, tak samo jak w PocketTopo.
+		// Full turn = 2^16, the same as in PocketTopo.
 		shot.azimuth = (short)(p[5] | (p[6] << 8));
 		shot.incl = (short)Math.Max(-16384, Math.Min(16384, (int)(short)(p[7] | (p[8] << 8))));
 		shot.roll = p[10];
 		uint num = (uint)(p[17] | (p[18] << 8) | (p[19] << 16) | (p[20] << 24));
-		// Zegar przyrzadu chodzi wedlug czasu lokalnego, wiec nie przeliczamy strefy.
+		// The instrument clock runs on local time, so we do not convert the time zone.
 		shot.time = new DateTime(1970, 1, 1).AddSeconds(num);
 		shot.calibration = p[0] == 2 || (p[1] & 1) == 0;
 		shot.error = p[45] != 255;
-		// Bity 1-3: 7 = brak znacznika, 3 Generic, 2 Backsight, 1 Ridge, 0 Feature.
+		// Bits 1-3: 7 = no mark, 3 Generic, 2 Backsight, 1 Ridge, 0 Feature.
 		int num2 = (p[1] >> 1) & 7;
 		shot.mark = (num2 <= 3) ? (4 - num2) : 0;
 		return shot;
 	}
 
-	/// <summary>Ramka wysylana przez BLE: "data:", dlugosc, tresc, CR LF.</summary>
+	/// <summary>Frame sent over BLE: "data:", length, content, CR LF.</summary>
 	internal static byte[] Frame(params byte[] payload)
 	{
 		byte[] array = new byte[payload.Length + 8];
@@ -374,7 +374,7 @@ internal static class Cavway
 		return true;
 	}
 
-	/// <summary>Dane z przyrzadu. Wywolywane z watku lacznosci.</summary>
+	/// <summary>Data from the instrument. Called from the communication thread.</summary>
 	internal static void Receive(byte[] data)
 	{
 		Receive(data, null);
@@ -392,7 +392,7 @@ internal static class Cavway
 		{
 			if (Same(data, last))
 			{
-				// Powtorka, bo potwierdzenie nie dotarlo.
+				// Repeat, because the acknowledgement did not arrive.
 				ack = lastStored;
 				shot = null;
 			}
@@ -417,7 +417,7 @@ internal static class Cavway
 		}
 	}
 
-	/// <summary>Kolejny pomiar do zapisania albo null.</summary>
+	/// <summary>Next shot to save, or null.</summary>
 	internal static CavwayShot Next()
 	{
 		lock (queue)
@@ -426,7 +426,7 @@ internal static class Cavway
 		}
 	}
 
-	/// <summary>Pomiar jest juz w tabeli - dopiero teraz przyrzad moze go uznac za przeslany.</summary>
+	/// <summary>The shot is already in the table - only now may the instrument consider it delivered.</summary>
 	internal static void Stored(CavwayShot shot)
 	{
 		lock (queue)
@@ -450,7 +450,7 @@ internal static class Cavway
 		{
 		case Model.Bric:
 		{
-			// BRIC przyjmuje polecenia tekstowe.
+			// BRIC accepts text commands.
 			string text = command switch
 			{
 				54 => "laser",
@@ -487,7 +487,7 @@ internal static class Cavway
 		state = State.Unsupported;
 #else
 #if !MOBILE
-		// Windows 7 (6.1) nie ma obslugi BLE.
+		// Windows 7 (6.1) has no BLE support.
 		if (Environment.OSVersion.Version < new Version(6, 2))
 		{
 			state = State.Unsupported;
@@ -529,13 +529,13 @@ internal static class Cavway
 			catch
 			{
 			}
-			// Przyrzad mogl zostac znaleziony tuz przed zatrzymaniem.
+			// The instrument may have been found just before stopping.
 			state = State.Off;
 		}
 #endif
 	}
 
-	/// <summary>Wywolywane co sekunde z zegara programu.</summary>
+	/// <summary>Called every second by the program timer.</summary>
 	internal static void Tick(bool autoConnect)
 	{
 		seconds++;

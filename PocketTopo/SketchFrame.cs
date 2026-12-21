@@ -5,15 +5,15 @@ using System.Drawing;
 namespace PocketTopo;
 
 /// <summary>
-/// Polozenie wszystkich odcinkow ciagu w jednej chwili, liczone od poczatku szkicu (punkt odniesienia).
-/// Kazda kreska pamieta uklad, w ktorym ja narysowano, a po zmianie pomiarow jest przeliczana na nowy.
-/// Obiektu nie zmienia sie po utworzeniu.
+/// Position of all survey legs at one moment, relative to the sketch origin (reference point).
+/// Each line remembers the frame it was drawn in, and after data changes it is recalculated to the new one.
+/// The object is not changed after it is created.
 /// </summary>
 internal class SketchFrame
 {
 	internal struct Leg
 	{
-		/// <summary>Pomiar z tabeli; null, gdy odcinek z pliku nie pasuje do zadnego wiersza.</summary>
+		/// <summary>Shot from the table; null when the leg from the file matches no row.</summary>
 		internal Station station;
 
 		internal ID from;
@@ -28,10 +28,10 @@ internal class SketchFrame
 
 		internal int y2;
 
-		/// <summary>Deklinacja [rad]; na przekroju zawsze 0.</summary>
+		/// <summary>Declination [rad]; always 0 on the side view.</summary>
 		internal double decl;
 
-		/// <summary>Czy mozna do niego przypinac (widoczny i o niezerowej dlugosci).</summary>
+		/// <summary>Whether lines can be pinned to it (visible and of non-zero length).</summary>
 		internal bool usable;
 
 		internal bool SamePlace(Leg b)
@@ -45,7 +45,7 @@ internal class SketchFrame
 		}
 	}
 
-	/// <summary>Odleglosc punktu (x, y) od linii miedzy dwoma punktami.</summary>
+	/// <summary>Distance of point (x, y) from the segment between two points.</summary>
 	internal static double Distance(double x, double y, int x1, int y1, int x2, int y2)
 	{
 		double dx = (double)x2 - x1;
@@ -118,7 +118,7 @@ internal class SketchFrame
 		return byStation.TryGetValue(s, out var num) ? num : (-1);
 	}
 
-	/// <summary>Ten sam odcinek z innego ukladu: najpierw ten sam wiersz tabeli, potem te same numery punktow.</summary>
+	/// <summary>The same leg from another frame: first the same table row, then the same station names.</summary>
 	internal int Find(Leg leg)
 	{
 		int num = Find(leg.station);
@@ -141,7 +141,7 @@ internal class SketchFrame
 		return byIds.TryGetValue(Key(leg), out num) ? num : (-1);
 	}
 
-	/// <summary>Najblizszy odcinek albo -1, gdy nie ma ciagu.</summary>
+	/// <summary>Nearest leg, or -1 when there is no survey.</summary>
 	internal int Nearest(double x, double y, out double dist)
 	{
 		int result = -1;
@@ -162,9 +162,9 @@ internal class SketchFrame
 	}
 
 	/// <summary>
-	/// Odcinek do rysowania w miejscu (x, y): odleglosc z waga czasu pomiaru. Najnowszy odcinek
-	/// (ostatni w tabeli) nie ma kary, najstarszy dostaje kare rowna tolerance, wiec przy kilku
-	/// podobnie bliskich ciagach wygrywa ostatnio zmierzony, a wyraznie blizszy stary dalej wygrywa.
+	/// Leg for drawing at (x, y): distance weighted by survey order. The newest leg
+	/// (last in the table) gets no penalty, the oldest gets a penalty equal to tolerance, so among several
+	/// similarly close legs the most recently measured one wins, while a clearly closer old one still wins.
 	/// </summary>
 	internal int Preferred(double x, double y, double tolerance)
 	{
@@ -196,13 +196,13 @@ internal class SketchFrame
 		return result;
 	}
 
-	/// <summary>Wiersz pomiaru w tabeli (kolejnosc pomiarow); odcinek bez wiersza jest najstarszy.</summary>
+	/// <summary>Table row of the shot (survey order); a leg without a row is the oldest.</summary>
 	private int Row(int leg)
 	{
 		return (legs[leg].station != null) ? legs[leg].station.idx : (-1);
 	}
 
-	/// <summary>Odcinek najblizszy calej kresce (kilka punktow, zeby nie decydowal sam jej poczatek).</summary>
+	/// <summary>Leg nearest to the whole line (several points, so that its start alone does not decide).</summary>
 	internal int Nearest(Point[] points)
 	{
 		const int samples = 8;
@@ -230,7 +230,7 @@ internal class SketchFrame
 		return result;
 	}
 
-	/// <summary>Odcinek i jego sasiedzi do dwoch polaczen dalej.</summary>
+	/// <summary>The leg and its neighbours up to two connections away.</summary>
 	internal int[] Near(int leg)
 	{
 		if (near == null)
@@ -333,10 +333,10 @@ internal class SketchFrame
 	}
 }
 
-/// <summary>Przejscie ze starego ukladu odcinkow na nowy.</summary>
+/// <summary>Transition from the old leg frame to the new one.</summary>
 internal class FrameMap
 {
-	/// <summary>Krotszy odcinek [mm] nie wyznacza kierunku (np. studnia widziana z gory).</summary>
+	/// <summary>A shorter leg [mm] does not define a direction (e.g. a shaft seen from above).</summary>
 	private const double MinLength = 200.0;
 
 	private struct Move
@@ -422,7 +422,7 @@ internal class FrameMap
 		double dy1 = (double)b.y2 - b.y1;
 		m.len0 = Math.Sqrt(dx0 * dx0 + dy0 * dy0);
 		m.len1 = Math.Sqrt(dx1 * dx1 + dy1 * dy1);
-		// Na przekroju zmiana strony oznacza odbicie odcinka, czyli lustrzany rysunek.
+		// On the side view a change of side means flipping the leg, i.e. a mirrored drawing.
 		m.side = (side && dx0 * dx1 < 0.0) ? (-1.0) : 1.0;
 		m.stretch = m.len0 >= MinLength && m.len1 >= MinLength;
 		if (m.stretch)
@@ -448,16 +448,16 @@ internal class FrameMap
 		return m;
 	}
 
-	/// <summary>Wszystkie stare odcinki sa na swoich miejscach (nowe mogly dojsc).</summary>
+	/// <summary>All old legs are in their places (new ones may have been added).</summary>
 	internal bool Same => !any && Array.IndexOf(target, -1) < 0;
 
-	/// <summary>Numer odcinka w nowym ukladzie albo -1, gdy go tam nie ma.</summary>
+	/// <summary>Leg number in the new frame, or -1 when it is not there.</summary>
 	internal int Target(int leg)
 	{
 		return (leg >= 0) ? target[leg] : (-1);
 	}
 
-	/// <summary>Punkt poruszony razem z jednym odcinkiem.</summary>
+	/// <summary>A point moved together with one leg.</summary>
 	private void Transform(int leg, double px, double py, out double x, out double y)
 	{
 		Move m = moves[leg];
@@ -473,7 +473,7 @@ internal class FrameMap
 		{
 			double t = px * m.ux0 + py * m.uy0;
 			double n = (py * m.ux0 - px * m.uy0) * m.side;
-			// Rozciaga sie tylko to, co lezy wzdluz odcinka; dalej rysunek zachowuje wymiary.
+			// Only what lies along the leg is stretched; farther away the drawing keeps its size.
 			if (t > m.len0)
 			{
 				t += m.len1 - m.len0;
@@ -500,7 +500,7 @@ internal class FrameMap
 		return Math.Sqrt(dx * dx + dy * dy);
 	}
 
-	/// <summary>Idzie po punktach kreski i zbiera odcinki, przy ktorych ona lezy, razem z ich sasiadami.</summary>
+	/// <summary>Walks along the line points and collects the legs it lies near, together with their neighbours.</summary>
 	private void Walk(Point[] points, int first, int step, int leg, List<int> set)
 	{
 		for (int i = first; i >= 0 && i < points.Length; i += step)
@@ -524,9 +524,9 @@ internal class FrameMap
 	}
 
 	/// <summary>
-	/// Nowe polozenie kreski. Kazdy jej punkt porusza sie z odcinkiem, przy ktorym lezy, a przy punktach
-	/// pomiarowych plynnie przechodzi na sasiedni, wiec sciany sie nie rwa. Licza sie tylko odcinki polaczone
-	/// z przypietym, wiec nie przeszkadza korytarz biegnacy pod spodem. Bez zmian zwraca te sama tablice.
+	/// New position of the line. Each of its points moves with the leg it lies near, and at survey
+	/// smoothly passes to the neighbouring one, so the walls do not tear. Only legs connected
+	/// with the pinned one, so a passage running underneath does not interfere. Without changes returns the same array.
 	/// </summary>
 	internal Point[] Apply(Point[] points, int leg, bool manual)
 	{
@@ -534,7 +534,7 @@ internal class FrameMap
 		{
 			return points;
 		}
-		// Od miejsca najblizszego przypietemu odcinkowi idziemy w obie strony kreski.
+		// From the place nearest to the pinned leg we go in both directions along the line.
 		int first = 0;
 		double dist = double.MaxValue;
 		for (int i = 0; i < points.Length; i++)
@@ -554,8 +554,8 @@ internal class FrameMap
 		{
 			return points;
 		}
-		// Odcinek wskazany recznie rzadzi kreska takze wtedy, gdy inny lezy blizej; dopiero daleko
-		// od niego (ponad pol jego dlugosci dalej niz poczatek) przejmuja ja sasiedzi.
+		// A leg chosen by hand controls the line even when another one lies closer; only far
+		// from it (more than half its length beyond its start) the neighbours take over.
 		double reach = dist + Length(from.legs[leg]) / 2.0;
 		Point[] result = new Point[points.Length];
 		for (int i = 0; i < points.Length; i++)
@@ -583,21 +583,21 @@ internal class FrameMap
 	}
 }
 
-/// <summary>Przypiecie elementu szkicu: jego ksztalt i uklad odcinkow z chwili przypiecia.</summary>
+/// <summary>Pin of a sketch element: its shape and the leg frame at the time of pinning.</summary>
 internal class SketchPin
 {
-	/// <summary>Punkty w ukladzie "frame". Tej tablicy nie wolno zmieniac.</summary>
+	/// <summary>Points in the "frame" coordinates. This array must not be changed.</summary>
 	internal readonly Point[] points;
 
 	internal readonly SketchFrame frame;
 
-	/// <summary>Numer odcinka w "frame"; -1, gdy nie bylo jeszcze ciagu.</summary>
+	/// <summary>Leg number in "frame"; -1 when there was no survey yet.</summary>
 	internal readonly int leg;
 
-	/// <summary>Odcinek wskazal uzytkownik.</summary>
+	/// <summary>The leg was chosen by the user.</summary>
 	internal readonly bool manual;
 
-	/// <summary>Przekroj poprzeczny: polozenie jego punktu pomiarowego.</summary>
+	/// <summary>Cross section: position of its survey station.</summary>
 	internal readonly Point anchor;
 
 	internal SketchPin(Point[] points, SketchFrame frame, int leg, bool manual)

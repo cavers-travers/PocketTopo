@@ -86,7 +86,7 @@ internal class GraphicsForm : Form
 
 	private Label labelDecl;
 
-	/// <summary>Napis "Uwzglednij deklinacje" w jezyku programu.</summary>
+	/// <summary>The text "Include declination" in the program language.</summary>
 	internal string DeclinationText => labelDecl.Text;
 
 	internal GraphicsForm(MainForm main)

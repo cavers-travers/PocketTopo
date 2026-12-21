@@ -62,7 +62,7 @@ internal class XSection : Element
 		return survey.SearchById((station != null) ? station.num : num);
 	}
 
-	/// <summary>Przekroj poprzeczny nalezy do punktu pomiarowego i przesuwa sie razem z nim.</summary>
+	/// <summary>A cross section belongs to a survey station and moves with it.</summary>
 	internal override void Sync(Drawing list)
 	{
 		Station s = FindStation();
@@ -88,7 +88,7 @@ internal class XSection : Element
 
 	internal override void WritePin(FileWriter w, List<SketchFrame> frames)
 	{
-		// Polozenie punktu pomiarowego odpowiadajace obecnemu polozeniu przekroju.
+		// Position of the survey station matching the current position of the cross section.
 		w.w.Write((byte)((pin != null) ? 1 : 0));
 		w.w.Write((pin != null) ? (pin.anchor.X + center.X - pin.points[0].X) : 0);
 		w.w.Write((pin != null) ? (pin.anchor.Y + center.Y - pin.points[0].Y) : 0);

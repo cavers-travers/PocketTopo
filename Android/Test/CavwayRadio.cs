@@ -1,7 +1,7 @@
 #if !NETFRAMEWORK
 namespace PocketTopo;
 
-/// <summary>W tescie na PC nie ma radia Androida.</summary>
+/// <summary>The PC test has no Android radio.</summary>
 internal static class CavwayRadio
 {
 	internal static void Start()

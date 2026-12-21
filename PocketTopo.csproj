@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    PocketTopo - wersja na PC (Windows 7 SP1 .. Windows 11), .NET Framework 4.8.
-    Kod przeznaczony tylko dla Pocket PC (.NET Compact Framework) jest otoczony
-    blokami "#if POCKETPC" i w tej kompilacji jest pomijany.
+    PocketTopo - PC version (Windows 7 SP1 .. Windows 11), .NET Framework 4.8.
+    Code meant only for the Pocket PC (.NET Compact Framework) is enclosed in
+    "#if POCKETPC" blocks and is skipped in this build.
   -->
   <PropertyGroup>
     <AssemblyName>PocketTopo</AssemblyName>
@@ -17,20 +17,20 @@
     <ApplicationIcon>app.ico</ApplicationIcon>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
-    <!-- Formularze maja w zasobach obiekty (rozmiary, polozenia, obrazki). -->
+    <!-- The forms keep objects in their resources (sizes, positions, images). -->
     <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
   </PropertyGroup>
   <ItemGroup>
-    <!-- Wersja na Androida ma wlasny projekt w folderze Android i korzysta z plikow z PocketTopo. -->
+    <!-- The Android version has its own project in the Android folder and uses the files from PocketTopo. -->
     <Compile Remove="Android\**" />
     <EmbeddedResource Remove="Android\**" />
     <None Remove="Android\**" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="System.Resources.Extensions" Version="8.0.0" />
-    <!-- Slowniki jezykow (PocketTopo/Lang.cs). -->
-    <EmbeddedResource Include="PocketTopo\Jezyki\jezyk-*.txt" LogicalName="Jezyk.$([System.String]::Copy('%(Filename)').Substring(6)).txt" WithCulture="false" />
-    <!-- Bluetooth Low Energy dla Cavway X1 (tylko Windows 10/11, na Windows 7 nieuzywane). -->
+    <!-- Language dictionaries (PocketTopo/Lang.cs). -->
+    <EmbeddedResource Include="PocketTopo\Languages\lang-*.txt" LogicalName="Lang.$([System.String]::Copy('%(Filename)').Substring(5)).txt" WithCulture="false" />
+    <!-- Bluetooth Low Energy for the Cavway X1 (Windows 10/11 only, unused on Windows 7). -->
     <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.19041.1" />
   </ItemGroup>
 </Project>

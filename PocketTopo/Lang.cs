@@ -7,13 +7,13 @@ using System.Text;
 namespace PocketTopo;
 
 /// <summary>
-/// Teksty nowych funkcji w wielu jezykach. W kodzie sa po polsku i po angielsku, a pozostale
-/// jezyki sa w slownikach Jezyki/jezyk-xx.txt (tekst angielski TAB tlumaczenie). Gdy tlumaczenia
-/// brak, zostaje tekst angielski.
+/// Texts of the new functions in many languages. In the code they are in Polish and English, and the other
+/// languages are in the dictionaries Languages/lang-xx.txt (English text TAB translation). When a translation
+/// is missing, the English text stays.
 /// </summary>
 internal static class Lang
 {
-	/// <summary>Jezyki do wyboru w opcjach (kod ISO 639-1 i nazwa we wlasnym jezyku).</summary>
+	/// <summary>Languages offered in the options (ISO 639-1 code and native name).</summary>
 	internal static readonly string[][] Languages = new string[11][]
 	{
 		new string[2] { "pl", "Polski" },
@@ -47,7 +47,7 @@ internal static class Lang
 		return Find(code, en);
 	}
 
-	/// <summary>Tlumaczenie tekstu angielskiego na jezyk o podanym kodzie.</summary>
+	/// <summary>Translation of an English text into the language with the given code.</summary>
 	internal static string Find(string code, string en)
 	{
 		if (code == "en" || en == null)
@@ -70,7 +70,7 @@ internal static class Lang
 	{
 		try
 		{
-			using Stream stream = typeof(Lang).Assembly.GetManifestResourceStream("Jezyk." + code + ".txt");
+			using Stream stream = typeof(Lang).Assembly.GetManifestResourceStream("Lang." + code + ".txt");
 			if (stream == null)
 			{
 				return null;

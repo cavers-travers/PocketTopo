@@ -5,7 +5,7 @@ using System.Windows.Forms;
 
 namespace PocketTopo;
 
-/// <summary>Okno zamykania petli: bledy petli, wybor metody i wskazanie zakloconych odcinkow.</summary>
+/// <summary>Loop closure window: loop errors, choice of method and marking of disturbed legs.</summary>
 internal class LoopForm : Form
 {
 	private readonly Survey survey;
@@ -273,7 +273,7 @@ internal class LoopForm : Form
 		}
 	}
 
-	/// <summary>Co zrobi wyrownanie.</summary>
+	/// <summary>What the adjustment will do.</summary>
 	private static string Describe(Survey survey, List<Loop> loops, int method)
 	{
 		if (loops.Count == 0)

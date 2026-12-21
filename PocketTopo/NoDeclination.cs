@@ -5,9 +5,9 @@ using System.Drawing;
 namespace PocketTopo;
 
 /// <summary>
-/// Przelicza plan na polozenie bez deklinacji (polnoc magnetyczna) na potrzeby eksportu.
-/// Niczego nie zmienia w danych. Punkty o znanych wspolrzednych zostaja na miejscu, a kazdy ciag
-/// jest obracany o deklinacje swojej tury. Szkic jest obracany razem z najblizszymi ciagami.
+/// Converts the plan to the position without declination (magnetic north) for export.
+/// Changes nothing in the data. Stations with known coordinates stay in place, and each leg
+/// is rotated by the declination of its trip. The sketch is rotated together with the nearest legs.
 /// </summary>
 internal class NoDeclination
 {
@@ -18,7 +18,7 @@ internal class NoDeclination
 		internal double y;
 	}
 
-	/// <summary>Przeksztalcenie szkicu wokol jednego punktu pomiarowego.</summary>
+	/// <summary>Sketch transformation around one survey station.</summary>
 	private struct Anchor
 	{
 		internal double x;
@@ -44,7 +44,7 @@ internal class NoDeclination
 		bool same = true;
 		foreach (Station s in survey.GetStations(inclTemplate: false))
 		{
-			// Punkt odniesienia nie nalezy do zadnej tury, wiec nie mowi, o ile obrocic szkic.
+			// The reference point belongs to no trip, so it does not tell how much to rotate the sketch.
 			if (s is Reference || s.start == null)
 			{
 				continue;
@@ -63,7 +63,7 @@ internal class NoDeclination
 			}
 			list.Add(a);
 		}
-		// Jedna deklinacja w calym pomiarze: wystarczy jeden, dokladny obrot.
+		// One declination in the whole survey: one exact rotation is enough.
 		if (same && list.Count > 1)
 		{
 			list.RemoveRange(1, list.Count - 1);
@@ -107,7 +107,7 @@ internal class NoDeclination
 		return p;
 	}
 
-	/// <summary>Polozenie punktu pomiarowego albo konca domiaru.</summary>
+	/// <summary>Position of a survey station or of a splay end.</summary>
 	internal Point GetStation(Station s)
 	{
 		Pos p = GetPos(s);
@@ -115,8 +115,8 @@ internal class NoDeclination
 	}
 
 	/// <summary>
-	/// Polozenie punktu szkicu. Gdy tury maja rozne deklinacje, wynik jest srednia wazona
-	/// przeksztalcen wszystkich punktow pomiarowych (blizsze licza sie bardziej), wiec linie sie nie rwa.
+	/// Position of a sketch point. When trips have different declinations, the result is a weighted average
+	/// of the transformations of all survey stations (closer ones count more), so lines do not tear.
 	/// </summary>
 	internal Point GetSketch(int x, int y)
 	{

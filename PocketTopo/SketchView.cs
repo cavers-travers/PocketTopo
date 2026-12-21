@@ -20,25 +20,25 @@ internal class SketchView : Control
 
 	internal bool cornerMove;
 
-	/// <summary>Narzedzie "Przypnij": dotkniecie kreski, potem odcinka, z ktorym ma sie poruszac.</summary>
+	/// <summary>"Pin" tool: tap a line, then the leg it should move with.</summary>
 	internal bool pinTool;
 
-	/// <summary>Narzedzie "Napis": dotkniecie stawia napis albo zmienia istniejacy.</summary>
+	/// <summary>"Text" tool: a tap places a text label or changes an existing one.</summary>
 	internal bool textTool;
 
-	/// <summary>Narzedzie "Popraw": wybor kreski, wyginanie jej fragmentu, kolor, laczenie.</summary>
+	/// <summary>"Edit" tool: selecting a line, bending a part of it, colour, joining.</summary>
 	internal bool editTool;
 
-	/// <summary>Kolor nowych napisow (ostatnio wybrany olowek).</summary>
+	/// <summary>Colour of new text labels (the last selected pencil).</summary>
 	internal Pen textPen = MainForm.black;
 
-	/// <summary>Pytanie o tekst: (tekst poczatkowy, co zrobic z wpisanym). Na Androidzie okno nie czeka.</summary>
+	/// <summary>Asks for text: (initial text, what to do with the input). On Android the window does not wait.</summary>
 	internal static Action<string, Action<string>> AskText;
 
-	/// <summary>Nastepne przeciagniecie przesuwa cala kreske, a nie jej fragment.</summary>
+	/// <summary>The next drag moves the whole line, not a part of it.</summary>
 	internal bool moveWhole;
 
-	/// <summary>Kreska czekajaca na wskazanie drugiej, z ktora ma sie polaczyc.</summary>
+	/// <summary>Line waiting for the second one it is to be joined with.</summary>
 	private Polygon joinFrom;
 
 	private bool editing;
@@ -53,21 +53,21 @@ internal class SketchView : Control
 
 	private double editRadius;
 
-	/// <summary>Bez podswietlenia i klodki (zapis obrazu do pliku).
+	/// <summary>Without highlight and padlock (saving the image to a file).
 	internal bool plain;
 
-	/// <summary>Odcinek wybrany przez uzytkownika; obowiazuje do zmiany.</summary>
+	/// <summary>Leg chosen by the user; valid until changed.</summary>
 	private Station locked;
 
-	/// <summary>Odcinek ostatniej kreski, wybrany automatycznie.</summary>
+	/// <summary>Leg of the last line, chosen automatically.</summary>
 	private Station current;
 
-	/// <summary>Kreska wskazana narzedziem "Przypnij".</summary>
+	/// <summary>Line picked with the "Pin" tool.</summary>
 	private Polygon chosen;
 
 	private bool flash;
 
-	/// <summary>Dotknieto ciagu olowkiem: dopiero ruch pokaze, czy to rysowanie, czy wybor odcinka.</summary>
+	/// <summary>The survey was touched with the pencil: only the movement shows whether it is drawing or leg selection.</summary>
 	private bool waiting;
 
 	private int downX;
@@ -102,15 +102,15 @@ internal class SketchView : Control
 
 	internal Station tapped;
 
-	/// <summary>Znacznik wybrany narzedziem "Popraw".</summary>
+	/// <summary>Marker selected with the "Edit" tool.</summary>
 	private Note chosenNote;
 
-	/// <summary>Pinezke chwycono; noteMoved - juz ja przesunieto.</summary>
+	/// <summary>The pin was grabbed; noteMoved - it has already been moved.</summary>
 	private bool noteDrag;
 
 	private bool noteMoved;
 
-	/// <summary>Ostrze pinezki wzgledem wskaznika i jego miejsce w czasie przeciagania.</summary>
+	/// <summary>Pin tip relative to the pointer and its place during dragging.</summary>
 	private int noteDX;
 
 	private int noteDY;
@@ -119,19 +119,19 @@ internal class SketchView : Control
 
 	private int dragY;
 
-	/// <summary>Miejsce ostatniego klikniecia prawym przyciskiem (menu).</summary>
+	/// <summary>Place of the last right click (menu).</summary>
 	internal int menuX;
 
 	internal int menuY;
 
-	/// <summary>Wybrany znacznik, jesli jeszcze istnieje.</summary>
+	/// <summary>The selected marker, if it still exists.</summary>
 	internal Note ChosenNote => (chosenNote != null && survey.notes.list.Contains(chosenNote)) ? chosenNote : null;
 
 	internal bool Side => side;
 
 	internal Mapping Map => map;
 
-	/// <summary>Podwojne klikniecie: caly ciag na srodku ekranu (nie przy olowku, gumce i napisach).</summary>
+	/// <summary>Double click: the whole survey in the middle of the screen (not with the pencil, eraser or text tool).</summary>
 	internal bool FitAll()
 	{
 		if (pen != null || erase || textTool || pinTool || XSection.actual != null || actualLine != null)
@@ -145,7 +145,7 @@ internal class SketchView : Control
 		return true;
 	}
 
-	/// <summary>Chwyta pinezke pod wskaznikiem; false - nie ma tam pinezki.</summary>
+	/// <summary>Grabs the pin under the pointer; false - there is no pin.</summary>
 	private bool GrabNote(int x, int y)
 	{
 		if (joinFrom != null)
@@ -171,7 +171,7 @@ internal class SketchView : Control
 		return true;
 	}
 
-	/// <summary>Puszczona pinezka przypina sie do najblizszego odcinka.</summary>
+	/// <summary>A dropped pin attaches itself to the nearest leg.</summary>
 	private void DropNote()
 	{
 		Note note = ChosenNote;
@@ -235,7 +235,7 @@ internal class SketchView : Control
 		Invalidate();
 	}
 
-	/// <summary>Krotkie mocniejsze podswietlenie po wyborze odcinka.</summary>
+	/// <summary>Short stronger highlight after choosing a leg.</summary>
 	private void Flash()
 	{
 		flash = true;
@@ -273,15 +273,15 @@ internal class SketchView : Control
 		Invalidate();
 	}
 
-	/// <summary>Numer odcinka w obecnym ukladzie albo -1.</summary>
+	/// <summary>Leg number in the current frame, or -1.</summary>
 	private int Leg(Station s)
 	{
 		return (list.frame != null) ? list.frame.Find(s) : (-1);
 	}
 
 	/// <summary>
-	/// Odcinek pod wskaznikiem (tylko z aktualnego pliku). Olowek ma mniejszy zasieg,
-	/// zeby tuz przy ciagu dalo sie postawic kropke.
+	/// Leg under the pointer (current file only). The pencil has a smaller range,
+	/// so that a dot can be placed right next to the survey.
 	/// </summary>
 	private Station LegAt(int x, int y)
 	{
@@ -292,12 +292,12 @@ internal class SketchView : Control
 		return (num >= 0 && dist <= reach) ? list.frame.legs[num].station : null;
 	}
 
-	/// <summary>Zablokowany odcinek (nowe kreski przypinaja sie do niego) albo null.</summary>
+	/// <summary>Locked leg (new lines are pinned to it), or null.</summary>
 	internal Station Locked => (Leg(locked) >= 0) ? locked : null;
 
 	/// <summary>
-	/// Pozycja menu "zablokuj / odblokuj odcinek" dla miejsca (x, y): false, gdy nie ma czego pokazac.
-	/// target = odcinek do zablokowania albo null (odblokowanie).
+	/// "Lock / unlock leg" menu item for the place (x, y): false when there is nothing to show.
+	/// target = leg to lock, or null (unlock).
 	/// </summary>
 	internal bool LockChoice(int x, int y, out Station target, out string text)
 	{
@@ -324,7 +324,7 @@ internal class SketchView : Control
 		return leg != null;
 	}
 
-	/// <summary>Blokada odcinka do rysowania (null = wybor automatyczny, najblizszy odcinek).</summary>
+	/// <summary>Locks the leg used for drawing (null = automatic choice, the nearest leg).</summary>
 	internal void Lock(Station leg)
 	{
 		locked = leg;
@@ -369,7 +369,7 @@ internal class SketchView : Control
 		}
 	}
 
-	/// <summary>Narzedzie "Przypnij": najpierw kreska, potem odcinek.</summary>
+	/// <summary>"Pin" tool: first the line, then the leg.</summary>
 	private void PinAt(int x, int y)
 	{
 		if (chosen != null)
@@ -389,7 +389,7 @@ internal class SketchView : Control
 		Invalidate();
 	}
 
-	/// <summary>Kreska lub napis wybrany narzedziem "Popraw" albo "Przypnij".</summary>
+	/// <summary>Line or text label selected with the "Edit" or "Pin" tool.</summary>
 	internal Polygon Chosen => (chosen != null && list != null && list.Visible().Contains(chosen)) ? chosen : null;
 
 	internal bool Joining => joinFrom != null;
@@ -400,7 +400,7 @@ internal class SketchView : Control
 		return list.Search(wx, wy) as Polygon;
 	}
 
-	/// <summary>Narzedzie "Napis": nowy napis albo zmiana tekstu istniejacego (pusty tekst go usuwa).</summary>
+	/// <summary>"Text" tool: a new label or a change of an existing one (empty text deletes it).</summary>
 	private void TextAt(int x, int y)
 	{
 		if (AskText == null)
@@ -449,7 +449,7 @@ internal class SketchView : Control
 		Change.AddNew(drawing, label, state);
 	}
 
-	/// <summary>Zmiana tekstu wybranego napisu.</summary>
+	/// <summary>Changes the text of the selected label.</summary>
 	internal void EditChosenText()
 	{
 		if (Chosen is TextLabel label && AskText != null)
@@ -473,7 +473,7 @@ internal class SketchView : Control
 		}
 	}
 
-	/// <summary>Uproszczenie wybranej kreski (petle i zawijasy); false - nie bylo czego upraszczac.</summary>
+	/// <summary>Simplifies the selected line (loops and wiggles); false - there was nothing to simplify.</summary>
 	internal bool SimplifyChosen()
 	{
 		Polygon line = Chosen;
@@ -503,7 +503,7 @@ internal class SketchView : Control
 		}
 	}
 
-	/// <summary>Po tym poleceniu dotkniecie innej kreski laczy ja z wybrana.</summary>
+	/// <summary>After this command, tapping another line joins it with the selected one.</summary>
 	internal void StartJoin()
 	{
 		Polygon line = Chosen;
@@ -521,7 +521,7 @@ internal class SketchView : Control
 		chosen = a;
 	}
 
-	/// <summary>Dotkniecie narzedziem "Popraw": wybor kreski albo drugiej kreski do polaczenia.</summary>
+	/// <summary>Tap with the "Edit" tool: selects a line, or the second line to join.</summary>
 	private void EditTap(int x, int y)
 	{
 		chosenNote = null;
@@ -543,7 +543,7 @@ internal class SketchView : Control
 		Invalidate();
 	}
 
-	/// <summary>Czy przeciagniecie zaczyna sie na wybranej kresce (wtedy ja wygina, a nie przesuwa widoku).</summary>
+	/// <summary>Whether the drag starts on the selected line (then it bends the line instead of panning the view).</summary>
 	private bool BeginEdit(int x, int y)
 	{
 		Polygon line = Chosen;
@@ -583,7 +583,7 @@ internal class SketchView : Control
 			map.Screen2AltWorld(downX, downY, out var wx, out var wy);
 			editOrig = line.Points;
 			editArc = Strokes.ArcAt(editOrig, wx, wy);
-			// Wygina sie fragment o dlugosci okolo 2,5 zasiegu trafiania w kazda strone.
+			// A part about 2.5 hit ranges long in each direction is bent.
 			editRadius = moveWhole ? double.PositiveInfinity : (map.PickReach * 2.5);
 			editBase = moveWhole ? editOrig : Strokes.Densify(editOrig, editArc, editRadius, editRadius / 8.0);
 		}
@@ -611,7 +611,7 @@ internal class SketchView : Control
 		editOrig = (editBase = null);
 	}
 
-	/// <summary>Przerwanie poprawiania (drugi palec, zmiana widoku): kreska wraca do poprzedniego ksztaltu.</summary>
+	/// <summary>Edit cancelled (second finger, view change): the line returns to its previous shape.</summary>
 	private void CancelEdit()
 	{
 		if (editing && editMoved && editOrig != null && chosen != null)
@@ -627,7 +627,7 @@ internal class SketchView : Control
 		editOrig = (editBase = null);
 	}
 
-	/// <summary>Odcinek do pokazania: wskazanej kreski, zablokowany albo ostatnio uzyty.</summary>
+	/// <summary>Leg to show: of the picked line, the locked one, or the last used.</summary>
 	private Station ShownLeg()
 	{
 		if (chosen != null)
@@ -675,7 +675,7 @@ internal class SketchView : Control
 		PaintHalo(g, leg, 9);
 	}
 
-	/// <summary>Klodka przy srodku odcinka wybranego przez uzytkownika.</summary>
+	/// <summary>Padlock at the middle of the leg chosen by the user.</summary>
 	private void PaintLock(Graphics g)
 	{
 		int num = Leg(locked);
@@ -699,7 +699,7 @@ internal class SketchView : Control
 		map.Prepare();
 		if (chosen != null && !list.Visible().Contains(chosen))
 		{
-			// Kreske w miedzyczasie cofnieto albo skasowano.
+			// The line was undone or deleted meanwhile.
 			chosen = null;
 		}
 		Station shown = plain ? null : ShownLeg();
@@ -790,14 +790,14 @@ internal class SketchView : Control
 		return num5;
 	}
 
-	/// <summary>Widok jest obrocony (Android): dolna linie rysuje wtedy sam widok, juz bez obrotu.</summary>
+	/// <summary>The view is rotated (Android): the bottom line is then drawn by the view itself, without rotation.</summary>
 	internal bool rotated;
 
-	/// <summary>Tresc dolnej linii (skala, opis punktu).</summary>
+	/// <summary>Content of the bottom line (scale, station description).</summary>
 	internal string footer = "";
 
 #if MOBILE
-	/// <summary>Wywolanie za podana liczbe milisekund.</summary>
+	/// <summary>Call after the given number of milliseconds.</summary>
 	internal static Action<Action, int> Delay;
 
 	internal bool LineStarted => actualLine != null || waiting || editing;
@@ -825,7 +825,7 @@ internal class SketchView : Control
 		Invalidate();
 	}
 
-	/// <summary>Drugi palec na ekranie: zaczeta linia jest pomylka albo sie konczy.</summary>
+	/// <summary>Second finger on the screen: the started line is a mistake or is ending.</summary>
 	internal void BreakLine(bool remove)
 	{
 		bool drawn = actualLine != null;
@@ -891,14 +891,14 @@ internal class SketchView : Control
 #endif
 
 #if !MOBILE
-	/// <summary>Przesuwanie widoku prawym przyciskiem (w kazdym narzedziu).</summary>
+	/// <summary>Panning the view with the right button (in every tool).</summary>
 	private int rX = int.MinValue;
 
 	private int rY;
 
 	private bool rightMoved;
 
-	/// <summary>Po przesunieciu widoku prawym przyciskiem menu sie nie pokazuje.</summary>
+	/// <summary>After panning with the right button the menu is not shown.</summary>
 	protected override void WndProc(ref Message m)
 	{
 		if (m.Msg == 0x007B && rightMoved && m.LParam.ToInt64() != -1)
@@ -914,7 +914,7 @@ internal class SketchView : Control
 #if !MOBILE
 		if (a.Button == MouseButtons.Right)
 		{
-			// Prawy przycisk: przeciagniecie przesuwa widok, klikniecie otwiera menu.
+			// Right button: dragging pans the view, a click opens the menu.
 			menuX = a.X;
 			menuY = a.Y;
 			rX = a.X;
@@ -922,7 +922,7 @@ internal class SketchView : Control
 			rightMoved = false;
 			if (editTool && joinFrom == null)
 			{
-				// Menu dotyczy pinezki albo kreski pod wskaznikiem.
+				// The menu concerns the pin or line under the pointer.
 				chosenNote = survey.notes.NoteAt(map, side, a.X, a.Y);
 				chosen = (chosenNote == null) ? PolygonAt(a.X, a.Y) : null;
 				Invalidate();
@@ -1078,7 +1078,7 @@ internal class SketchView : Control
 		else if (pinTool && mX != int.MinValue && !moved)
 		{
 #if !MOBILE
-			// Prawy przycisk otwiera menu.
+			// The right button opens the menu.
 			if (a.Button == MouseButtons.Left)
 #endif
 			{

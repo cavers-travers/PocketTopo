@@ -34,13 +34,13 @@ internal class Mapping
 
 	internal int Delta => delta * scaleFact;
 
-	/// <summary>Zasieg trafiania w linie (gumka, pinezka, wybor odcinka) [mm w terenie].</summary>
+	/// <summary>Line hit range (eraser, pin, leg choice) [mm in the field].</summary>
 	internal int PickReach => pick * scaleFact;
 
-	/// <summary>Najwieksza odleglosc trafienia w punkt, w punktach ekranu.</summary>
+	/// <summary>Largest distance for hitting a station, in screen points.</summary>
 	internal static int TapRadius => delta;
 
-	/// <summary>Czy przy tej skali [mm na punkt ekranu] widac punkty pomiarowe i ich numery.</summary>
+	/// <summary>Whether survey stations and their names are visible at this scale [mm per screen point].</summary>
 	internal static bool IsBigScale(double factor)
 	{
 		return factor * PixPerMm < 1000.0;
@@ -59,7 +59,7 @@ internal class Mapping
 		pick = 24;
 	}
 
-	/// <summary>Ekran dotykowy: 10 punktow na mm i wiekszy zasieg trafiania palcem.</summary>
+	/// <summary>Touch screen: 10 points per mm and a larger finger hit range.</summary>
 	internal static void SetTouch()
 	{
 		PixPerMm = 10;
@@ -67,7 +67,7 @@ internal class Mapping
 		pick = 40;
 	}
 
-	/// <summary>Plynna zmiana skali; punkt (sx, sy) ekranu zostaje w miejscu.</summary>
+	/// <summary>Smooth scale change; the screen point (sx, sy) stays in place.</summary>
 	internal void SetScale(double factor, int sx, int sy)
 	{
 		Screen2World(sx, sy, out var wx, out var wy);
@@ -77,7 +77,7 @@ internal class Mapping
 		ctrl.Invalidate();
 	}
 
-	/// <summary>Nastepna skala (wieksza albo mniejsza); punkt (sx, sy) ekranu zostaje w miejscu.</summary>
+	/// <summary>Next scale (larger or smaller); the screen point (sx, sy) stays in place.</summary>
 	internal void ZoomAt(bool larger, int sx, int sy)
 	{
 		Screen2World(sx, sy, out var wx, out var wy);
@@ -113,7 +113,7 @@ internal class Mapping
 		Prepare();
 	}
 
-	/// <summary>Caly prostokat w terenie [mm] na srodku ekranu, z marginesem.</summary>
+	/// <summary>The whole rectangle in the field [mm] in the middle of the screen, with a margin.</summary>
 	internal void Fit(Rectangle r)
 	{
 		Prepare();
