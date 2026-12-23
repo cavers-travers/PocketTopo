@@ -488,3 +488,5 @@ Automatic	Automatisch
 Pin new lines to leg 	Neue Linien an Messstrecke anheften 
 Unlock leg 	Messstrecke entsperren 
 New lines pinned to 	Neue Linien angeheftet an 
+Tap a line or a marker, then a survey leg	Linie oder Markierung antippen, dann eine Messstrecke
+Pin a line or a marker: tap it, then tap a survey leg	Linie oder Markierung anheften: antippen, dann die Messstrecke

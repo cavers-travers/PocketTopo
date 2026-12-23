@@ -19,7 +19,7 @@ public partial class MainActivity
 			return;
 		}
 		main.survey.selectedRow = Survey.First(main.database, row, rev: false);
-		dataTable.NotifyDataSetChanged();
+		dataTable.Refresh();
 		EditCell(main.database, row, col);
 	}
 
@@ -99,9 +99,20 @@ public partial class MainActivity
 		Trip trip = Trip.ByIndex(station.trip);
 		bool writable = Survey.Writable(main.database, row);
 		survey.selectedRow = Survey.First(main.database, row, rev: false);
-		dataTable.NotifyDataSetChanged();
+		dataTable.Refresh();
+		TableRows rows = dataTable.rows;
+		int start = rows.GroupStart(main.database, row);
+		bool expanded = rows.mode != TableRows.Mode.All && rows.expanded.Contains((Station)main.database[start]);
 		string id = ((col == 0 && station.from != ID.UNDEF) ? station.from : ((col == 1 && station.to != ID.UNDEF) ? station.to : station.num)).ToString();
 		Menu(this, station.From + "  " + station.To + "  " + station.Dist,
+			new Command(L.T("Zwiń tę grupę", "Collapse this group"), delegate
+			{
+				rows.expanded.Remove((Station)main.database[start]);
+				dataTable.Refresh();
+			}, expanded),
+			new Command(TableModeText(TableRows.Mode.All, L.T("Tabela: pokaż wszystko", "Table: show all")), () => SetTableMode(TableRows.Mode.All)),
+			new Command(TableModeText(TableRows.Mode.Repeats, L.T("Tabela: zwiń powtórzone pomiary", "Table: collapse repeated shots")), () => SetTableMode(TableRows.Mode.Repeats)),
+			new Command(TableModeText(TableRows.Mode.Splays, L.T("Tabela: zwiń pomiary i domiary", "Table: collapse shots and splays")), () => SetTableMode(TableRows.Mode.Splays)),
 			new Command(L.T("Komentarz…", "Comment…"), () => EditCell(main.database, row, TableAdapter.CommentCol), writable),
 			new Command(survey.ToBack(row) ? L.T("Zmień kierunek ( <- )", "Turn direction ( <- )") : L.T("Zrób ciąg ( -> )", "Turn to leg ( -> )"), () => survey.TurnToBranch(row), writable),
 			new Command(L.T("Numeruj stąd w dół", "Renumber from here"), () => survey.Renumber(row), writable && row > 0),
@@ -119,6 +130,25 @@ public partial class MainActivity
 			new Command(L.T("Pokaż na przekroju", "Show on side view"), () => GoTo(shot, Side), !shot.readOnly),
 			new Command(L.T("Znacznik i zdjęcia punktu ", "Marker and photos of ") + id + "…", () => EditNote(main.survey.SearchById(new ID(id))), id != "" && writable),
 			new Command(L.T("Następne ostrzeżenie", "Next warning"), () => NextWarning(row)));
+	}
+
+	/// <summary>Menu text of a table mode; the current one is ticked.</summary>
+	private string TableModeText(TableRows.Mode mode, string text)
+	{
+		return ((dataTable.rows.mode == mode) ? "✓ " : "    ") + text;
+	}
+
+	/// <summary>Shows all rows or collapses repeated shots (and splays); remembered in the settings.</summary>
+	private void SetTableMode(TableRows.Mode mode)
+	{
+		dataTable.rows.mode = mode;
+		dataTable.rows.expanded.Clear();
+		ISharedPreferencesEditor editor = GetSharedPreferences("PocketTopoTable", FileCreationMode.Private).Edit();
+		editor.PutInt("Mode", (int)mode);
+		editor.Apply();
+		dataTable.Refresh();
+		int selected = Math.Max(0, main.survey.selectedRow);
+		dataList.SetSelection(Math.Max(0, dataTable.PositionOf(selected) - 2));
 	}
 
 	private void RefsMenu(int row, int col)
@@ -172,7 +202,8 @@ public partial class MainActivity
 		{
 			main.survey.selectedRow = station.idx;
 			Show(Data);
-			dataList.SetSelection(Math.Max(0, station.idx - 2));
+			dataTable.Refresh();
+			dataList.SetSelection(Math.Max(0, dataTable.PositionOf(station.idx) - 2));
 		}
 	}
 

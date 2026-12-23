@@ -470,3 +470,5 @@ Automatic	Automatique
 Pin new lines to leg 	Épingler les nouveaux traits à la visée 
 Unlock leg 	Déverrouiller la visée 
 New lines pinned to 	Nouveaux traits épinglés à 
+Tap a line or a marker, then a survey leg	Touchez un trait ou un repère, puis une visée
+Pin a line or a marker: tap it, then tap a survey leg	Épingler un trait ou un repère : le toucher, puis la visée

@@ -506,3 +506,5 @@
 506	Připínat nové čáry k záměře
 507	Odemknout záměru
 508	Nové čáry připnuté k
+509	Klepněte na čáru nebo značku, potom na záměru
+510	Připnout čáru nebo značku: klepněte na ni, potom na záměru

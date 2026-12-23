@@ -309,6 +309,7 @@ public partial class MainActivity : Activity
 			new TableColumn(Station.DateCol, L.T("Data", "Date"), 72f)
 		}, shots: true);
 		dataTable.IsSelected = (int row) => row == main.survey.selectedRow;
+		dataTable.rows = new TableRows { mode = (TableRows.Mode)GetSharedPreferences("PocketTopoTable", FileCreationMode.Private).GetInt("Mode", 0) };
 		dataTable.Clicked = DataClick;
 		dataTable.LongClicked = DataMenu;
 		refsTable = new TableAdapter(this, main.references, new TableColumn[]
@@ -459,7 +460,7 @@ public partial class MainActivity : Activity
 		bool pin = button.Tool == ToolButton.Kind.Pin;
 		if (pin && !main.sketchView.pinTool)
 		{
-			Toast.MakeText(this, L.T("Dotknij kreski, a potem odcinka ciągu", "Tap a line, then a survey leg"), ToastLength.Long).Show();
+			Toast.MakeText(this, L.T("Dotknij kreski lub znacznika, a potem odcinka ciągu", "Tap a line or a marker, then a survey leg"), ToastLength.Long).Show();
 		}
 		main.sketchView.pinTool = pin;
 		bool text = button.Tool == ToolButton.Kind.Text;
@@ -520,7 +521,7 @@ public partial class MainActivity : Activity
 	private void RefreshAll()
 	{
 		refreshPosted = false;
-		dataTable.NotifyDataSetChanged();
+		dataTable.Refresh();
 		refsTable.NotifyDataSetChanged();
 		main.Refresh();
 		Drawing list = ActualList;

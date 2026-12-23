@@ -489,3 +489,5 @@ Automatic	Automático
 Pin new lines to leg 	Fijar los trazos nuevos al tramo 
 Unlock leg 	Desbloquear el tramo 
 New lines pinned to 	Trazos nuevos fijados a 
+Tap a line or a marker, then a survey leg	Toque una línea o un marcador y luego una visual
+Pin a line or a marker: tap it, then tap a survey leg	Fijar una línea o un marcador: tóquelo y luego toque una visual

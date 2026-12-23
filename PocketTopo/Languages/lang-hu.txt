@@ -502,3 +502,5 @@ Automatic	Automatikus
 Pin new lines to leg 	Új vonalak rögzítése a szakaszhoz 
 Unlock leg 	Szakasz feloldása 
 New lines pinned to 	Új vonalak rögzítve: 
+Tap a line or a marker, then a survey leg	Koppintson egy vonalra vagy jelölőre, majd egy szakaszra
+Pin a line or a marker: tap it, then tap a survey leg	Vonal vagy jelölő rögzítése: koppintson rá, majd egy szakaszra

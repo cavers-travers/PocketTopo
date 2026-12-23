@@ -792,6 +792,9 @@ internal class TableAdapter : BaseAdapter
 
 	internal Action<int, int> LongClicked;
 
+	/// <summary>Collapsible lines of the shot table; null - one line per row (reference points).</summary>
+	internal TableRows rows;
+
 	internal TableAdapter(Context context, System.Windows.Forms.BindingSource data, TableColumn[] columns, bool shots)
 	{
 		this.context = context;
@@ -804,12 +807,47 @@ internal class TableAdapter : BaseAdapter
 	{
 		internal int Row;
 
+		/// <summary>The line shows a collapsed group: a tap expands it.</summary>
+		internal bool Collapsed;
+
+		/// <summary>The "To" cell spans the measurement columns (collapsed splays).</summary>
+		internal bool Spanned;
+
 		internal TextView[] Cells;
 
 		internal TextView Comment;
 	}
 
-	public override int Count => data.Count;
+	public override int Count => (rows == null) ? data.Count : Rows().Count;
+
+	private TableRows Rows()
+	{
+		if (rows.builtCount != data.Count)
+		{
+			rows.Build(data);
+		}
+		return rows;
+	}
+
+	/// <summary>Groups the rows again and redraws the table.</summary>
+	internal void Refresh()
+	{
+		rows?.Build(data);
+		NotifyDataSetChanged();
+	}
+
+	/// <summary>Line of the list that shows table row "row".</summary>
+	internal int PositionOf(int row)
+	{
+		return (rows == null) ? row : Rows().PositionOf(row);
+	}
+
+	/// <summary>Expands the collapsed group that starts at table row "row".</summary>
+	private void Expand(int row)
+	{
+		rows.expanded.Add((Station)data[row]);
+		Refresh();
+	}
 
 	public override Java.Lang.Object GetItem(int position)
 	{
@@ -851,7 +889,15 @@ internal class TableAdapter : BaseAdapter
 			convertView = Create();
 		}
 		Holder holder = (Holder)convertView.Tag;
-		holder.Row = position;
+		TableRows.Row line = (rows == null) ? new TableRows.Row { First = position, Last = position } : Rows()[position];
+		holder.Row = line.First;
+		holder.Collapsed = line.Collapsed;
+		if (line.Collapsed)
+		{
+			return Collapsed(convertView, holder, line);
+		}
+		position = line.First;
+		Span(holder, false);
 		Station station = (Station)data[position];
 		bool leg = shots && station.to != ID.UNDEF;
 		bool splay = shots && station.from != ID.UNDEF && station.to == ID.UNDEF;
@@ -881,6 +927,77 @@ internal class TableAdapter : BaseAdapter
 		return convertView;
 	}
 
+	/// <summary>A collapsed group: averaged leg or a number of splays, in a tinted line.</summary>
+	private View Collapsed(View view, Holder holder, TableRows.Row line)
+	{
+		Station station = (Station)data[line.First];
+		bool leg = station.to != ID.UNDEF;
+		Color color = station.readOnly ? new Color(130, 130, 130) : (leg ? Color.Black : new Color(96, 96, 96));
+		Span(holder, !leg);
+		for (int i = 0; i < columns.Length; i++)
+		{
+			TextView cell = holder.Cells[i];
+			cell.Text = TableRows.Text(data, line, columns[i].Col);
+			cell.SetTextColor(color);
+			cell.SetTypeface(null, leg ? TypefaceStyle.Bold : TypefaceStyle.Normal);
+			cell.SetBackgroundColor(Color.Transparent);
+			if (!leg && columns[i].Col == 1)
+			{
+				// Splays: the number goes right after the station, in the same line.
+				cell.Text = TableRows.Number(data, line);
+				cell.SetTextColor(new Color(21, 101, 192));
+			}
+		}
+		string info = TableRows.Info(data, line);
+		holder.Comment.Text = info;
+		holder.Comment.Visibility = (info == "") ? ViewStates.Gone : ViewStates.Visible;
+		bool selected = false;
+		for (int k = line.First; k <= line.Last; k++)
+		{
+			selected |= IsSelected(k);
+		}
+		view.SetBackgroundColor(selected ? new Color(243, 214, 250) : new Color(232, 240, 248));
+		return view;
+	}
+
+	/// <summary>
+	/// Collapsed splays: the "To" cell takes the room of the length, azimuth and inclination
+	/// (those cells are hidden); otherwise every cell gets its normal width back.
+	/// </summary>
+	private void Span(Holder holder, bool on)
+	{
+		if (holder.Spanned == on)
+		{
+			return;
+		}
+		holder.Spanned = on;
+		float wide = 0f;
+		for (int i = 0; i < columns.Length; i++)
+		{
+			if (columns[i].Col >= 1 && columns[i].Col <= 4)
+			{
+				wide += columns[i].Weight;
+			}
+		}
+		for (int i = 0; i < columns.Length; i++)
+		{
+			int col = columns[i].Col;
+			TextView cell = holder.Cells[i];
+			if (col == 1)
+			{
+				cell.LayoutParameters = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WrapContent, on ? wide : columns[i].Weight);
+				cell.Gravity = on ? (GravityFlags.Left | GravityFlags.CenterVertical) : GravityFlags.Center;
+				cell.SetPadding(on ? Dp(8) : 0, 0, 0, 0);
+				// The number of splays in the smaller font of comments.
+				cell.SetTextSize(Android.Util.ComplexUnitType.Sp, on ? 12f : 14f);
+			}
+			else if (col >= 2 && col <= 4)
+			{
+				cell.Visibility = on ? ViewStates.Gone : ViewStates.Visible;
+			}
+		}
+	}
+
 	private View Create()
 	{
 		Holder holder = new Holder();
@@ -896,7 +1013,14 @@ internal class TableAdapter : BaseAdapter
 			view.SetMinHeight(Dp(40));
 			view.Click += delegate
 			{
-				Clicked(holder.Row, col);
+				if (holder.Collapsed)
+				{
+					Expand(holder.Row);
+				}
+				else
+				{
+					Clicked(holder.Row, col);
+				}
 			};
 			view.LongClick += delegate
 			{
@@ -911,7 +1035,14 @@ internal class TableAdapter : BaseAdapter
 		holder.Comment.SetPadding(Dp(8), 0, Dp(8), Dp(6));
 		holder.Comment.Click += delegate
 		{
-			Clicked(holder.Row, CommentCol);
+			if (holder.Collapsed)
+			{
+				Expand(holder.Row);
+			}
+			else
+			{
+				Clicked(holder.Row, CommentCol);
+			}
 		};
 		holder.Comment.LongClick += delegate
 		{

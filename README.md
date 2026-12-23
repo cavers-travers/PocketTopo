@@ -1,7 +1,7 @@
-# PocketTopo 2.000
+# PocketTopo 2.001
 
 PocketTopo is a cave surveying program by Beat Heeb (version 1.372 for Pocket PC and Windows).
-This project revives it as version 2.000:
+This project revives it as version 2.001:
 
 - a Windows build on .NET Framework 4.8 (Windows 7 SP1 and newer),
 - an Android port that shares the same core code,
@@ -80,6 +80,16 @@ Run the tests only on copies of survey files.
 - Declination accepts a comma and a point. In the original a wrong separator silently set it to zero.
 - After correcting the current trip, new shots get the corrected declination.
 - On the PC the cell edit box appears in the cell, not outside the window.
+- Collapsible table (2.001, `TableRows.cs`, `MainFormTable.cs`): right-click (long press) in the table →
+  "Table: show all" / "collapse repeated shots" / "collapse shots and splays", for the whole table and
+  remembered. Only neighbouring rows are grouped and no row is moved: repeated shots of one leg (also
+  backsights) become one averaged row (averaged as for the leg and the Therion export), splays of one station
+  one row with their number ("8 splays"). A collapsed row has a light blue background and ► (Android ▸)
+  before the station; a click (tap) expands it, the menu "Collapse this group" collapses it again. Groups
+  with a warning and the last group (the shots being measured) always stay expanded. Display only: the `.top`
+  file does not change.
+- PC: the column widths fit the longest entry after a file is opened; the right-click menu in a cell is the
+  table menu (not the Windows text box menu).
 - A comma typed in the table and in number fields becomes a point; both are accepted regardless of the
   Windows regional settings.
 
@@ -219,6 +229,9 @@ Run the tests only on copies of survey files.
   data changes.
 - Moving: "Edit" tool, a click selects the pin, dragging moves it. Right button (long press) on the selected
   pin: edit and delete.
+- Another leg (2.001): "Pin a line" tool → tap the marker, then the leg. The pin stays in place on this view;
+  on the other view the marker goes to the new leg.
+- Delete (2.001): the eraser tool on the pin, after a question (the sketch undo does not cover markers).
 - File: marker places are in the `NPL1` block after the marker list in `EXT1`.
 - Photos are copied to the `Pictures` folder next to the `.top` file (`file_station_number.jpg`); the file
   must be saved first. Android: camera or gallery.
@@ -239,7 +252,7 @@ Run the tests only on copies of survey files.
 
 ### Version and languages
 
-- Version number 2.000.
+- Version number 2.001 (2.000 was the first release of this project).
 - Options → "Język / Language": Polish, English, German, French, Spanish, Portuguese, Italian, Czech, Slovak,
   Hungarian, and Slovenian on the PC (PC: after a restart, Android: immediately).
 - Texts of the new functions are in the code in Polish and English (`Lang.T`, `L("Polish", "English")`);

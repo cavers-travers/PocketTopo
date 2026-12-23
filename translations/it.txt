@@ -506,3 +506,5 @@
 506	Aggancia le nuove linee alla tratta
 507	Sblocca la tratta
 508	Nuove linee agganciate a
+509	Tocca una linea o un segnaposto, poi una tratta
+510	Aggancia una linea o un segnaposto: toccalo, poi tocca una tratta

@@ -506,3 +506,5 @@
 506	Új vonalak rögzítése a szakaszhoz
 507	Szakasz feloldása
 508	Új vonalak rögzítve:
+509	Koppintson egy vonalra vagy jelölőre, majd egy szakaszra
+510	Vonal vagy jelölő rögzítése: koppintson rá, majd egy szakaszra

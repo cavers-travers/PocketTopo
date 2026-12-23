@@ -44,6 +44,14 @@ public partial class MainActivity
 
 	private void InitExtras()
 	{
+		SketchView.AskDeleteNote = delegate(Note note, Action yes)
+		{
+			Ask(this, L.T("Usunąć znacznik ", "Delete marker ") + note.Where + L.T("? Zdjęcia zostaną w folderze Pictures.", "? Photos stay in the Pictures folder."), L.T("Usuń", "Delete"), delegate
+			{
+				yes();
+				RefreshAll();
+			});
+		};
 		SketchView.AskText = delegate(string initial, Action<string> ok)
 		{
 			Edit(this, L.T("Napis na szkicu", "Sketch text"), L.T("Pusty tekst usuwa napis.", "Empty text removes it."), initial, numeric: false, delegate(string text)

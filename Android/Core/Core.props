@@ -9,7 +9,7 @@
     <NoWarn>$(NoWarn);SYSLIB0006;CA1416;CS0649;CS0169;CS0414;CS0067;CS8632</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <Shared Include="Angle;Cavway;Change;Checks;Config;Crs;DataSet;Delete;Drawing;DXFWriter;Element;Exporter;Extension;FileReader;FileWriter;Geomag;Grid;ID;Importer;Lang;Link;Location;Loop;LoopSolver;Mapping;MapView;Matrix;MetricGrid;MetricLocation;NoDeclination;Notes;Polygon;Power;Projection;Reference;Repin;SketchFrame;SketchView;Station;Step;Strokes;Survey;SurveyExport;SvgWriter;TextLabel;Therion;ThreeD;Trip;Undo;Undoable;Vector;View3D;VisualTopoExp;VisualTopoImp;XSection" />
+    <Shared Include="Angle;Cavway;Change;Checks;Config;Crs;DataSet;Delete;Drawing;DXFWriter;Element;Exporter;Extension;FileReader;FileWriter;Geomag;Grid;ID;Importer;Lang;Link;Location;Loop;LoopSolver;Mapping;MapView;Matrix;MetricGrid;MetricLocation;NoDeclination;Notes;Polygon;Power;Projection;Reference;Repin;SketchFrame;SketchView;Station;Step;Strokes;Survey;SurveyExport;SvgWriter;TableRows;TextLabel;Therion;ThreeD;Trip;Undo;Undoable;Vector;View3D;VisualTopoExp;VisualTopoImp;XSection" />
     <Compile Include="@(Shared->'$(MSBuildThisFileDirectory)..\..\PocketTopo\%(Identity).cs')" Link="Shared\%(Identity).cs" />
     <Compile Include="$(MSBuildThisFileDirectory)*.cs" Link="Core\%(Filename).cs" />
     <!-- Language dictionaries (PocketTopo/Lang.cs). -->

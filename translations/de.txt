@@ -506,3 +506,5 @@
 506	Neue Linien an Messstrecke anheften
 507	Messstrecke entsperren
 508	Neue Linien angeheftet an
+509	Linie oder Markierung antippen, dann eine Messstrecke
+510	Linie oder Markierung anheften: antippen, dann die Messstrecke

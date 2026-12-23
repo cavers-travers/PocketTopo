@@ -64,6 +64,8 @@ public class Config
 
 	private static int splay;
 
+	private static int table;
+
 	private static int epsg;
 
 	private static string geo = "";
@@ -426,6 +428,20 @@ public class Config
 		}
 	}
 
+	/// <summary>Shot table: 0 every row, 1 repeated shots collapsed, 2 also splays collapsed.</summary>
+	public static int tableMode
+	{
+		get
+		{
+			return table;
+		}
+		set
+		{
+			table = value;
+			Set("Table", value.ToString());
+		}
+	}
+
 	/// <summary>Splays on sketches: 0 all, 1 of the current station, 2 last ones, 3 none.</summary>
 	public static int splayMode
 	{
@@ -543,6 +559,7 @@ public class Config
 		tolP = GetInt(registryKey, "TolPercent", 0, 0, 100);
 		warn = (string)registryKey.GetValue("Warnings", "on") == "on";
 		splay = GetInt(registryKey, "Splays", 0, 0, 3);
+		table = GetInt(registryKey, "Table", 0, 0, 2);
 		epsg = GetInt(registryKey, "Crs", 0, 0, 99999);
 		geo = (string)registryKey.GetValue("GeoPosition", "");
 		stylus = (string)registryKey.GetValue("StylusOnly", "off") == "on";

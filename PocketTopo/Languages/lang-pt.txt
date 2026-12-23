@@ -483,3 +483,5 @@ Automatic	Automático
 Pin new lines to leg 	Fixar as novas linhas ao trecho 
 Unlock leg 	Desbloquear o trecho 
 New lines pinned to 	Novas linhas fixadas a 
+Tap a line or a marker, then a survey leg	Toque numa linha ou num marcador e depois num trecho
+Pin a line or a marker: tap it, then tap a survey leg	Fixar uma linha ou um marcador: toque nele e depois num trecho

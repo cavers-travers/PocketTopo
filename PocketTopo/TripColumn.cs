@@ -27,7 +27,15 @@ internal class TripColumn : DataGridTextBoxColumn
 			else
 			{
 				foreBrush = Brushes.Gray;
+				if (TableRows.Shown != null && TableRows.Shown.IsCollapsed(rowNum))
+				{
+					backBrush = ShotColumn.Back(this, backBrush);
+				}
 			}
+		}
+		else if (TableRows.Shown != null && TableRows.Shown.IsCollapsed(rowNum))
+		{
+			backBrush = ShotColumn.Back(this, backBrush);
 		}
 		base.Paint(g, bounds, source, rowNum, backBrush, foreBrush, alignToRight);
 	}

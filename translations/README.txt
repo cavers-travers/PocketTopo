@@ -1,4 +1,4 @@
-Translation sources of PocketTopo 2.000
+Translation sources of PocketTopo 2.001
 
 en.txt     - numbered list of English texts (code: L/L.T/Note.L/Local, then the .resx forms)
 xx.txt     - translations: number TAB text (de fr es pt it sk cs hu)

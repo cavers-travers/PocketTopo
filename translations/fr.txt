@@ -506,3 +506,5 @@
 506	Épingler les nouveaux traits à la visée
 507	Déverrouiller la visée
 508	Nouveaux traits épinglés à
+509	Touchez un trait ou un repère, puis une visée
+510	Épingler un trait ou un repère : le toucher, puis la visée

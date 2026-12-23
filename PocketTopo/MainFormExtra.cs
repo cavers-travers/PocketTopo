@@ -29,6 +29,18 @@ internal partial class MainForm
 
 	private void AddNewFeatures()
 	{
+		SketchView.AskDeleteNote = delegate(Note note, Action yes)
+		{
+			if (MessageBox.Show(this, L("Usunąć znacznik ", "Delete marker ") + note.Where + L("? Zdjęcia zostaną w folderze Pictures.", "? Photos stay in the Pictures folder."), "PocketTopo", MessageBoxButtons.YesNo) == DialogResult.Yes)
+			{
+				yes();
+				mapView.Invalidate();
+			}
+			else
+			{
+				sketchView.ResetFocus();
+			}
+		};
 		SketchView.AskText = delegate(string initial, Action<string> ok)
 		{
 			string text = Dialogs.InputText(this, L("Napis na szkicu", "Sketch text"), L("Tekst (pusty usuwa napis):", "Text (empty removes it):"), initial);
@@ -133,25 +145,26 @@ internal partial class MainForm
 		dataContextMenu.MenuItems.Add(new MenuItem("-"));
 		AddItem(dataContextMenu, L("Następne ostrzeżenie", "Next warning"), delegate
 		{
-			int row = Checks.Next(database, dataGrid.CurrentCell.RowNumber);
+			int row = Checks.Next(database, DataRow(dataGrid.CurrentCell.RowNumber));
 			if (row < 0)
 			{
 				MessageBox.Show(this, L("Nie ma niezgodnych pomiarów.", "No disagreeing shots."), "PocketTopo");
 			}
 			else
 			{
-				dataGrid.CurrentCell = new DataGridCell(row, 3);
+				dataGrid.CurrentCell = new DataGridCell(GridRow(row), 3);
 			}
 		});
 		AddItem(dataContextMenu, L("Znacznik i zdjęcia punktu...", "Station marker and photos..."), delegate
 		{
-			int row = dataGrid.CurrentCell.RowNumber;
+			int row = DataRow(dataGrid.CurrentCell.RowNumber);
 			if (row >= 0 && row < database.Count)
 			{
 				Station s = (Station)database[row];
 				EditNote(survey.SearchById((dataGrid.CurrentCell.ColumnNumber == 1 && s.to != ID.UNDEF) ? s.to : s.from));
 			}
 		});
+		AddTableModes();
 		// Map, plan and side view.
 		mapContextMenu.MenuItems.Add(new MenuItem("-"));
 		AddItem(mapContextMenu, L("Znacznik i zdjęcia punktu...", "Station marker and photos..."), delegate

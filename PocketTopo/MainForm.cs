@@ -699,7 +699,7 @@ internal partial class MainForm : Form
 		this.dataGridTextBoxColumn3 = new PocketTopo.ShotColumn();
 		this.dataGridTextBoxColumn4 = new PocketTopo.ShotColumn();
 		this.dataGridTextBoxColumn5 = new PocketTopo.ShotColumn();
-		this.dataGridTextBoxColumn6 = new System.Windows.Forms.DataGridTextBoxColumn();
+		this.dataGridTextBoxColumn6 = new PocketTopo.ShotColumn();
 		this.dataGridTextBoxColumn7 = new PocketTopo.TripColumn();
 		this.dataGridTextBoxColumn8 = new PocketTopo.TripColumn();
 		this.timer = new System.Windows.Forms.Timer();
@@ -1443,7 +1443,7 @@ internal partial class MainForm : Form
 	private void AddPinTool()
 	{
 		int step = pictDelete.Left - pictGreen.Left;
-		string text = Local("Przypnij kreskę: dotknij jej, a potem odcinka ciągu", "Pin a line: tap it, then tap a survey leg", "Linie anheften: zuerst die Linie, dann den Messzug antippen", "Épingler un trait : toucher le trait, puis la visée", "Pripni črto: dotakni se črte, nato vizure");
+		string text = Local("Przypnij kreskę lub znacznik: dotknij go, a potem odcinka ciągu", "Pin a line or a marker: tap it, then tap a survey leg", "Linie oder Markierung anheften: zuerst antippen, dann den Messzug", "Épingler un trait ou un repère : le toucher, puis la visée", "Pripni črto ali oznako: dotakni se je, nato vizure");
 		pictPin = PinBox(pictDelete, step, selected: false, text);
 		pictSelPin = PinBox(pictSelDelete, step, selected: true, text);
 		pictSelPin.Visible = false;
@@ -1673,9 +1673,14 @@ internal partial class MainForm : Form
 
 	internal void SelectLast(bool both)
 	{
+		if (both)
+		{
+			// After a file is opened.
+			FitColumns();
+		}
 		try
 		{
-			dataGrid.CurrentCell = new DataGridCell(database.Count - 1, 1);
+			dataGrid.CurrentCell = new DataGridCell(GridRow(database.Count - 1), 1);
 			if (both)
 			{
 				dataGridRef.CurrentCell = new DataGridCell(references.Count - 1, 0);
@@ -1741,7 +1746,7 @@ internal partial class MainForm : Form
 		{
 			SwitchToData(1);
 			int c = ((at.to == at.num) ? 1 : 0);
-			dataGrid.CurrentCell = new DataGridCell(at.idx, c);
+			dataGrid.CurrentCell = new DataGridCell(GridRow(at.idx), c);
 		}
 	}
 
@@ -1921,7 +1926,7 @@ internal partial class MainForm : Form
 		sketchView.Invalidate();
 		mapView.Invalidate();
 		view3D.Invalidate();
-		if (dataGrid.CurrentCell.RowNumber == database.Count - 2)
+		if (DataRow(dataGrid.CurrentCell.RowNumber) == database.Count - 2)
 		{
 			SelectLast(both: false);
 		}
@@ -2137,7 +2142,7 @@ internal partial class MainForm : Form
 	private void dataGrid_CurrentCellChanged(object sender, EventArgs e)
 	{
 		CloseGridEdit(save: true);
-		survey.selectedRow = Survey.First(database, dataGrid.CurrentCell.RowNumber, rev: false);
+		survey.selectedRow = Survey.First(database, DataRow(dataGrid.CurrentCell.RowNumber), rev: false);
 	}
 
 	private void OpenGridEdit()
@@ -2146,12 +2151,17 @@ internal partial class MainForm : Form
 		{
 			return;
 		}
-		BindingSource bindingSource = (BindingSource)activeGrid.DataSource;
+		if (activeGrid == dataGrid && Collapsed(activeCell.RowNumber))
+		{
+			// A collapsed group is not edited: a click expands it.
+			return;
+		}
+		BindingSource bindingSource = GridData;
 		textComm.ReadOnly = false;
 		if (activeCell.ColumnNumber == numColumns - 1)
 		{
-			textComm.Text = ((Station)bindingSource[activeCell.RowNumber]).Get(5);
-			if (Survey.Writable(bindingSource, activeCell.RowNumber))
+			textComm.Text = ((Station)bindingSource[EditRow]).Get(5);
+			if (Survey.Writable(bindingSource, EditRow))
 			{
 				try
 				{
@@ -2170,7 +2180,7 @@ internal partial class MainForm : Form
 			textComm.Visible = true;
 			textComm.Focus();
 		}
-		else if (Survey.Writable(bindingSource, activeCell.RowNumber))
+		else if (Survey.Writable(bindingSource, EditRow))
 		{
 			Rectangle cellBounds = activeGrid.GetCellBounds(activeCell.RowNumber, activeCell.ColumnNumber);
 			int num = textData.Size.Height;
@@ -2211,13 +2221,13 @@ internal partial class MainForm : Form
 	{
 		if (activeGrid != null)
 		{
-			BindingSource data = (BindingSource)activeGrid.DataSource;
+			BindingSource data = GridData;
 			if (textData.Visible)
 			{
 				if (save)
 				{
 					Station.error = false;
-					survey.Change(data, activeCell.RowNumber, activeCell.ColumnNumber, textData.Text);
+					survey.Change(data, EditRow, activeCell.ColumnNumber, textData.Text);
 					if (Station.error)
 					{
 						return;
@@ -2236,7 +2246,7 @@ internal partial class MainForm : Form
 			{
 				if (save)
 				{
-					survey.Change(data, activeCell.RowNumber, 5, textComm.Text);
+					survey.Change(data, EditRow, 5, textComm.Text);
 				}
 				textComm.Visible = false;
 				try
@@ -2271,9 +2281,11 @@ internal partial class MainForm : Form
 						survey.Append(references, new Reference(ID.UNDEF, default));
 					}
 				}
-				else if (activeCell.RowNumber >= database.Count)
+				else if (DataRow(activeCell.RowNumber) >= database.Count)
 				{
 					survey.Append(database, new Station(ID.UNDEF, ID.UNDEF, Trip.NewIdx()));
+					// The previous group may have collapsed.
+					activeCell.RowNumber = GridRow(database.Count - 1);
 				}
 			}
 			activeGrid.CurrentCell = activeCell;
@@ -2315,7 +2327,10 @@ internal partial class MainForm : Form
 			if (activeGrid == dataGrid)
 			{
 				DataGridCell currentCell = activeGrid.CurrentCell;
-				survey.Increment(currentCell.RowNumber, currentCell.ColumnNumber, inc);
+				if (!Collapsed(currentCell.RowNumber))
+				{
+					survey.Increment(DataRow(currentCell.RowNumber), currentCell.ColumnNumber, inc);
+				}
 			}
 		}
 		else if (view3D.Visible)
@@ -2830,7 +2845,7 @@ internal partial class MainForm : Form
 	private void dataContextMenu_Popup(object sender, EventArgs e)
 	{
 		contextPos = dataGrid.PointToClient(Control.MousePosition);
-		DataGrid.HitTestInfo hitTestInfo = dataGrid.HitTest(contextPos.X, contextPos.Y);
+		GridHit hitTestInfo = Hit();
 		int row = hitTestInfo.Row;
 		contextStation = null;
 		if (row >= 0)
@@ -2905,7 +2920,7 @@ internal partial class MainForm : Form
 
 	private void menuSTrip_Click(object sender, EventArgs e)
 	{
-		int row = dataGrid.HitTest(contextPos.X, contextPos.Y).Row;
+		int row = Hit().Row;
 		if (row >= 0)
 		{
 			Station station = (Station)database[row];
@@ -2919,7 +2934,7 @@ internal partial class MainForm : Form
 
 	private void menuSplitTrip_Click(object sender, EventArgs e)
 	{
-		int row = dataGrid.HitTest(contextPos.X, contextPos.Y).Row;
+		int row = Hit().Row;
 		if (Survey.Writable(database, row))
 		{
 			Trip trip = Trip.ByIndex(((Station)database[row]).trip);
@@ -2934,7 +2949,7 @@ internal partial class MainForm : Form
 
 	private void menuToBranch_Click(object sender, EventArgs e)
 	{
-		DataGrid.HitTestInfo hitTestInfo = dataGrid.HitTest(contextPos.X, contextPos.Y);
+		GridHit hitTestInfo = Hit();
 		if (hitTestInfo.Row >= 0)
 		{
 			survey.TurnToBranch(hitTestInfo.Row);
@@ -2943,7 +2958,7 @@ internal partial class MainForm : Form
 
 	private void menuRenum_Click(object sender, EventArgs e)
 	{
-		DataGrid.HitTestInfo hitTestInfo = dataGrid.HitTest(contextPos.X, contextPos.Y);
+		GridHit hitTestInfo = Hit();
 		if (hitTestInfo.Row > 0)
 		{
 			survey.Renumber(hitTestInfo.Row);
@@ -2952,7 +2967,7 @@ internal partial class MainForm : Form
 
 	private void menuStart_Click(object sender, EventArgs e)
 	{
-		DataGrid.HitTestInfo hitTestInfo = dataGrid.HitTest(contextPos.X, contextPos.Y);
+		GridHit hitTestInfo = Hit();
 		if (hitTestInfo.Row >= 0)
 		{
 			Station station = (Station)database[hitTestInfo.Row];
@@ -2986,7 +3001,7 @@ internal partial class MainForm : Form
 
 	private void menuCont_Click(object sender, EventArgs e)
 	{
-		DataGrid.HitTestInfo hitTestInfo = dataGrid.HitTest(contextPos.X, contextPos.Y);
+		GridHit hitTestInfo = Hit();
 		if (hitTestInfo.Row >= 0)
 		{
 			Station station = (Station)database[hitTestInfo.Row];
@@ -3007,7 +3022,7 @@ internal partial class MainForm : Form
 
 	private void menuEnd_Click(object sender, EventArgs e)
 	{
-		DataGrid.HitTestInfo hitTestInfo = dataGrid.HitTest(contextPos.X, contextPos.Y);
+		GridHit hitTestInfo = Hit();
 		if (hitTestInfo.Row >= 0)
 		{
 			Station station = (Station)database[hitTestInfo.Row];
@@ -3033,7 +3048,7 @@ internal partial class MainForm : Form
 
 	private void menuInsert_Click(object sender, EventArgs e)
 	{
-		DataGrid.HitTestInfo hitTestInfo = dataGrid.HitTest(contextPos.X, contextPos.Y);
+		GridHit hitTestInfo = Hit();
 		int num = hitTestInfo.Row;
 		if ((num < 0) & (hitTestInfo.Type == DataGrid.HitTestType.ColumnHeader))
 		{
@@ -3085,7 +3100,7 @@ internal partial class MainForm : Form
 
 	private void menuDelete_Click(object sender, EventArgs e)
 	{
-		int row = dataGrid.HitTest(contextPos.X, contextPos.Y).Row;
+		int row = Hit().Row;
 		if (row >= 0)
 		{
 			survey.Delete(database, row);
@@ -3103,7 +3118,7 @@ internal partial class MainForm : Form
 
 	private void menuCopy_Click(object sender, EventArgs e)
 	{
-		DataGrid.HitTestInfo hitTestInfo = dataGrid.HitTest(contextPos.X, contextPos.Y);
+		GridHit hitTestInfo = Hit();
 		if (hitTestInfo.Row >= 0)
 		{
 			clipboard = ((Station)database[hitTestInfo.Row]).Get(hitTestInfo.Column);
@@ -3121,11 +3136,11 @@ internal partial class MainForm : Form
 
 	private void menuPaste_Click(object sender, EventArgs e)
 	{
-		DataGrid.HitTestInfo hitTestInfo = dataGrid.HitTest(contextPos.X, contextPos.Y);
+		GridHit hitTestInfo = Hit();
 		if (clipboard != null && Survey.Writable(database, hitTestInfo.Row))
 		{
 			survey.Change(database, hitTestInfo.Row, hitTestInfo.Column, clipboard);
-			dataGrid.CurrentCell = new DataGridCell(hitTestInfo.Row, hitTestInfo.Column);
+			dataGrid.CurrentCell = new DataGridCell(GridRow(hitTestInfo.Row), hitTestInfo.Column);
 		}
 	}
 

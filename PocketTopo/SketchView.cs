@@ -20,7 +20,7 @@ internal class SketchView : Control
 
 	internal bool cornerMove;
 
-	/// <summary>"Pin" tool: tap a line, then the leg it should move with.</summary>
+	/// <summary>"Pin" tool: tap a line, text or marker, then the leg it should move with.</summary>
 	internal bool pinTool;
 
 	/// <summary>"Text" tool: a tap places a text label or changes an existing one.</summary>
@@ -34,6 +34,12 @@ internal class SketchView : Control
 
 	/// <summary>Asks for text: (initial text, what to do with the input). On Android the window does not wait.</summary>
 	internal static Action<string, Action<string>> AskText;
+
+	/// <summary>
+	/// Asks whether to delete a marker (eraser): (marker, what to do on "yes"). The sketch undo does not
+	/// cover markers, so the eraser asks first. On Android the window does not wait.
+	/// </summary>
+	internal static Action<Note, Action> AskDeleteNote;
 
 	/// <summary>The next drag moves the whole line, not a part of it.</summary>
 	internal bool moveWhole;
@@ -369,9 +375,38 @@ internal class SketchView : Control
 		}
 	}
 
-	/// <summary>"Pin" tool: first the line, then the leg.</summary>
+	/// <summary>"Pin" tool: first the line, text or marker, then the leg.</summary>
 	private void PinAt(int x, int y)
 	{
+		Note note = ChosenNote;
+		if (note != null)
+		{
+			// The marker goes to the tapped leg; its pin stays in place on this view.
+			Note other = survey.notes.NoteAt(map, side, x, y);
+			Station leg = (other == null) ? LegAt(x, y) : null;
+			// The leg is a shot row: the marker needs its stations (with coordinates).
+			Station a = (leg == null) ? null : survey.SearchById(leg.from);
+			Station b = (leg == null) ? null : survey.SearchById(leg.to);
+			if (a != null && b != null)
+			{
+				Note pinned = survey.notes.PinTo(note, side, a, b);
+				if (pinned != null)
+				{
+					survey.notes.Replace(note, pinned);
+				}
+				chosenNote = null;
+				current = leg;
+				Flash();
+				return;
+			}
+		}
+		chosenNote = survey.notes.NoteAt(map, side, x, y);
+		if (chosenNote != null)
+		{
+			chosen = null;
+			Invalidate();
+			return;
+		}
 		if (chosen != null)
 		{
 			Station leg = LegAt(x, y);
@@ -935,6 +970,32 @@ internal class SketchView : Control
 #endif
 		if (erase)
 		{
+			// A marker under the eraser goes first (it is drawn on top of the lines).
+			Note note = survey.notes.NoteAt(map, side, a.X, a.Y);
+			if (note != null)
+			{
+				Notes notes = survey.notes;
+				chosenNote = note;
+				Invalidate();
+				Action delete = delegate
+				{
+					notes.Replace(note, null);
+					chosenNote = null;
+					Invalidate();
+				};
+				if (AskDeleteNote != null)
+				{
+					AskDeleteNote(note, delegate
+					{
+						delete();
+					});
+				}
+				else
+				{
+					delete();
+				}
+				return;
+			}
 			map.Screen2AltWorld(a.X, a.Y, out var wx, out var wy);
 			Element element = list.Search(wx, wy);
 			if (element != null)

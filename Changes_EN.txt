@@ -1,3 +1,13 @@
+PocketTopo 2.001 - changes since 2.000
+
+Data table
+- Collapsible table: right-click (long press on Android) in the table and choose "Table: show all", "collapse repeated shots" or "collapse shots and splays". Repeated shots of one leg become one averaged row; splays of one station become one row with their number. Only neighbouring rows are grouped and nothing is moved. A click (tap) on a collapsed row expands it; "Collapse this group" collapses it again. Disagreeing shots and the shots being measured always stay expanded. The choice is remembered; the .top file does not change.
+- PC: column widths fit the longest entry when a file is opened. Right-click in a cell shows the table menu instead of the Windows text box menu.
+
+Markers
+- A marker can be pinned to another leg with the "Pin a line" tool: tap the marker, then the leg. The pin stays where it is.
+- The eraser deletes a marker (after a question).
+
 PocketTopo 2.000 - summary of modifications to version 1.372
 
 Platforms

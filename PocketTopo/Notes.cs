@@ -362,6 +362,37 @@ internal class Notes
 		return n;
 	}
 
+	/// <summary>
+	/// Copy of the marker pinned to leg a - b; the pin tip stays where it is on this view, on the
+	/// other view the marker goes to the new leg (offset 0). Null - the marker cannot be shown here.
+	/// </summary>
+	internal Note PinTo(Note note, bool side, Station a, Station b)
+	{
+		if (!Position(note, side, out var wx, out var wy))
+		{
+			return null;
+		}
+		Coords(a, side, out var ax, out var ay);
+		Coords(b, side, out var bx, out var by);
+		double dx = (double)bx - ax;
+		double dy = (double)by - ay;
+		double len = dx * dx + dy * dy;
+		double t = (len > 0.0) ? Math.Max(0.0, Math.Min(1.0, ((wx - ax) * dx + (wy - ay) * dy) / len)) : 1.0;
+		Note n = note.Copy();
+		n.station = b;
+		n.id = b.num;
+		n.from = a;
+		n.fromId = a.num;
+		n.t = (float)t;
+		int ox = wx - (ax + (int)Math.Round((bx - ax) * t));
+		int oy = wy - (ay + (int)Math.Round((by - ay) * t));
+		n.planDx = side ? 0 : ox;
+		n.planDy = side ? 0 : oy;
+		n.sideDx = side ? ox : 0;
+		n.sideDy = side ? oy : 0;
+		return n;
+	}
+
 	/// <summary>New marker at the screen place (sx, sy), not added yet; null - there are no legs.</summary>
 	internal Note NewAt(Mapping m, bool side, int sx, int sy)
 	{

@@ -490,3 +490,5 @@ Automatic	Automatico
 Pin new lines to leg 	Aggancia le nuove linee alla tratta 
 Unlock leg 	Sblocca la tratta 
 New lines pinned to 	Nuove linee agganciate a 
+Tap a line or a marker, then a survey leg	Tocca una linea o un segnaposto, poi una tratta
+Pin a line or a marker: tap it, then tap a survey leg	Aggancia una linea o un segnaposto: toccalo, poi tocca una tratta

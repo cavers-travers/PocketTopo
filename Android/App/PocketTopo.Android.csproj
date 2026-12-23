@@ -6,8 +6,8 @@
     <RootNamespace>PocketTopo</RootNamespace>
     <AssemblyName>PocketTopo.Android</AssemblyName>
     <ApplicationId>pl.pockettopo.android</ApplicationId>
-    <ApplicationDisplayVersion>2.000</ApplicationDisplayVersion>
-    <ApplicationVersion>2000</ApplicationVersion>
+    <ApplicationDisplayVersion>2.001</ApplicationDisplayVersion>
+    <ApplicationVersion>2001</ApplicationVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AndroidPackageFormat>apk</AndroidPackageFormat>
   </PropertyGroup>

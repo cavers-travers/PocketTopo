@@ -506,3 +506,5 @@
 506	Fijar los trazos nuevos al tramo
 507	Desbloquear el tramo
 508	Trazos nuevos fijados a
+509	Toque una línea o un marcador y luego una visual
+510	Fijar una línea o un marcador: tóquelo y luego toque una visual

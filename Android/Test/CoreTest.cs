@@ -287,6 +287,137 @@ internal static class CoreTest
 		// A real file (copy).
 		Eq("archive file", m.OpenFile(top), true);
 		Console.WriteLine("rows: " + m.database.Count);
+		{
+			// Collapsible table: neighbouring rows only, nothing moved, warnings and the last group stay expanded.
+			m.survey.Update();
+			System.Windows.Forms.BindingSource data = m.database;
+			TableRows tr = new TableRows { mode = TableRows.Mode.All };
+			tr.Build(data);
+			Eq("table: all rows", tr.Count, data.Count);
+			tr.mode = TableRows.Mode.Repeats;
+			tr.Build(data);
+			int repeats = tr.Count;
+			tr.mode = TableRows.Mode.Splays;
+			System.Diagnostics.Stopwatch watch = System.Diagnostics.Stopwatch.StartNew();
+			tr.Build(data);
+			Console.WriteLine("table build [ms]: " + watch.ElapsedMilliseconds);
+			int splays = tr.Count;
+			Console.WriteLine("table lines: all " + data.Count + ", repeats collapsed " + repeats + ", shots and splays collapsed " + splays);
+			Eq("table: fewer lines", data.Count > repeats && repeats > splays, true);
+			bool cover = true, noWarn = true, avg = true, pos = true;
+			int next = 0, legs = 0, groups = 0;
+			for (int i = 0; i < tr.Count; i++)
+			{
+				TableRows.Row line = tr[i];
+				cover &= line.First == next;
+				next = line.Last + 1;
+				pos &= tr.PositionOf(line.First) == i && tr.PositionOf(line.Last) == i;
+				if (!line.Collapsed)
+				{
+					continue;
+				}
+				groups++;
+				double sum = 0;
+				for (int k = line.First; k <= line.Last; k++)
+				{
+					noWarn &= Checks.Get(data, k) == Checks.Wrong.None;
+					sum += ((Station)data[k]).dist / Config.unit;
+				}
+				if (((Station)data[line.First]).to != ID.UNDEF)
+				{
+					legs++;
+					double shown = double.Parse(TableRows.Text(data, line, 2).Replace(',', '.'), System.Globalization.CultureInfo.InvariantCulture);
+					avg &= Math.Abs(shown - sum / (line.Last - line.First + 1)) < 0.02;
+				}
+			}
+			Console.WriteLine("collapsed groups: " + groups + ", of them legs: " + legs);
+			Eq("table: every row once, in order", cover && next == data.Count, true);
+			Eq("table: line of a row", pos, true);
+			Eq("table: no warning collapsed", noWarn, true);
+			Eq("table: averaged length", legs > 0 && avg, true);
+			Eq("table: last group expanded", tr[tr.Count - 1].Collapsed, false);
+			int c = 0;
+			while (!tr[c].Collapsed)
+			{
+				c++;
+			}
+			TableRows.Row g = tr[c];
+			Console.WriteLine("example: " + TableRows.Text(data, g, 0) + " " + TableRows.Text(data, g, 1) + " " + TableRows.Text(data, g, 2) + " " + TableRows.Text(data, g, 3) + " " + TableRows.Text(data, g, 4) + " | " + TableRows.Number(data, g) + " | [" + TableRows.Info(data, g) + "]");
+			tr.expanded.Add((Station)data[g.First]);
+			tr.Build(data);
+			Eq("table: expand a group", tr.Count, splays + g.Last - g.First);
+			Eq("table: group start", tr.GroupStart(data, g.Last), g.First);
+		}
+		{
+			// Marker pinned to another leg: the tip stays in place, the leg changes, the other view follows the new leg.
+			m.survey.Update();
+			Notes notes = m.survey.notes;
+			Station b = null;
+			for (Station s = m.survey.Actual; s != null; s = s.next)
+			{
+				if (s.start != null && !s.readOnly && !s.invisible && s.num != ID.UNDEF && s.start.num != ID.UNDEF)
+				{
+					b = s;
+					break;
+				}
+			}
+			Note n = new Note { kind = Note.Info, id = b.num, station = b, fromId = b.start.num, from = b.start, t = 0.5f, planDx = 300, planDy = -200, sideDx = 50 };
+			notes.Replace(null, n);
+			// Another leg of the plan (the third one after the marker's leg).
+			Station c = b.next;
+			while (c != null && (c.start == null || c.readOnly || c.invisible || c.num == ID.UNDEF || c.start.num == ID.UNDEF || c.start == b || c == b.start || c.start == b.start))
+			{
+				c = c.next;
+			}
+			m.sketchView.pen = null;
+			m.sketchView.Setup(m.outline, m.outlineMap, side: false);
+			m.sketchView.pinTool = true;
+			m.outlineMap.Prepare();
+			notes.Position(n, side: false, out var x0, out var y0);
+			m.outlineMap.World2Screen(x0, y0, out var pkx, out var pky);
+			m.outline.Sync();
+			int plx = -1, ply = -1;
+			foreach (SketchFrame.Leg fl in m.outline.frame.legs)
+			{
+				if (fl.station != null && ((fl.from == c.start.num && fl.to == c.num) || (fl.from == c.num && fl.to == c.start.num)))
+				{
+					m.outlineMap.AltWorld2Screen((fl.x1 + fl.x2) / 2, (fl.y1 + fl.y2) / 2, out plx, out ply);
+				}
+			}
+			System.Reflection.MethodInfo pinAt = typeof(SketchView).GetMethod("PinAt", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+			pinAt.Invoke(m.sketchView, new object[] { pkx, pky });
+			Eq("marker: chosen with the pin tool", m.sketchView.ChosenNote == n, true);
+			Station hitLeg = (Station)typeof(SketchView).GetMethod("LegAt", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(m.sketchView, new object[] { plx, ply });
+			Console.WriteLine("leg under the tap: " + (hitLeg == null ? "none" : hitLeg.From + " - " + hitLeg.To) + ", note under it: " + (notes.NoteAt(m.outlineMap, false, plx, ply) != null) + ", screen " + plx + "," + ply);
+			pinAt.Invoke(m.sketchView, new object[] { plx, ply });
+			Note p = notes.list.Find(q => q.text == n.text && q.kind == n.kind && q != n);
+			Console.WriteLine("marker " + n.Where + " -> " + (p == null ? "?" : p.Where) + " (tapped leg " + c.start.num + " - " + c.num + ")");
+			Eq("marker: replaced", p != null && notes.list.Contains(p) && !notes.list.Contains(n), true);
+			notes.Position(p, side: false, out var x1, out var y1);
+			Eq("marker: tip in place", Math.Abs(x1 - x0) <= 1 && Math.Abs(y1 - y0) <= 1, true);
+			Eq("marker: new leg", p.OnLeg && ((p.FromId == c.start.num && p.Id == c.num) || (p.FromId == c.num && p.Id == c.start.num)), true);
+			Eq("marker: side view on the leg", p.sideDx == 0 && p.sideDy == 0, true);
+			Eq("marker: undo", m.survey.undo.CanUndo(), true);
+			m.sketchView.pinTool = false;
+			// Eraser: a tap on the marker asks first; "no" keeps it, "yes" deletes it (lines stay).
+			m.sketchView.erase = true;
+			int lines = m.outline.Visible().Count;
+			bool asked = false;
+			SketchView.AskDeleteNote = (Note q, Action yes) => asked = true;
+			notes.Position(p, side: false, out var ex, out var ey);
+			m.outlineMap.World2Screen(ex, ey, out var esx, out var esy);
+			m.sketchView.Down(esx, esy);
+			m.sketchView.Up(esx, esy);
+			Eq("eraser: asks, no keeps the marker", asked && notes.list.Contains(p), true);
+			SketchView.AskDeleteNote = (Note q, Action yes) => yes();
+			m.sketchView.Down(esx, esy);
+			m.sketchView.Up(esx, esy);
+			Eq("eraser: yes deletes the marker", notes.list.Contains(p), false);
+			Eq("eraser: lines untouched", m.outline.Visible().Count, lines);
+			SketchView.AskDeleteNote = null;
+			m.sketchView.erase = false;
+			notes.Replace(p, null);
+		}
 		m.mapView.Setup();
 		Console.WriteLine("lines on map: " + Draw(g => m.mapView.PaintDirect(g), "mapa.svg") + ", " + m.mapMap.ScaleText());
 		m.sketchView.pen = null;

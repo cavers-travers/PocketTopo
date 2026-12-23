@@ -506,3 +506,5 @@
 506	Pin new lines to leg 
 507	Unlock leg 
 508	New lines pinned to 
+509	Tap a line or a marker, then a survey leg
+510	Pin a line or a marker: tap it, then tap a survey leg

@@ -490,3 +490,5 @@ Automatic	Automaticky
 Pin new lines to leg 	Připínat nové čáry k záměře 
 Unlock leg 	Odemknout záměru 
 New lines pinned to 	Nové čáry připnuté k 
+Tap a line or a marker, then a survey leg	Klepněte na čáru nebo značku, potom na záměru
+Pin a line or a marker: tap it, then tap a survey leg	Připnout čáru nebo značku: klepněte na ni, potom na záměru

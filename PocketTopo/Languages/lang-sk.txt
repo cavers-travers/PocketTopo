@@ -493,3 +493,5 @@ Automatic	Automaticky
 Pin new lines to leg 	Pripínať nové čiary k zámere 
 Unlock leg 	Odomknúť zámeru 
 New lines pinned to 	Nové čiary pripnuté k 
+Tap a line or a marker, then a survey leg	Ťuknite na čiaru alebo značku, potom na zámeru
+Pin a line or a marker: tap it, then tap a survey leg	Pripnúť čiaru alebo značku: ťuknite na ňu, potom na zámeru

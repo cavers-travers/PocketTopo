@@ -506,3 +506,5 @@
 506	Pripínať nové čiary k zámere
 507	Odomknúť zámeru
 508	Nové čiary pripnuté k
+509	Ťuknite na čiaru alebo značku, potom na zámeru
+510	Pripnúť čiaru alebo značku: ťuknite na ňu, potom na zámeru

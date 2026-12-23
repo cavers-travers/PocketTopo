@@ -506,3 +506,5 @@
 506	Fixar as novas linhas ao trecho
 507	Desbloquear o trecho
 508	Novas linhas fixadas a
+509	Toque numa linha ou num marcador e depois num trecho
+510	Fixar uma linha ou um marcador: toque nele e depois num trecho
